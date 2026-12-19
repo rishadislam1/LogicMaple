@@ -1,0 +1,100 @@
+'use client'
+
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
+import { Brand } from './brand'
+import { currencies } from './preferences'
+import { usePreferences, useSettings } from './store'
+import { topics } from './topics'
+import { Panel, SearchField, Toast } from './ui'
+
+function Links({ close, filter = '' }: { close?: () => void; filter?: string }) {
+  const i = useSettings().language === 'bn' ? 1 : 0
+  const matches = topics.filter(topic => [...topic.name, ...topic.title, ...topic.text]
+    .some(value => value.toLowerCase().includes(filter.toLowerCase().trim())))
+  return matches.length ? matches.map(topic => <a key={topic.id} href={'/#' + topic.id} onClick={close}>
+    {close && <topic.icon size={19} aria-hidden />}{topic.name[i]}
+    {filter && <small>{topic.title[i]}</small>}
+  </a>) : <p role="status">{i ? 'মিল পাওয়া যায়নি। অন্য শব্দ লিখুন।' : 'No matching guides. Try another word.'}</p>
+}
+
+type Section = 'menu' | 'search' | 'preferences'
+export function Shell({ children }: { children: ReactNode }) {
+  const { theme, language, currency } = useSettings()
+  const save = usePreferences()
+  const bn = language === 'bn'
+  const [panel, setPanel] = useState<Section>()
+  const [filter, setFilter] = useState('')
+  const [notice, setNotice] = useState('')
+  const dismiss = useCallback(() => setNotice(''), [])
+  const close = () => { setPanel(undefined); setFilter('') }
+  const titles = bn ? { menu: 'মেনু', preferences: 'ভাষা ও মুদ্রা', search: 'নির্দেশিকা খুঁজুন' }
+    : { menu: 'Menu', preferences: 'Language and currency', search: 'Search guides' }
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
+        document.querySelector('dialog[open]') || (event.target instanceof HTMLElement &&
+        event.target.closest('input,select,textarea,[contenteditable]'))) return
+      event.preventDefault()
+      setPanel('search')
+    }
+    document.addEventListener('keydown', shortcut)
+    return () => document.removeEventListener('keydown', shortcut)
+  }, [])
+  const locale = (bn ? 'বাংলা' : 'EN') + ' · ' + currency
+  const preferences = <button className="locale" aria-label={locale + ', ' + titles.preferences}
+    aria-haspopup="dialog" onClick={() => setPanel('preferences')}>
+    <Globe2 size={18} aria-hidden />{locale}<ChevronDown size={15} aria-hidden />
+  </button>
+  const project = <a className="project" href="/#studio" onClick={close}>
+    {bn ? 'প্রকল্পের অনুরোধ' : 'Request a project'}<ArrowUpRight size={17} aria-hidden /></a>
+  return <>
+    <a className="skip" href="#main">{bn ? 'মূল বিষয়বস্তুতে যান' : 'Skip to content'}</a>
+    <header><div className="wrap top">
+      <Brand />
+      <nav aria-label={bn ? 'প্রধান' : 'Primary'}><Links /></nav>
+      {project}
+      <div className="utilities">
+        <button className="icon" aria-label={titles.search} aria-keyshortcuts="/" aria-haspopup="dialog"
+          onClick={() => setPanel('search')}><Search size={21} /></button>
+        {preferences}
+        <button className="icon" aria-label={bn ? 'ডার্ক মোড' : 'Dark mode'} aria-pressed={theme === 'dark'}
+          onClick={() => save({ theme: theme === 'light' ? 'dark' : 'light' })}>
+          {theme === 'light' ? <Moon size={20} /> : <Sun size={21} />}
+        </button>
+        <button className="icon menu" aria-label={titles.menu} aria-haspopup="dialog"
+          aria-expanded={panel === 'menu'} onClick={() => setPanel('menu')}><Menu /></button>
+      </div>
+    </div></header>
+    <main id="main" tabIndex={-1}>{children}</main>
+    <footer><div className="wrap foot">
+      <Brand full />
+      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /></nav>
+      {preferences}
+    </div></footer>
+    {panel && <Panel key={panel} title={titles[panel]} close={close} drawer={panel === 'menu'}>
+      {panel === 'menu' && <><Brand /><nav aria-label={titles.menu}><Links close={close} /></nav>{project}{preferences}</>}
+      {panel === 'search' && <>
+        <SearchField label={bn ? 'বিষয় লিখুন' : 'Search by topic'} value={filter} onChange={setFilter} />
+        <nav aria-label={titles.search}><Links close={close} filter={filter} /></nav>
+      </>}
+      {panel === 'preferences' && <form className="settings" onSubmit={event => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        const language = data.get('language') === 'bn' ? 'bn' : 'en'
+        save({ language, currency: currencies.find(item => item === data.get('currency')) ?? 'BDT' })
+        close()
+        setNotice(language === 'bn' ? 'পছন্দ সংরক্ষণ করা হয়েছে' : 'Preferences saved')
+      }}>
+        <label>{bn ? 'ভাষা' : 'Language'}<select name="language" defaultValue={language}>
+          <option value="en">English</option><option value="bn">বাংলা</option>
+        </select></label>
+        <label>{bn ? 'মুদ্রা' : 'Currency'}<select name="currency" defaultValue={currency}>
+          {currencies.map(code => <option key={code}>{code}</option>)}
+        </select></label>
+        <button className="action">{bn ? 'সংরক্ষণ করুন' : 'Save preferences'}</button>
+      </form>}
+    </Panel>}
+    {notice && <Toast message={notice} dismiss={dismiss} />}
+  </>
+}

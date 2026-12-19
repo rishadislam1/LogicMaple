@@ -1,0 +1,28 @@
+import { BookOpen, Compass, GraduationCap, Layers3, PlayCircle, Wrench } from 'lucide-react'
+
+export const topics = [
+  { id: 'explore', icon: Compass, name: ['Explore', 'অন্বেষণ'],
+    title: ['Find a European programme', 'ইউরোপের প্রোগ্রাম খুঁজুন'],
+    text: ['Start with the qualification you hold, the subject you want to study and your intake. Compare entry requirements, tuition and scholarship deadlines on each university’s official site. Research and planning are free.',
+      'আপনার শিক্ষাগত যোগ্যতা, পছন্দের বিষয় ও সেশন ঠিক করুন। বিশ্ববিদ্যালয়ের ওয়েবসাইটে ভর্তির শর্ত, টিউশন ফি ও বৃত্তির সময়সীমা মিলিয়ে নিন। তথ্য খোঁজা ও পরিকল্পনা বিনামূল্যে।'] },
+  { id: 'academy', icon: GraduationCap, name: ['Academy', 'একাডেমি'],
+    title: ['Choose a practical course', 'ব্যবহারিক কোর্স বাছুন'],
+    text: ['Write down one skill and a project you could build with it. Check the course preview and required software against that goal. LogicMaple courses and bundles are one-time purchases, separate from university programmes.',
+      'একটি দক্ষতা ও তা দিয়ে তৈরি করা যায় এমন একটি প্রকল্প লিখুন। কোর্সের প্রিভিউ এবং প্রয়োজনীয় সফটওয়্যার মিলিয়ে নিন। লজিকম্যাপলের কোর্স ও বান্ডল একবার কিনতে হয়। এগুলো বিশ্ববিদ্যালয়ের প্রোগ্রাম থেকে আলাদা।'] },
+  { id: 'library', icon: BookOpen, name: ['Library', 'লাইব্রেরি'],
+    title: ['Study with free tutorials', 'বিনামূল্যের টিউটোরিয়াল থেকে শিখুন'],
+    text: ['Use a short article to understand a concept, then follow a chapter tutorial. Try the exercise from memory and keep a note of the step you needed to look up. Reading and chapter practice are free.',
+      'ধারণা পেতে একটি ছোট নিবন্ধ পড়ুন, তারপর অধ্যায়ভিত্তিক টিউটোরিয়াল অনুসরণ করুন। না দেখে অনুশীলন করুন ও কঠিন ধাপগুলো লিখে রাখুন। পড়া ও অনুশীলন বিনামূল্যে।'] },
+  { id: 'watch', icon: PlayCircle, name: ['Watch', 'ভিডিও'],
+    title: ['Learn from a video', 'ভিডিও দেখে শিখুন'],
+    text: ['Pause after each demonstration and repeat the step in your own workspace. Note the timestamp when a result differs so you can revisit it quickly. Public videos and playlists are free.',
+      'প্রতিটি ধাপের পর ভিডিও থামিয়ে নিজে চেষ্টা করুন। ফলাফল না মিললে সময়টি লিখে রাখুন যাতে সহজে ফিরে আসতে পারেন। উন্মুক্ত ভিডিও ও প্লেলিস্ট বিনামূল্যে।'] },
+  { id: 'tools', icon: Wrench, name: ['Tools', 'টুলস'],
+    title: ['Choose an automation tool', 'অটোমেশন টুল বাছুন'],
+    text: ['For a recurring CSV cleanup, start with a copy of a small file. List the columns to keep and what counts as a duplicate. Compare the output row count and totals before using it. Automation licences are one-time purchases.',
+      'সিএসভি ফাইল পরিষ্কারের জন্য একটি ছোট ফাইলের কপি নিন। কোন কলাম রাখবেন ও কীভাবে নকল সারি চিনবেন তা লিখুন। ব্যবহারের আগে সারির সংখ্যা ও মোট হিসাব মিলিয়ে নিন। অটোমেশন লাইসেন্স একবার কিনতে হয়।'] },
+  { id: 'studio', icon: Layers3, name: ['Studio', 'স্টুডিও'],
+    title: ['Prepare a project request', 'প্রকল্পের অনুরোধ প্রস্তুত করুন'],
+    text: ['For a custom website, app or workflow, describe who will use it, the first task they should complete, and your target date. Leave out passwords and private records. Studio projects use an approved quote and agreed milestones.',
+      'ওয়েবসাইট, অ্যাপ বা কাজের প্রক্রিয়া কারা ব্যবহার করবেন, প্রথম কাজটি কী ও কবে প্রয়োজন তা লিখুন। পাসওয়ার্ড বা ব্যক্তিগত তথ্য দেবেন না। স্টুডিওতে অনুমোদিত মূল্য ও সম্মত ধাপ অনুযায়ী কাজ হয়।'] },
+] as const
