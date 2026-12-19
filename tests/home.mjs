@@ -246,6 +246,51 @@ try {
     await page.close()
   }
   console.log('Admin editor denial, command filter, owner controls and axe passed')
+  for (const width of [360,768,1440]) {
+    const page = await browser.newPage({ viewport:{ width,height:900 } })
+    if (width === 768) await page.context().addCookies([
+      { url:base, name:'lm-language', value:'bn' }, { url:base, name:'lm-theme', value:'dark' }
+    ])
+    let uploads = 0
+    await page.route('**/api/v1/auth/csrf', route=>route.fulfill({json:{token:'fixture'}}))
+    await page.route('**/api/v1/media**', async route=>{
+      const request = route.request()
+      if (request.method()==='POST') {
+        assert.equal(request.headers()['x-csrf'],'fixture')
+        uploads++
+        await route.fulfill({status:202})
+      } else if (request.url().includes('kind=client')) await route.fulfill({status:403})
+      else await route.fulfill({json:{more:false, upload:true, items:[{
+        id:'1', name:'Portfolio.pdf', kind:'document', type:'application/pdf', state:'quarantine',
+        metadata:{folder:'Files',tags:'study',alt:'',credit:'',expires:null}, managed:true, referenced:true
+      }]}})
+    })
+    await page.goto(base+'/me/files')
+    await page.locator('.files article').waitFor()
+    assert.equal(await page.locator('.files article button:disabled').count(),1)
+    await page.locator('.fileHead button').click()
+    await page.locator('input[type=file]').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 sample %%EOF')})
+    const progress = page.locator('progress')
+    await page.route('**/api/v1/media/upload', async route=>{
+      await progress.waitFor()
+      await route.fallback()
+    })
+    await page.locator('.fileEdit button').first().click()
+    await page.locator('.fileEdit').waitFor({state:'detached'})
+    assert.equal(uploads,1)
+    await audit(page)
+    await page.locator('.fileTabs button').nth(1).click()
+    await page.fill('input[name=scope]','00000000-0000-0000-0000-000000000001')
+    await page.locator('.fileSearch button').click()
+    await page.locator('.files [role=alert]').waitFor()
+    assert.equal(await page.locator('.fileHead button').count(),0)
+    await page.goto(base+'/admin/media/assets')
+    await page.locator('.fileHead button').click()
+    await noOverflow(page)
+    await audit(page)
+    await page.close()
+  }
+  console.log('File upload progress, quarantine, referenced file, access denial and axe passed')
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()

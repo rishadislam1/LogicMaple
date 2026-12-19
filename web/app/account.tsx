@@ -110,6 +110,7 @@ export default function Account({ action }: { action: string }) {
       <pre>{setup.recoveryCodes.join('\n')}</pre>{link('sign-in')}
     </> : <>
       <p>{me.email}</p>
+      <p><a href="/me/files">{t('My files','আমার ফাইল')}</a></p>
       {me.roles.some(role => !['student','buyer','client'].includes(role)) &&
         <a href="/admin">{t('Admin workspace','প্রশাসন')}</a>}
       {invites.map(invite => <p key={invite.id}>{t('Staff invitation','কর্মীর আমন্ত্রণ')} · {invite.label}

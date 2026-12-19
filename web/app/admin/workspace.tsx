@@ -73,6 +73,7 @@ export default function Workspace({section}: {section:string}) {
         <nav>{links.map(key=><a key={key} href={route(key)} aria-current={key===section?'page':undefined}>{name(key)}</a>)}
           {!links.length && t('No commands','কমান্ড নেই')}</nav>
       </>}
+      {data && !error && <p><a href="/admin/media/assets">{t('Media library','মিডিয়া লাইব্রেরি')} ↗</a></p>}
       <a href="/me/settings">{t('My account','আমার অ্যাকাউন্ট')} ↗</a>
     </aside>
     <main>
