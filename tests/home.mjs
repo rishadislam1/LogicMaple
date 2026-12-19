@@ -190,6 +190,30 @@ async function searchAndErrors() {
 }
 
 try {
+  for (const width of [360,768,1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    if (width === 768) await page.context().addCookies([
+      { url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' }
+    ])
+    await page.route('**/api/v1/auth/**', route => route.fulfill({ json: {
+      email: 'test@example.test', id: 'test', sessions: [], displayName: '', mfa: false,
+      analytics: false, ai: false, status: 'invalid', token: 'fixture'
+    } }))
+    for (const path of ['auth/register','auth/sign-in','me/settings']) {
+      await page.goto(base + '/' + path)
+      await page.locator('.account form').first().waitFor()
+      await noOverflow(page)
+      await audit(page)
+      if (path === 'auth/sign-in') {
+        await page.fill('[name=email]', 'test@example.test')
+        await page.fill('[name=password]', 'Example-only42!')
+        await page.locator('.account form button').click()
+        await page.locator('.account [role=status]:not(:empty)').waitFor()
+      }
+    }
+    await page.close()
+  }
+  console.log('Accounts layout and axe passed')
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()

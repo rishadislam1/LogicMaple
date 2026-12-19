@@ -69,7 +69,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
       <Brand full />
-      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /></nav>
+      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /><a href="/me/settings">{bn ? 'অ্যাকাউন্ট' : 'Account'}</a></nav>
       {preferences}
     </div></footer>
     {panel && <Panel key={panel} title={titles[panel]} close={close} drawer={panel === 'menu'}>

@@ -3,6 +3,31 @@
 @import '@fontsource-variable/noto-sans-bengali';
 @import './tokens.css';
 
+.account {
+  width: min(470px, 92%);
+  margin: clamp(32px, 7vw, 98px) auto;
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--lm-blue);
+  border-radius: 20px;
+  background: var(--lm-surface);
+  overflow-wrap: anywhere;
+  box-shadow: 0 16px 64px #080f1b10;
+}
+.account svg { color: var(--orange); }
+.account h1 { font-size: 2rem; line-height: 1.2; margin: 14px 0 28px; letter-spacing: -.03em; }
+.account h2 { font-size: 1.2rem; margin: 28px 0 12px; }
+.account form { display: grid; gap: 18px; margin: 18px 0; }
+.account label { font-weight: 600; font-size: .95rem; min-width: 0; }
+.account small { display: block; color: var(--lm-muted); margin-top: 6px; }
+.account input:not([type=checkbox]) {
+  display: block; width: 100%; min-width: 0; padding: 12px; margin-top: 6px;
+  background: var(--lm-canvas); color: inherit; border-radius: 9px; border: 1px solid var(--lm-muted);
+}
+.account button { min-height: 46px; padding: 10px 16px; background: var(--lm-blue); color: var(--lm-ink); font-weight: 700; border-radius: 10px; }
+.account nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+.account a { color: var(--lm-link); text-decoration: underline; }
+
 :root {
   --lm-ink: #080F1B;
   --lm-midnight: var(--lm-ink);
