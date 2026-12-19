@@ -21,6 +21,8 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm --prefix web ci
+      - run: npm --prefix codegen ci
+      - run: npm --prefix codegen run generate && git diff --exit-code -- web/app/api/schema.d.ts
       - run: npm --prefix tests ci
       - run: node_modules/.bin/eslint web/app
       - run: npm --prefix web run build

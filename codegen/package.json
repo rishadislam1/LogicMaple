@@ -1,0 +1,11 @@
+{
+  "name": "logicmaple-codegen",
+  "private": true,
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o ../web/app/api/schema.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}
