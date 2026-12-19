@@ -1,4 +1,11 @@
-# React + TypeScript + Vite
+# LogicMaple
+
+Run `npm ci` and `npm --prefix web ci` once from this repository root.
+Use `npm run dev` to open the Next.js app at http://localhost:5173.
+For a production preview run `npm run build` followed by `npm run preview`.
+Use the local HTTPS Compose stack for API-backed features.
+
+## Legacy Vite template notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

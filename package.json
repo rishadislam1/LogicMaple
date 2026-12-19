@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm --prefix web run dev -- --port 5173",
+    "build": "npm --prefix web run build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "npm --prefix web run start -- --port 5173"
   },
   "dependencies": {
     "react": "^19.3.1",
