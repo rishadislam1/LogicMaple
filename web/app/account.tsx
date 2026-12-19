@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { realtime } from './realtime'
 import { change } from './admin/actions'
 import { ShieldCheck } from 'lucide-react'
 import { useSettings } from './store'
@@ -26,6 +28,7 @@ export default function Account({ action }: { action: string }) {
   const [notice, say] = useState('')
   const [busy, wait] = useState(false)
   const [setup, setSetup] = useState<Reply>()
+  const dispatch = useDispatch()
   const settings = action === 'settings'
   const title = (key:string) => titles[key][bn ? 1 : 0]
   const link = (key:string) => <a href={'/auth/'+key}>{title(key)}</a>
@@ -74,6 +77,8 @@ export default function Account({ action }: { action: string }) {
         : mode === 'reset' ? await api.POST('/v1/auth/reset',{ headers, body:{ email,token,password } })
         : await api.POST('/v1/auth/login',{ headers, body:{ email,password,code,recovery:mode === 'recovery' } })
       if (!data) throw Error()
+      // Dispose live sockets before leaving; the server also closes them when the session is deleted.
+      if (mode === 'logout') dispatch(realtime.actions.stop())
       if (data.status === 'invalid') {
         say(t('Check your details and try again. Expired codes must be replaced.','তথ্য যাচাই করুন। মেয়াদ শেষ হলে নতুন কোড নিন।'))
       } else if (mode === 'setup') setSetup(data)

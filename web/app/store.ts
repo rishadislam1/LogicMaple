@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { createDirectoryClient } from './api/client'
 import type { components } from './api/schema'
 import type { Preferences } from './preferences'
+import { live, realtime, realtimeMiddleware } from './realtime'
 
 type Country = components['schemas']['CountryView']
 type RequestIssue = 'session' | 'denied' | 'busy' | 'offline' | 'unavailable'
@@ -54,9 +55,9 @@ const settings = createSlice({
 
 export function makeStore(preferences: Preferences) {
   return configureStore({
-    reducer: { settings: settings.reducer, directory: directory.reducer },
+    reducer: { settings: settings.reducer, directory: directory.reducer, live: live.reducer, realtime: realtime.reducer },
     preloadedState: { settings: preferences },
-    middleware: defaults => defaults().concat(directory.middleware),
+    middleware: defaults => defaults().concat(directory.middleware, live.middleware, realtimeMiddleware),
   })
 }
 

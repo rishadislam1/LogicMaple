@@ -76,7 +76,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S37 | `/admin/community/{reports,comments,appeals,qa,testimonials,tickets,knowledge}` | reports, comments, appeals, Q&A, testimonials, support tickets and knowledge base | Moderator or assigned support agent | community | admin | 37,49 | planned |
 | S38 | `/admin/notifications/{templates,broadcasts,preview,consent,delivery,bounces,opt-outs}` | templates, broadcasts with preview and consent filters, delivery, bounces and opt-outs | Notification operator with consent scope | notifications | admin | 38 | planned |
 | S39 | `/admin/ai/{providers,usage,budgets,prompts,evaluation,consent,kill-switch}` | providers, redacted usage, budgets, prompts, evaluation, consent policy and kill switch | AI administrator, redacted auditor | ai | admin | 39 | planned |
-| S40 | `/admin/operations/{analytics,search,privacy,retention,jobs,health,features,localization,storage,integrations,backups,audit-exports}` | analytics, search quality, privacy requests, retention, jobs, health, feature flags, localization, storage, integrations, backups and audit exports | Operations staff with per-action grants | operations | admin | 49,51 | planned |
+| S40 | `/admin/operations/{analytics,search,privacy,retention,jobs,health,features,localization,storage,integrations,backups,audit-exports}` | analytics, search quality, privacy requests, retention, jobs, health, feature flags, localization, storage, integrations, backups and audit exports | Operations staff with per-action grants | operations | admin | 09,49,51 | partial |
 | S41 | `/tools`, `/store/tools` | /tools remains the free student utilities hub. /store/tools is the paid automation catalogue. Do not combine their filters or permissions. | Guest, separate free and retail scopes | automation | filters | 20,41 | planned |
 | S42 | `/store/tools/[slug]`, `/store/tools/[slug]/{features,screenshots,sample,versions,requirements,privacy,licence,support,courses}` | features, screenshots, sample runner, versions, requirements, privacy, licence terms, support and related courses | Guest, sandbox sample only | automation | tabs | 41,42 | planned |
 | S43 | `/me/tools`, `/me/purchases/tools`, `/me/purchases/tools/[id]/{grant,devices,downloads,builds,installation,updates,support}` | grants, devices, download history, builds, installation, update notices and support | Owner for drafts, licensed buyer for downloads | licensing | list | 39,43,44 | planned |
@@ -116,3 +116,14 @@ GET /v1/auth/admin/workspace takes section, page and optional query. GET /export
 | /media/open | Short-lived fragment link. Anonymous public access or matching private identity. Explicit download and expired/denied state. | MediaBoundaries |
 
 GET /v1/media lists authorized metadata by kind, scope, query and page. POST /upload, POST /{id}/scan, PUT and DELETE /{id} use CSRF under the same prefix. GET /{id}/link and GET /content check rights and permissions again. Empty, loading, inaccessible, rejected, expired and referenced states use stacked controls on narrow screens. External channels, transcodes and caption editors remain planned.
+
+## 09 Real-time event delivery
+
+| Surface | Permission and actions | Evidence |
+|---|---|---|
+| Notification drawer (public header and admin sidebar) | Signed-in members only. Shows live status, unread count, account and staff notices, mark read and mark all read. Links lead to invitations, sign-in or sessions. Loading, empty, retry, rate-limited and ended-session states. | RealtimeDeliveryAndRevocation, home.mjs |
+| /admin/operations/jobs | Data steward, administrator or owner with MFA. Shows live status, pending, running, completed and failed counts and the 25 most relevant Directory jobs. Replay of a failed job requires confirmation and is audited. Denied and retry states. | RealtimeDeliveryAndRevocation, home.mjs |
+| /hubs/notifications | Any signed-in session. Typed Notice and Revoked messages. Same-host Origin only, rate limited. | RealtimeDeliveryAndRevocation, RealtimeAcrossTwoInstances |
+| /hubs/jobs | Same roles as the monitor, checked on connect and on every revalidation. | RealtimeDeliveryAndRevocation |
+
+GET /v1/notifications takes after and limit 1–50. POST /v1/notifications/{id}/read and POST /v1/notifications/read-all affect only the caller and require CSRF. GET /v1/realtime/jobs and POST /v1/realtime/jobs/replay require the monitor roles. Socket messages carry a version and identifiers only. The browser refetches through these endpoints. Caddy forwards /hubs/* with WebSocket upgrade, stream retention and cookie affinity. S38 notification templates, broadcasts and preferences remain planned. S40 is partial: only the jobs view exists.

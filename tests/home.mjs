@@ -189,7 +189,203 @@ async function searchAndErrors() {
   console.log('Search, auth errors, route boundary, reset and 404 passed')
 }
 
+async function until(check, what, ms = 8000) {
+  const end = Date.now() + ms
+  while (!await check()) {
+    if (Date.now() > end) throw Error('Timed out waiting for ' + what)
+    await new Promise(resolve => setTimeout(resolve, 50))
+  }
+}
+
+// Emulates the SignalR JSON protocol over WebSockets so the real browser middleware is exercised.
+async function mockHub(page, name, allow = () => true) {
+  const hub = { sockets: [], negotiations: 0, closed: 0 }
+  await page.route(`**/hubs/${name}/negotiate*`, route => {
+    hub.negotiations++
+    if (!allow()) return route.fulfill({ status: 403 })
+    return route.fulfill({ json: { negotiateVersion: 1, connectionId: 'c' + hub.negotiations, connectionToken: 't' + hub.negotiations,
+      availableTransports: [{ transport: 'WebSockets', transferFormats: ['Text', 'Binary'] }] } })
+  })
+  await page.routeWebSocket(new RegExp(`/hubs/${name}\\?`), ws => {
+    hub.sockets.push(ws)
+    ws.onMessage(message => { if (String(message).includes('"protocol"')) ws.send('{}\u001e') })
+    ws.onClose(() => { hub.closed++ })
+  })
+  hub.send = (target, ...args) => hub.sockets.at(-1).send(JSON.stringify({ type: 1, target, arguments: args }) + '\u001e')
+  hub.drop = () => hub.sockets.at(-1).close({ code: 1011, reason: 'test drop' })
+  return hub
+}
+
+async function liveUpdates() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    page.setDefaultTimeout(8000)
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    const cookies = [{ url: base, name: 'lm-signed-in', value: '1' }]
+    if (width === 768) cookies.push({ url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' })
+    await page.context().addCookies(cookies)
+    let fetches = 0, status = 200, marked = []
+    const item = (seq, read, kind = 'role-invited') => ({ id: '00000000-0000-0000-0000-00000000000' + seq, seq, kind,
+      detail: 'author', created: '2026-12-19T10:00:00Z', read })
+    let items = [item(1, false)]
+    await page.route('**/api/v1/notifications*', route => {
+      fetches++
+      if (status !== 200) return route.fulfill({ status, json: { detail: 'private diagnostics' } })
+      return route.fulfill({ json: { items, latest: Math.max(0, ...items.map(n => n.seq)), unread: items.filter(n => !n.read).length } })
+    })
+    await page.route('**/api/v1/notifications/**', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      marked.push(new URL(route.request().url()).pathname)
+      items = items.map(n => ({ ...n, read: true }))
+      return route.fulfill({ status: 204 })
+    })
+    await page.route('**/api/v1/auth/**', route => {
+      const url = route.request().url()
+      if (url.endsWith('/logout')) return route.fulfill({ json: { status: 'ok' },
+        headers: { 'set-cookie': 'lm-signed-in=; Max-Age=0; Path=/' } })
+      return route.fulfill({ json: url.endsWith('/inbox') ? [] : { token: 'fixture', email: 'member@example.test', id: 'm',
+        roles: ['student'], sessions: [], displayName: '', mfa: false, analytics: false, ai: false, status: 'ok' } })
+    })
+    const hub = await mockHub(page, 'notifications')
+    await page.goto(base, { waitUntil: 'networkidle' })
+    const bell = page.locator('header .bell')
+    await bell.waitFor()
+    await page.locator('header .bell .count').waitFor()
+    assert.equal(hub.negotiations, 1)
+    await until(() => hub.sockets.length === 1, 'socket')
+    await noOverflow(page)
+    await bell.click()
+    await page.locator('.notices .link[data-state=online]').waitFor()
+    await page.locator('.notices li[data-read=false]').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/notices-' + width + '.png' })
+
+    // Duplicate and stale signals do not refetch. A newer sequence does, even after a gap.
+    await until(() => fetches >= 1, 'initial fetch')
+    let before = fetches
+    hub.send('Notice', { v: 1, seq: 1, id: item(1).id, kind: 'role-invited' })
+    hub.send('Notice', { v: 2, seq: 9, id: item(1).id, kind: 'role-invited' })
+    await page.waitForTimeout(400)
+    assert.equal(fetches, before)
+    items = [item(3, false, 'session-ended'), ...items]
+    hub.send('Notice', { v: 1, seq: 3, id: item(3).id, kind: 'session-ended' })
+    await until(() => fetches === before + 1, 'refetch after newer signal')
+    hub.send('Notice', { v: 1, seq: 3, id: item(3).id, kind: 'session-ended' })
+    await page.waitForTimeout(400)
+    assert.equal(fetches, before + 1)
+    await page.locator('.notices li').nth(1).waitFor()
+
+    // A dropped socket reconnects through negotiation and refreshes state to recover missed events.
+    before = fetches
+    items = [item(4, false, 'role-changed'), ...items]
+    hub.drop()
+    await until(() => hub.negotiations === 2 && hub.sockets.length === 2, 'reconnect')
+    await until(() => fetches > before, 'state refresh after reconnect')
+    await page.locator('.notices li').nth(2).waitFor()
+    await page.locator('.notices .link[data-state=online]').waitFor()
+    await page.locator('.notices button.text').first().click()
+    await until(() => marked.includes('/api/v1/notifications/read-all'), 'mark all read')
+    await until(async () => await page.locator('.notices li[data-read=false]').count() === 0, 'all read')
+    await audit(page)
+    await page.keyboard.press('Escape')
+
+    // Logout disposal: the client stops its socket before navigation and does not reconnect afterwards.
+    await page.goto(base + '/me/settings', { waitUntil: 'networkidle' })
+    await until(() => hub.sockets.length === 3, 'settings socket')
+    const closedBefore = hub.closed
+    const negotiated = hub.negotiations
+    await page.locator('.account > button').last().click()
+    await page.waitForURL('**/auth/sign-in')
+    await until(() => hub.closed > closedBefore, 'socket disposed on logout')
+    await page.waitForLoadState('networkidle')
+    assert.equal(hub.negotiations, negotiated)
+    assert.equal(await page.locator('.bell').count(), 0)
+
+    // Revocation from the server ends the session view without retrying.
+    await page.context().addCookies([{ url: base, name: 'lm-signed-in', value: '1' }])
+    await page.goto(base, { waitUntil: 'networkidle' })
+    await until(() => hub.sockets.length === 4, 'fresh socket')
+    status = 401
+    hub.send('Revoked')
+    await page.locator('header .bell').waitFor({ state: 'detached' })
+    assert.ok(!(await page.evaluate(() => document.cookie)).includes('lm-signed-in=1'))
+    await page.waitForTimeout(400)
+    assert.equal(hub.negotiations, 4)
+    assert.doesNotMatch(await page.locator('body').innerText(), /private diagnostics/)
+    assert.deepEqual(errors, [])
+    await page.close()
+  }
+  console.log('Notification drawer, dedupe, reconnect refresh, logout disposal, revocation and axe passed')
+}
+
+async function jobMonitor() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    page.setDefaultTimeout(8000)
+    const cookies = [{ url: base, name: 'lm-signed-in', value: '1' }]
+    if (width === 768) cookies.push({ url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' })
+    await page.context().addCookies(cookies)
+    let allowed = true, fetches = 0, replays = []
+    let snapshot = { version: 'a1', pending: 1, running: 0, completed: 4, failed: 1, recent: [
+      { key: 'invalidate:synthetic', kind: 'InvalidatePages', state: 'failed', attempts: 5, replays: 0, due: '2026-12-19T10:00:00Z', finished: '2026-12-19T10:01:00Z', error: 'Synthetic' },
+      { key: 'country:synthetic:2', kind: 'CountryChanged', state: 'completed', attempts: 1, replays: 0, due: '2026-12-19T09:00:00Z', finished: '2026-12-19T09:00:01Z', error: null }] }
+    await page.route('**/api/v1/auth/admin/workspace*', route => route.fulfill({ json: {
+      sections: allowed ? ['dashboard', 'permissions', 'jobs'] : ['dashboard', 'permissions'], users: 1, sessions: 1, invitations: 0,
+      roles: [], notice: '', showNotice: false, rows: [], more: false } }))
+    await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { token: 'fixture' } }))
+    await page.route('**/api/v1/notifications*', route => route.fulfill({ json: { items: [], latest: 0, unread: 0 } }))
+    await page.route('**/api/v1/realtime/jobs', route => {
+      fetches++
+      return allowed ? route.fulfill({ json: snapshot }) : route.fulfill({ status: 403 })
+    })
+    await page.route('**/api/v1/realtime/jobs/replay', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      replays.push(route.request().postDataJSON().key)
+      return route.fulfill({ status: 204 })
+    })
+    await mockHub(page, 'notifications')
+    const jobs = await mockHub(page, 'jobs', () => allowed)
+    page.on('dialog', dialog => dialog.accept())
+    const wrong = await page.goto(base + '/admin/access/jobs')
+    assert.equal(wrong.status(), 404)
+    await page.goto(base + '/admin/operations/jobs', { waitUntil: 'networkidle' })
+    await page.locator('.desk .live[data-state=online]').waitFor()
+    await page.locator('.desk .state[data-state=failed]').waitFor()
+    await page.locator('.desk aside .bell').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/jobs-' + width + '.png', fullPage: true })
+    let before = fetches
+    jobs.send('Jobs', { v: 1, version: 'a1' })
+    await page.waitForTimeout(400)
+    assert.equal(fetches, before)
+    snapshot = { ...snapshot, version: 'b2', running: 1, pending: 0 }
+    jobs.send('Jobs', { v: 1, version: 'b2' })
+    await until(() => fetches === before + 1, 'job refetch')
+    await page.locator('.desk .metrics.jobs div').nth(1).getByText(width === 768 ? '১' : '1').waitFor()
+    jobs.send('Jobs', { v: 1, version: 'b2' })
+    await page.waitForTimeout(400)
+    assert.equal(fetches, before + 1)
+    await page.locator('.desk .jobs li button').click()
+    await until(() => replays.length === 1, 'replay request')
+    assert.deepEqual(replays, ['invalidate:synthetic'])
+    await page.locator('.desk .jobs [role=status]:not(:empty)').waitFor()
+    // Losing the role: the server sends Revoked and every refetch is denied.
+    allowed = false
+    jobs.send('Revoked')
+    await page.locator('.desk [role=alert]').waitFor()
+    assert.equal(await page.locator('.desk .jobs li').count(), 0)
+    await audit(page)
+    await page.close()
+  }
+  console.log('Live job monitor version dedupe, replay, revocation and axe passed')
+}
+
 try {
+  await liveUpdates()
+  await jobMonitor()
   for (const width of [360,768,1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
     if (width === 768) await page.context().addCookies([

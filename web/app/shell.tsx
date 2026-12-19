@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
 import { usePathname } from 'next/navigation'
+import { useDispatch } from 'react-redux'
+import { NotificationBell } from './notifications'
+import { realtime } from './realtime'
 import { createDirectoryClient } from './api/client'
 import { Brand } from './brand'
 import { currencies } from './preferences'
@@ -23,6 +26,12 @@ function Links({ close, filter = '' }: { close?: () => void; filter?: string }) 
 type Section = 'menu' | 'search' | 'preferences'
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname()
+  const dispatch = useDispatch()
+  // One live connection per signed-in browser store, shared by every screen.
+  useEffect(() => {
+    dispatch(realtime.actions.start())
+    return () => { dispatch(realtime.actions.stop()) }
+  }, [dispatch])
   if (path === '/admin' || path.startsWith('/admin/')) return <>{children}</>
   return <PublicShell>{children}</PublicShell>
 }
@@ -68,6 +77,7 @@ function PublicShell({ children }: { children: ReactNode }) {
       <nav aria-label={bn ? 'প্রধান' : 'Primary'}><Links /></nav>
       {project}
       <div className="utilities">
+        <NotificationBell />
         <button className="icon" aria-label={titles.search} aria-keyshortcuts="/" aria-haspopup="dialog"
           onClick={() => setPanel('search')}><Search size={21} /></button>
         {preferences}

@@ -36,3 +36,17 @@
   .desk .metrics { grid-template-columns:1fr; }
   .desk .metrics div { display:flex; align-items:center; justify-content:space-between; }
 }
+.desk .live { display:flex; align-items:center; gap:8px; margin:0 0 12px; }
+.desk .metrics.jobs { grid-template-columns:repeat(4,1fr); margin-top:24px; }
+.desk .jobs h2 { font-size:1.4rem; margin:0; }
+.desk .state { padding:3px 12px; border-radius:99px; font-size:.85rem; font-weight:700; background:var(--wash); }
+.desk .state[data-state=failed] { background:#FF4C2B; color:#080F1B; }
+.desk .state[data-state=running] { background:#329DD2; color:#080F1B; }
+.desk .bell { color:#080F1B; margin-top:8px; }
+.desk .bell .count { border:2px solid #080F1B; }
+.desk dialog button { background:none; color:inherit; padding:0; min-height:24px; }
+.desk dialog .icon { min-height:42px; }
+.desk .notices li { display:grid; justify-content:stretch; padding:14px 0 14px 12px; }
+.desk .notices ul { margin:0; }
+@media(max-width:1100px) { .desk .metrics.jobs { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:800px) { .desk .metrics.jobs { grid-template-columns:1fr; } }
