@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { change } from './admin/actions'
 import { ShieldCheck } from 'lucide-react'
 import { useSettings } from './store'
 import { createDirectoryClient } from './api/client'
@@ -20,6 +21,7 @@ const titles: Record<string,string[]> = {
 export default function Account({ action }: { action: string }) {
   const bn = useSettings().language === 'bn'
   const t = (en:string, bangla:string) => bn ? bangla : en
+  const [invites, setInvites] = useState<components['schemas']['AdminRow'][]>([])
   const [me, setMe] = useState<Profile>()
   const [notice, say] = useState('')
   const [busy, wait] = useState(false)
@@ -29,6 +31,9 @@ export default function Account({ action }: { action: string }) {
   const link = (key:string) => <a href={'/auth/'+key}>{title(key)}</a>
   useEffect(() => {
     if (!settings) return
+    api.GET('/v1/auth/admin/inbox').then(({ data }) => {
+      if (data) setInvites(data)
+    }).catch(() => say(bn ? 'সংযোগ নেই' : 'Connection failed'))
     api.GET('/v1/auth/me').then(({ data, response }) => {
       if (response.status === 401) location.replace('/auth/sign-in')
       else if (data) setMe(data)
@@ -105,6 +110,19 @@ export default function Account({ action }: { action: string }) {
       <pre>{setup.recoveryCodes.join('\n')}</pre>{link('sign-in')}
     </> : <>
       <p>{me.email}</p>
+      {me.roles.some(role => !['student','buyer','client'].includes(role)) &&
+        <a href="/admin">{t('Admin workspace','প্রশাসন')}</a>}
+      {invites.map(invite => <p key={invite.id}>{t('Staff invitation','কর্মীর আমন্ত্রণ')} · {invite.label}
+        {me.mfa ? <button disabled={busy} onClick={async ()=>{
+          if (!confirm(t('Accept and sign in again?','গ্রহণ করে আবার সাইন ইন করবেন?'))) return
+          wait(true)
+          try {
+            if (await change('accept', invite.id) === 204) location.assign('/auth/sign-in')
+            else say(t('Invitation unavailable','আমন্ত্রণ পাওয়া যায়নি'))
+          } catch { say(t('Connection failed','সংযোগ ব্যর্থ')) }
+          finally { wait(false) }
+        }}>{t('Accept','গ্রহণ')}</button> : t('Set up MFA first','আগে এমএফএ চালু করুন')}
+      </p>)}
       <form onSubmit={e=>{e.preventDefault(); void submit('save',new FormData(e.currentTarget),me.id)}}>
         <label>{t('Display name','নাম')}<input name="displayName" defaultValue={me.displayName} maxLength={80}/></label>
         <label><input type="checkbox" name="analytics" defaultChecked={me.analytics}/> {t('Allow usage analytics','ব্যবহার বিশ্লেষণের অনুমতি')}</label>

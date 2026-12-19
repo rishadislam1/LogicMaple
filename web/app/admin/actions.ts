@@ -1,0 +1,13 @@
+import { createDirectoryClient } from '../api/client'
+
+export const api = createDirectoryClient()
+export const route = (key:string) => key === 'dashboard' ? '/admin' : '/admin/access/' + key
+
+export async function change(action:string, id:string, value = '') {
+  const { data } = await api.GET('/v1/auth/csrf')
+  if (!data) throw Error()
+  const { response } = await api.POST('/v1/auth/admin/change', {
+    headers: { 'X-CSRF': data.token }, body: { action, id, value }
+  })
+  return response.status
+}

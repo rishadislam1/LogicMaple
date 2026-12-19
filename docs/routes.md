@@ -64,8 +64,8 @@ The API column names the intended service area. No endpoints are implied before 
 | S25 | `/me/settings`, `/me/settings/{security,mfa,sessions,email,notifications,privacy,export,remove}` | security, MFA, sessions, email, notifications, privacy, export and account removal | Owner, reauthenticate for sensitive actions | settings | form | 06,38,51 | partial |
 | S26 | `/me/inbox`, `/me/inbox/[id]/reply`, `/me/support`, `/me/support/[id]/{ticket,appeal}` | updates, replies, tickets and appeal tracking | Own thread or ticket | inbox | list | 37,38 | planned |
 | S27 | `/studio`, `/studio/courses`, `/studio/courses/[id]/{builder,curriculum,preview,media,questions,grading,qa,learners,completion,analytics}` | instructor dashboard, course list, builder, curriculum, previews, media, questions, grading, Q&A, learners, completion and course analytics | Assigned instructor | instructor | tabs | 32,35,36,37 | planned |
-| S28 | `/admin`, `/admin/{actions,alerts,activity,approvals}` | dashboard, quick actions, operational alerts, activity and approval queue | Staff with dashboard permission | dashboard | list | 07 | planned |
-| S29 | `/admin/access/{users,staff,invitations,roles,permissions,sessions,restrictions,audit}` | users, staff, invitations, roles, permissions, sessions, account restrictions and audit | Access administrator or read-only auditor | access | admin | 06,07 | planned |
+| S28 | `/admin`, `/admin/{actions,alerts,activity,approvals}` | dashboard, quick actions, operational alerts, activity and approval queue | Staff with dashboard permission | dashboard | list | 07 | partial |
+| S29 | `/admin/access/{users,staff,invitations,roles,permissions,sessions,restrictions,audit}` | users, staff, invitations, roles, permissions, sessions, account restrictions and audit | Access administrator or read-only auditor | access | admin | 06,07 | partial |
 | S30 | `/admin/directory/{countries,regions,cities,institutions,campuses,accreditation,aliases,portals,disciplines,levels,languages,translations}` | countries, regions, cities, institutions, campuses, accreditation, aliases, portals, disciplines, levels, languages and translations | Directory editor, publisher approves | directory | admin | 10,50 | planned |
 | S31 | `/admin/admissions/{programmes,versions,intakes,rounds,deadlines,fees,scoring,exceptions,simulator,scholarships,grants,visa,rates,costs}` | programmes, versions, intakes, rounds, deadlines, fees, scoring rules, exceptions, eligibility simulator, scholarships, grants, visa evidence, exchange rates and cost assumptions | Admissions editor, reviewer approves | admissions | admin | 11,12,20,22,23,24 | planned |
 | S32 | `/admin/data/{rights,mappings,coverage,imports,scheduler,logs,failures,snapshots,diffs,conflicts,merge,split,staging,review,overrides,rollback,corrections,freshness}` | source rights, mappings, country coverage, imports, scheduler, logs, failed jobs, snapshots, diffs, conflicts, merge/split, staging review, overrides, rollback, corrections and freshness | Data operator, independent reviewer for rights and publication | data | admin | 12,13,14,15,16,17 | planned |
@@ -92,3 +92,17 @@ The API column names the intended service area. No endpoints are implied before 
 S15 uses POST /v1/auth/{register,verify,resend,login,recover,reset}. MFA and recovery submit the login challenge. The expired view links to replacement requests. A fresh GET /v1/auth/csrf supplies X-CSRF. Show pending, invalid details and unavailable states without disclosing recovery eligibility.
 
 S25 delivers one /me/settings view with GET /v1/auth/me, owner-only GET and PUT /v1/auth/{id}, POST /v1/auth/{mfa,logout} and DELETE /v1/auth/sessions/{id}. The current device remains visible when no others exist. Redirect unauthenticated visitors to sign-in. Dedicated subroutes and later notification, export and removal work remain planned. Both families use a single column on mobile. Tests use AccountBoundaries and tests/home.mjs.
+
+## 07 Admin workspace
+
+| Route | Permission and action | Evidence |
+|---|---|---|
+| /admin | MFA staff see verified user, active session and pending invitation totals. Search and quick links use permitted sections. | S28 |
+| /admin/access/permissions | MFA staff see role-to-section matrix. Project and product grants remain resource scoped. | S29, S49 |
+| /admin/access/{users,staff,sessions} | Administrators and owners filter verified users by email and terminate sessions. | S29 |
+| /admin/access/{roles,invitations} | Owners grant and remove staff roles or invite verified members. Cancel pending invitations. Last owner protected. | S29 |
+| /me/settings | Recipient sees pending invitations. Acceptance requires MFA and a new sign-in. | S25 |
+| /admin/access/{audit,history} | Reviewer, administrator and owner read changes or filter access events. No edits. | S29 |
+| /admin/access/{flags,settings} | Administrator and owner control a public notice. GET /v1/site returns only the enabled announcement. | S29 |
+
+GET /v1/auth/admin/workspace takes section, page and optional query. GET /export under the same prefix limits CSV to the current authorized users, staff, history or audit page. GET /inbox is recipient-only. POST /change requires CSRF and fresh server permission checks. Empty, retry, denied, signed-out and conflict states share the workspace. Narrow screens use horizontal command navigation and wrapping lists. Tests use AccountBoundaries and tests/home.mjs. Additional planned family routes above, including approvals and restrictions, are outside this prompt.

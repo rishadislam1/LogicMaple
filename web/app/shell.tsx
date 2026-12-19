@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { createDirectoryClient } from './api/client'
 import { Brand } from './brand'
 import { currencies } from './preferences'
 import { usePreferences, useSettings } from './store'
@@ -20,11 +22,22 @@ function Links({ close, filter = '' }: { close?: () => void; filter?: string }) 
 
 type Section = 'menu' | 'search' | 'preferences'
 export function Shell({ children }: { children: ReactNode }) {
+  const path = usePathname()
+  if (path === '/admin' || path.startsWith('/admin/')) return <>{children}</>
+  return <PublicShell>{children}</PublicShell>
+}
+
+function PublicShell({ children }: { children: ReactNode }) {
   const { theme, language, currency } = useSettings()
   const save = usePreferences()
   const bn = language === 'bn'
   const [panel, setPanel] = useState<Section>()
   const [filter, setFilter] = useState('')
+  const [announcement, announce] = useState('')
+  useEffect(() => {
+    createDirectoryClient().GET('/v1/site').then(({data}) => announce(data?.message ?? ''))
+      .catch(() => announce(''))
+  }, [])
   const [notice, setNotice] = useState('')
   const dismiss = useCallback(() => setNotice(''), [])
   const close = () => { setPanel(undefined); setFilter('') }
@@ -66,6 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
           aria-expanded={panel === 'menu'} onClick={() => setPanel('menu')}><Menu /></button>
       </div>
     </div></header>
+    {announcement && <div role="status" className="wrap" style={{overflowWrap:'anywhere',paddingBlock:12,borderBottom:'3px solid var(--orange)'}}>{announcement}</div>}
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
       <Brand full />

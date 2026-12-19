@@ -195,8 +195,8 @@ try {
     if (width === 768) await page.context().addCookies([
       { url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' }
     ])
-    await page.route('**/api/v1/auth/**', route => route.fulfill({ json: {
-      email: 'test@example.test', id: 'test', sessions: [], displayName: '', mfa: false,
+    await page.route('**/api/v1/auth/**', route => route.fulfill({ json: route.request().url().endsWith('/inbox') ? [] : {
+      email: 'test@example.test', id: 'test', roles: ['student'], sessions: [], displayName: '', mfa: false,
       analytics: false, ai: false, status: 'invalid', token: 'fixture'
     } }))
     for (const path of ['auth/register','auth/sign-in','me/settings']) {
@@ -214,6 +214,38 @@ try {
     await page.close()
   }
   console.log('Accounts layout and axe passed')
+  for (const width of [360,768,1440]) {
+    const page = await browser.newPage({ viewport:{ width,height:900 } })
+    if (width === 768) await page.context().addCookies([
+      { url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' }
+    ])
+    let owner = false
+    await page.route('**/api/v1/auth/admin/workspace*', route => {
+      const section = new URL(route.request().url()).searchParams.get('section')
+      if (!owner && section === 'roles') return route.fulfill({status:403})
+      return route.fulfill({ json: {
+        sections:owner ? ['dashboard','roles','permissions','invitations','staff','sessions','users','flags','settings','history','audit'] : ['dashboard','permissions'],
+        users:12, sessions:3, invitations:1, roles:['editor','owner'], notice:'', showNotice:false,
+        rows:section==='roles' ? [{id:'1',label:'editor@example.test',detail:'editor'}] : [], more:false
+      } })
+    })
+    await page.goto(base+'/admin')
+    await page.locator('.metrics').waitFor()
+    assert.equal(await page.locator('a[href*="/roles"],select[name=role]').count(),0)
+    await page.locator('aside input').fill('permissions')
+    assert.equal(await page.locator('aside nav a').count(),1)
+    await audit(page)
+    await page.goto(base+'/admin/access/roles')
+    await page.locator('.desk').getByRole('alert').waitFor()
+    assert.equal(await page.locator('select[name=role]').count(),0)
+    owner = true
+    await page.reload()
+    await page.locator('select[name=role]').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    await page.close()
+  }
+  console.log('Admin editor denial, command filter, owner controls and axe passed')
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()
