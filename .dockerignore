@@ -1,0 +1,6 @@
+**
+!src/assets/images/LogicMaple-*.png
+!web/app/**
+!web/package*.json
+!web/tsconfig.json
+!web/next.config.mjs

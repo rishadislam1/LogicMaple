@@ -1,0 +1,37 @@
+/* LogicMaple | Import once at the application root. */
+:root {
+  --lm-midnight: #03122D;
+  --lm-ink: #0A1A3C;
+  --lm-blue: #015CFE;
+  --lm-cyan: #00D9FB;
+  --lm-white: #FFFFFF;
+  --lm-mist: #F4F8FF;
+  --lm-slate: #475569;
+  --lm-night-panel: #102449;
+  --lm-pale: #DCE8FF;
+  --lm-deep-blue: #0049CF;
+}
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --lm-canvas: var(--lm-mist);
+  --lm-surface: var(--lm-white);
+  --lm-text: var(--lm-ink);
+  --lm-muted: var(--lm-slate);
+  --lm-action: var(--lm-blue);
+  --lm-on-action: var(--lm-white);
+  --lm-action-hover: var(--lm-deep-blue);
+  --lm-link: var(--lm-deep-blue);
+  --lm-focus: var(--lm-blue);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --lm-canvas: var(--lm-midnight);
+  --lm-surface: var(--lm-night-panel);
+  --lm-text: var(--lm-white);
+  --lm-muted: var(--lm-pale);
+  --lm-action: var(--lm-cyan);
+  --lm-on-action: var(--lm-midnight);
+  --lm-action-hover: var(--lm-pale);
+  --lm-link: var(--lm-cyan);
+  --lm-focus: var(--lm-cyan);
+}

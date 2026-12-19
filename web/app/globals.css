@@ -1,0 +1,34 @@
+@import "./tokens.css";
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.6 Inter, "Noto Sans Bengali", system-ui, sans-serif; }
+[data-theme] { min-height: 100vh; background: var(--lm-canvas); color: var(--lm-text); }
+header, main, footer { width: min(90%, 76rem); margin: auto; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 0; }
+strong { font-size: 1.45rem; letter-spacing: -.05em; }
+span { color: var(--lm-action); }
+button, a { font: inherit; font-weight: 600; border-radius: 2rem; padding: .7rem 1.1rem; cursor: pointer; }
+button { background: transparent; color: inherit; border: 1px solid currentColor; }
+a { display: inline-block; background: var(--lm-action); color: var(--lm-on-action); }
+a:hover { background: var(--lm-action-hover); }
+:focus-visible { outline: 3px solid var(--lm-focus); outline-offset: 5px; }
+main { display: grid; gap: 6vw; align-items: center; padding: clamp(2rem, 8vw, 8rem) 0; }
+h1, h2 { font-family: Manrope, system-ui, sans-serif; margin: 0; line-height: 1.07; letter-spacing: -.045em; }
+h1 { font-size: clamp(2.4rem, 5.1vw, 4.8rem); max-width: 13ch; text-wrap: balance; }
+h2 { font-size: 1.8rem; margin-bottom: 1.4rem; }
+p, small { color: var(--lm-muted); max-width: 55ch; }
+section > p { font-size: 1.15rem; margin: 1.6rem 0; }
+#guide { background: var(--lm-surface); padding: clamp(1.25rem, 3vw, 3rem); border-radius: 1.5rem; }
+details { border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+summary { color: var(--lm-link); font-weight: 650; cursor: pointer; padding: 1rem 0; }
+footer { text-align: center; padding-bottom: 2rem; }
+footer div { display: none; }
+@media (min-width: 560px) {
+  small { display: none; }
+  footer div { display: block; margin: auto; width: 480px; height: 194px;
+    background: var(--lm-white) url("../../src/assets/images/LogicMaple-3D.png") center / 444px auto no-repeat; }
+  [data-theme="dark"] footer div { background-color: var(--lm-midnight); background-image: url("../../src/assets/images/LogicMaple-2D.png"); }
+}
+@media (min-width: 960px) {
+  main { grid-template-columns: 1.2fr 1fr; }
+}
