@@ -385,12 +385,14 @@ async function sourceGovernance() {
       await form.locator('[name=' + name + ']').fill(value)
     await form.locator('input[value=fees]').check()
     await form.locator('input[name=retainSnapshots]').check()
+    await form.locator('input[name=allowAiExtraction]').check()
     await form.locator('button').click()
     await until(() => submitted.length === 1, 'source submission')
     assert.equal(submitted[0].destination, 'XA')
     assert.deepEqual(submitted[0].terms.fields, ['name', 'tuition'])
     assert.equal(submitted[0].terms.retainSnapshots, true)
     assert.equal(submitted[0].terms.allowBrowser, false)
+    assert.equal(submitted[0].terms.allowAiExtraction, true)
     await page.locator('.desk .sources > [role=status]:not(:empty)').waitFor()
     await noOverflow(page)
     await audit(page)
@@ -421,6 +423,91 @@ async function sourceGovernance() {
     await page.close()
   }
   console.log('Source rights, coverage matrix, denial and axe passed')
+}
+
+async function reconciliation() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    const id = 'b0000000-0000-4000-8000-000000000001'
+    let version = 1
+    let state = 'pending'
+    let target = null
+    let deny = false
+    const decisions = []
+    const digest = 'b'.repeat(64)
+    const row = () => ({
+      id, destination: 'DE', name: 'Computer Science', campus: 'North', cycle: 2026, category: 'fees',
+      state, sourceRevision: 2, version, target,
+    })
+    await mockHub(page, 'notifications')
+    await page.route('**/api/v1/auth/admin/workspace*', route => route.fulfill({ json: {
+      sections: ['dashboard', 'sources', 'coverage', 'reconciliation'], users: 1, sessions: 1, invitations: 0,
+      notice: '', showNotice: false, roles: [], rows: [], more: false,
+    } }))
+    await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { token: 'fixture' } }))
+    await page.route(/\/api\/v1\/extraction\/reviews(?:\/[^?]*)?(?:\?.*)?$/, async route => {
+      const request = route.request()
+      const pathname = new URL(request.url()).pathname
+      if (deny) return route.fulfill({ status: 403 })
+      if (pathname.endsWith('/decisions')) {
+        const body = request.postDataJSON()
+        decisions.push(body.action)
+        if (body.action === 'approve' && !body.acceptConflicts)
+          return route.fulfill({ status: 409, json: { reason: 'review-conflict' } })
+        if (body.action === 'merge') { target = id; state = 'resolved' }
+        if (body.action === 'approve') state = 'approved'
+        if (body.action === 'rollback') state = 'rolled-back'
+        version++
+        return route.fulfill({ status: 204 })
+      }
+      if (pathname.endsWith(id)) return route.fulfill({ json: {
+        review: row(), canApprove: true, targetVersion: target ? 3 : null, withdrawn: false,
+        evidenceUrl: 'https://registry.example.test/fees', digest, capturedAt: '2026-12-20T10:00:00Z',
+        identity: [{ field: 'campus', original: 'North', evidence: { locator: 'csv/2/3', start: 0, length: 5, digest } }],
+        fields: [{ field: 'tuition', value: 'EUR 1500', original: '1.500,00 EUR', confidence: 95, issue: null,
+          evidence: { locator: 'csv/2/5', start: 0, length: 12, digest } }],
+        matches: [{ id, name: 'Computer Science', campus: 'North', reason: 'scoped-alias' }],
+        current: target ? [{ field: 'tuition', value: state === 'approved' ? 'EUR 1500' : 'EUR 1200', override: false }] : [],
+        history: decisions.map(action => ({ action, at: '2026-12-20T10:00:00Z', note: 'Check the source', actor: id })),
+      } })
+      if (request.method() === 'POST') return route.fulfill({ json: { reviews: [id], replay: true } })
+      await route.fulfill({ json: { items: [row()], more: false, canApprove: true, canStage: true } })
+    })
+    await page.goto(base + '/admin/data/reconciliation')
+    await page.getByRole('button', { name: /Computer Science/ }).click()
+    const detail = page.getByRole('article', { name: 'Computer Science' })
+    await detail.getByLabel('Decision reason').fill('Campus and alias match')
+    await detail.getByRole('button', { name: 'Merge with match' }).click()
+    await detail.getByText('EUR 1200').waitFor()
+    await detail.getByText('Original wording and evidence span').click()
+    await detail.getByText('1.500,00 EUR').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/reconciliation-' + width + '.png', fullPage: true })
+    await detail.getByLabel('Decision reason').fill('Fee change verified')
+    await detail.getByRole('button', { name: 'Approve', exact: true }).click()
+    await page.getByText('Confirm the conflicting values after reading the evidence.').waitFor()
+    await detail.getByLabel('Accept proposed values for unprotected conflicts').check()
+    await detail.getByRole('button', { name: 'Approve', exact: true }).click()
+    await detail.getByRole('button', { name: 'Roll back latest decision' }).waitFor()
+    await detail.getByLabel('Decision reason').fill('Previous fee restored')
+    await detail.getByRole('button', { name: 'Roll back latest decision' }).click()
+    await detail.getByText(/Rolled back/).waitFor()
+    assert.deepEqual(decisions, ['merge', 'approve', 'approve', 'rollback'])
+    await page.getByText('Stage a snapshot').click()
+    await page.getByLabel('Acquisition run ID').fill(id)
+    await page.getByLabel('Academic cycle').fill('2026')
+    await page.getByLabel('Source column').fill('tuition')
+    await page.getByLabel('Approved field').fill('tuition')
+    await page.getByRole('button', { name: 'Extract proposals' }).click()
+    await page.getByText('Existing reviews reused.').waitFor()
+    await audit(page)
+    deny = true
+    await page.reload()
+    await page.getByRole('alert').getByText('Access denied or source rights changed.').waitFor()
+    await page.close()
+  }
+  console.log('Reconciliation stage, fee conflict, merge, approval, rollback, denial and axe passed')
 }
 
 async function jobMonitor() {
@@ -490,6 +577,7 @@ try {
   await liveUpdates()
   await jobMonitor()
   await sourceGovernance()
+  await reconciliation()
   for (const width of [360,768,1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
     if (width === 768) await page.context().addCookies([

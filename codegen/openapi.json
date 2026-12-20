@@ -1019,6 +1019,129 @@
         }
       }
     },
+    "/v1/extraction/reviews": {
+      "get": {
+        "tags": [
+          "testhost"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewPage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "testhost"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Staged"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/extraction/reviews/{id}": {
+      "get": {
+        "tags": [
+          "testhost"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/extraction/reviews/{id}/decisions": {
+      "post": {
+        "tags": [
+          "testhost"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
     "/v1/notifications": {
       "get": {
         "tags": [
@@ -2830,6 +2953,28 @@
           }
         }
       },
+      "CurrentField": {
+        "required": [
+          "field",
+          "value",
+          "override"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "override": {
+            "type": "boolean"
+          }
+        }
+      },
       "CutoffPrecision": {
         "type": "integer"
       },
@@ -3224,6 +3369,39 @@
           }
         }
       },
+      "EvidenceSpan": {
+        "required": [
+          "locator",
+          "start",
+          "length",
+          "digest"
+        ],
+        "type": "object",
+        "properties": {
+          "locator": {
+            "type": "string"
+          },
+          "start": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "length": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "digest": {
+            "type": "string"
+          }
+        }
+      },
       "ExceptionInput": {
         "required": [
           "category",
@@ -3263,6 +3441,84 @@
           },
           "value": {
             "type": "string"
+          }
+        }
+      },
+      "ExtractRequest": {
+        "required": [
+          "run",
+          "page",
+          "locale",
+          "category",
+          "cycle",
+          "nameColumn",
+          "idColumn",
+          "campusColumn",
+          "statusColumn",
+          "fields"
+        ],
+        "type": "object",
+        "properties": {
+          "run": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "cycle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nameColumn": {
+            "type": "string"
+          },
+          "idColumn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "campusColumn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "statusColumn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldMapping"
+            }
+          },
+          "method": {
+            "type": "string",
+            "default": "deterministic"
+          },
+          "subjectKind": {
+            "type": "string",
+            "default": "programme"
           }
         }
       },
@@ -3391,6 +3647,84 @@
           }
         }
       },
+      "FieldMapping": {
+        "required": [
+          "column",
+          "field",
+          "kind",
+          "currency",
+          "zone"
+        ],
+        "type": "object",
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "currency": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "zone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "FieldProposal": {
+        "required": [
+          "field",
+          "value",
+          "original",
+          "confidence",
+          "issue",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "original": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "confidence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "issue": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceSpan"
+          }
+        }
+      },
       "FieldView": {
         "required": [
           "id",
@@ -3490,6 +3824,25 @@
               "string"
             ],
             "format": "int32"
+          }
+        }
+      },
+      "IdentityEvidence": {
+        "required": [
+          "field",
+          "original",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "original": {
+            "type": "string"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/EvidenceSpan"
           }
         }
       },
@@ -3929,6 +4282,30 @@
           "recovery": {
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "MatchOption": {
+        "required": [
+          "id",
+          "name",
+          "campus",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "campus": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
           }
         }
       },
@@ -4559,6 +4936,264 @@
           }
         }
       },
+      "ReviewDecision": {
+        "required": [
+          "version",
+          "action",
+          "target",
+          "field",
+          "value",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          },
+          "target": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "field": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "replaceOverride": {
+            "type": "boolean",
+            "default": false
+          },
+          "targetVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "acceptConflicts": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ReviewDetail": {
+        "required": [
+          "review",
+          "fields",
+          "matches",
+          "current",
+          "history",
+          "evidenceUrl",
+          "digest",
+          "canApprove",
+          "targetVersion",
+          "withdrawn",
+          "capturedAt",
+          "identity"
+        ],
+        "type": "object",
+        "properties": {
+          "review": {
+            "$ref": "#/components/schemas/ReviewRow"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldProposal"
+            }
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchOption"
+            }
+          },
+          "current": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CurrentField"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewEvent"
+            }
+          },
+          "evidenceUrl": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "canApprove": {
+            "type": "boolean"
+          },
+          "targetVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "withdrawn": {
+            "type": "boolean"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "identity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentityEvidence"
+            }
+          }
+        }
+      },
+      "ReviewEvent": {
+        "required": [
+          "action",
+          "actor",
+          "at",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "ReviewPage": {
+        "required": [
+          "items",
+          "more",
+          "canApprove",
+          "canStage"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewRow"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "canApprove": {
+            "type": "boolean"
+          },
+          "canStage": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ReviewRow": {
+        "required": [
+          "id",
+          "destination",
+          "name",
+          "campus",
+          "cycle",
+          "category",
+          "state",
+          "sourceRevision",
+          "version",
+          "target"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "campus": {
+            "type": "string"
+          },
+          "cycle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "category": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "target": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
       "ReviseCountry": {
         "required": [
           "english",
@@ -5057,6 +5692,10 @@
           "allowBrowser": {
             "type": "boolean",
             "default": false
+          },
+          "allowAiExtraction": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -5077,6 +5716,25 @@
           },
           "field": {
             "$ref": "#/components/schemas/Field"
+          }
+        }
+      },
+      "Staged": {
+        "required": [
+          "reviews",
+          "replay"
+        ],
+        "type": "object",
+        "properties": {
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "replay": {
+            "type": "boolean"
           }
         }
       },

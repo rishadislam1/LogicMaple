@@ -171,3 +171,9 @@ The public views cover empty, unavailable and unpublished states. The editor cov
 ### Step 13 acquisition
 
 Operator entry point is the API executable with --acquire verify, start, resume, status and upload. It uses the existing source rights workflow at /admin/data/rights. Approved source submissions can explicitly permit raw retention and offline rendering. Without those permissions, capture digest metadata only and leave the renderer off. The operator command prints run status and retry time. It does not publish values or create a public route. See AcquisitionTests and AcquisitionCheckpointSurvivesProcessScope.
+
+### Step 14 extraction and reconciliation
+
+| View | Access and action | API |
+|---|---|---|
+| /admin/data/reconciliation | MFA stewardship and review. Stage a retained snapshot, resolve identity, compare evidence and accepted values, approve, correct and roll back. | GET and POST /v1/extraction/reviews, GET /v1/extraction/reviews/{id}, POST /v1/extraction/reviews/{id}/decisions |

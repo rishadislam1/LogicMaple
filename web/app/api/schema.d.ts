@@ -1198,6 +1198,142 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/extraction/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReviewPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ExtractRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Staged"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/extraction/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReviewDetail"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/extraction/reviews/{id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReviewDecision"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/notifications": {
         parameters: {
             query?: never;
@@ -2501,6 +2637,11 @@ export interface components {
         Csrf: {
             token: string;
         };
+        CurrentField: {
+            field: string;
+            value: null | string;
+            override: boolean;
+        };
         CutoffPrecision: number;
         DeadlineInput: {
             wording: string;
@@ -2596,6 +2737,14 @@ export interface components {
             /** Format: date */
             checkedOn: string;
         };
+        EvidenceSpan: {
+            locator: string;
+            /** Format: int32 */
+            start: number | string;
+            /** Format: int32 */
+            length: number | string;
+            digest: string;
+        };
         ExceptionInput: {
             category: string;
             /** Format: uuid */
@@ -2606,6 +2755,25 @@ export interface components {
         ExternalIdentifier: {
             registry: string;
             value: string;
+        };
+        ExtractRequest: {
+            /** Format: uuid */
+            run: string;
+            /** Format: int32 */
+            page: number | string;
+            locale: string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            nameColumn: string;
+            idColumn: null | string;
+            campusColumn: null | string;
+            statusColumn: null | string;
+            fields: components["schemas"]["FieldMapping"][];
+            /** @default deterministic */
+            method: string;
+            /** @default programme */
+            subjectKind: string;
         };
         FeeInput: {
             name: string;
@@ -2639,6 +2807,22 @@ export interface components {
             /** Format: int32 */
             programmeRevision?: null | number | string;
         };
+        FieldMapping: {
+            column: string;
+            field: string;
+            kind: string;
+            currency: null | string;
+            zone: null | string;
+        };
+        FieldProposal: {
+            field: string;
+            value: null | string;
+            original: null | string;
+            /** Format: int32 */
+            confidence: number | string;
+            issue: null | string;
+            evidence: components["schemas"]["EvidenceSpan"];
+        };
         FieldView: {
             /** Format: uuid */
             id: string;
@@ -2665,6 +2849,11 @@ export interface components {
             programmeId: null | string;
             /** Format: int32 */
             programmeRevision: null | number | string;
+        };
+        IdentityEvidence: {
+            field: string;
+            original: string;
+            evidence: components["schemas"]["EvidenceSpan"];
         };
         IeltsBands: {
             /** Format: double */
@@ -2772,6 +2961,13 @@ export interface components {
             code: null | string;
             /** @default false */
             recovery: boolean;
+        };
+        MatchOption: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            campus: string;
+            reason: string;
         };
         MembershipPeriod: {
             /** Format: date */
@@ -2926,6 +3122,69 @@ export interface components {
             token: string;
             password: string;
         };
+        ReviewDecision: {
+            /** Format: int32 */
+            version: number | string;
+            action: string;
+            /** Format: uuid */
+            target: null | string;
+            field: null | string;
+            value: null | string;
+            note: string;
+            /** @default false */
+            replaceOverride: boolean;
+            /** Format: int32 */
+            targetVersion?: null | number | string;
+            /** @default false */
+            acceptConflicts: boolean;
+        };
+        ReviewDetail: {
+            review: components["schemas"]["ReviewRow"];
+            fields: components["schemas"]["FieldProposal"][];
+            matches: components["schemas"]["MatchOption"][];
+            current: components["schemas"]["CurrentField"][];
+            history: components["schemas"]["ReviewEvent"][];
+            evidenceUrl: string;
+            digest: string;
+            canApprove: boolean;
+            /** Format: int32 */
+            targetVersion: null | number | string;
+            withdrawn: boolean;
+            /** Format: date-time */
+            capturedAt: string;
+            identity: components["schemas"]["IdentityEvidence"][];
+        };
+        ReviewEvent: {
+            action: string;
+            /** Format: uuid */
+            actor: string;
+            /** Format: date-time */
+            at: string;
+            note: string;
+        };
+        ReviewPage: {
+            items: components["schemas"]["ReviewRow"][];
+            more: boolean;
+            canApprove: boolean;
+            canStage: boolean;
+        };
+        ReviewRow: {
+            /** Format: uuid */
+            id: string;
+            destination: string;
+            name: string;
+            campus: string;
+            /** Format: int32 */
+            cycle: number | string;
+            category: string;
+            state: string;
+            /** Format: int32 */
+            sourceRevision: number | string;
+            /** Format: int32 */
+            version: number | string;
+            /** Format: uuid */
+            target: null | string;
+        };
         ReviseCountry: {
             english: string;
             bangla: string;
@@ -3049,12 +3308,18 @@ export interface components {
             retainSnapshots: boolean;
             /** @default false */
             allowBrowser: boolean;
+            /** @default false */
+            allowAiExtraction: boolean;
         };
         Specialization: {
             /** Format: uuid */
             id: string;
             name: string;
             field: components["schemas"]["Field"];
+        };
+        Staged: {
+            reviews: string[];
+            replay: boolean;
         };
         Verify: {
             email: string;

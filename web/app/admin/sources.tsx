@@ -59,6 +59,7 @@ const terms = (form: FormData): Terms => ({
   categories: form.getAll('categories').map(String), cycles: list(form, 'cycles').map(Number),
   refreshHours: Number(form.get('refresh')), evidenceUrl: text(form, 'evidenceUrl'), evidenceHash: text(form, 'evidenceHash').toLowerCase(),
   retainSnapshots: form.has('retainSnapshots'), allowBrowser: form.has('allowBrowser'),
+  allowAiExtraction: form.has('allowAiExtraction'),
 })
 
 // Turns a mutation reply into a message. Returns true when the change was saved.
@@ -106,6 +107,8 @@ function TermsFields({ t, value }: { t: T; value?: Terms }) {
         {t('Licence permits retaining raw snapshots', 'লাইসেন্স মূল স্ন্যাপশট রাখার অনুমতি দেয়')}</label>
       <label className="check"><input type="checkbox" name="allowBrowser" defaultChecked={value?.allowBrowser} />
         {t('Permit offline rendering for a permitted page', 'অনুমোদিত পৃষ্ঠা অফলাইনে রেন্ডারের অনুমতি দিন')}</label>
+      <label className="check"><input type="checkbox" name="allowAiExtraction" defaultChecked={value?.allowAiExtraction} />
+        {t('Licence permits local AI extraction from retained snapshots', 'লাইসেন্স সংরক্ষিত স্ন্যাপশটে লোকাল এআই ব্যবহারের অনুমতি দেয়')}</label>
     </fieldset>
     <label>{t('Languages (two-letter codes)', 'ভাষা (দুই অক্ষরের কোড)')}<input name="languages" required defaultValue={value?.languages.join(', ') ?? 'en'} /></label>
     <label>{t('Field scope, comma separated', 'ক্ষেত্রের সীমা, কমা দিয়ে')}<input name="fields" required defaultValue={value?.fields.join(', ')} /></label>
@@ -273,6 +276,8 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
         <dt>{t('Snapshot retention', 'স্ন্যাপশট সংরক্ষণ')}</dt><dd>{revision.terms.retainSnapshots
           ? t('Raw permitted', 'মূল স্ন্যাপশট অনুমোদিত') : t('Hash and metadata only', 'শুধু হ্যাশ ও মেটাডেটা')}</dd>
         <dt>{t('Offline renderer', 'অফলাইন রেন্ডারার')}</dt><dd>{revision.terms.allowBrowser
+          ? t('Permitted', 'অনুমোদিত') : t('Disabled', 'বন্ধ')}</dd>
+        <dt>{t('Local AI extraction', 'লোকাল এআই নিষ্কাশন')}</dt><dd>{revision.terms.allowAiExtraction
           ? t('Permitted', 'অনুমোদিত') : t('Disabled', 'বন্ধ')}</dd>
         <dt>{t('Scope', 'সীমা')}</dt><dd>{revision.terms.categories.join(', ')} · {revision.terms.fields.join(', ')} · {revision.terms.cycles.join(', ')} · {revision.terms.languages.join(', ')}</dd>
         <dt>{t('Rights evidence', 'অনুমতির প্রমাণ')}</dt><dd><a href={revision.terms.evidenceUrl} rel="noreferrer" target="_blank">{revision.terms.evidenceUrl}</a><br /><code>{revision.terms.evidenceHash}</code></dd>
