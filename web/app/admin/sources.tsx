@@ -33,6 +33,9 @@ const reasons: Record<string, [string, string]> = {
   'manual-only': ['Manual import sources cannot be scheduled.', 'হাতে আমদানির উৎসে সময়সূচি হয় না।'],
   'independent-reviewer-required': ['Another person must review your submission.', 'আপনার জমা অন্য কাউকে পর্যালোচনা করতে হবে।'],
   'source-not-verified': ['Verify the source before linking a field.', 'তথ্য যুক্ত করার আগে উৎস যাচাই করুন।'],
+  'unknown-destination': ['Choose a destination in the Directory catalogue.', 'ডিরেক্টরি থেকে একটি গন্তব্য বেছে নিন।'],
+  'institution-mismatch': ['The institution must belong to the source destination.', 'প্রতিষ্ঠানটি উৎসের গন্তব্যে থাকতে হবে।'],
+  'programme-mismatch': ['Use the current published programme revision in this institution and academic cycle.', 'এই প্রতিষ্ঠান ও শিক্ষাবর্ষের বর্তমান প্রকাশিত সংস্করণ ব্যবহার করুন।'],
   'outside-field-scope': ['Field, category or cycle is outside the approved scope.', 'ক্ষেত্র, বিভাগ বা শিক্ষাবর্ষ অনুমোদিত সীমার বাইরে।'],
   'evidence-url-not-allowed': ['The evidence address is outside the allowlist.', 'প্রমাণের ঠিকানা অনুমোদিত তালিকার বাইরে।'],
   'duplicate-code': ['That source code already exists.', 'এই উৎস কোডটি আগে থেকেই আছে।'],
@@ -222,7 +225,9 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
     const element = event.currentTarget
     const form = new FormData(element)
     if (await send(h => api.POST('/v1/sources/{id}/fields', { params: { path }, headers: h, body: {
-      institutionId: source.institutionId, category: text(form, 'category'), cycle: Number(form.get('cycle')),
+      institutionId: source.institutionId ?? (text(form, 'fieldInstitution') || null),
+      programmeId: text(form, 'programmeId') || null, programmeRevision: Number(form.get('programmeRevision')) || null,
+      category: text(form, 'category'), cycle: Number(form.get('cycle')),
       subject: text(form, 'subject'), field: text(form, 'field'), value: text(form, 'value'), evidenceUrl: text(form, 'evidenceUrl'),
       evidenceHash: text(form, 'evidenceHash').toLowerCase(), pointer: text(form, 'pointer'), checkedOn: text(form, 'checkedOn'),
     } }))) { element.reset(); changed() }
@@ -271,13 +276,24 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
         <div><strong>{field.subject} · {field.field}: {field.value}</strong>
           <div>{field.category} · {field.cycle} · {t('revision', 'সংস্করণ')} {field.revision} · {t('checked', 'যাচাই')} {field.checkedOn} · {field.attribution}</div>
           <div><a href={field.evidenceUrl} rel="noreferrer" target="_blank">{t('Evidence', 'প্রমাণ')}: {field.pointer}</a></div>
-          <code>{field.evidenceHash}</code></div>
+          <code>{field.evidenceHash}</code>
+          {field.programmeId && <div><a href={'/programmes/' + field.programmeId + '/evidence'}>
+            {t('Programme evidence', 'প্রোগ্রামের প্রমাণ')}</a>{' · '}{t('Programme revision', 'প্রোগ্রাম সংস্করণ')} {field.programmeRevision}</div>}
+        </div>
         <span className="state" data-state={field.live ? 'verified' : 'paused'}>{field.live ? t('Live', 'সক্রিয়') : t('Not live', 'সক্রিয় নয়')}</span>
       </li>)}</ul>
     {data.canReview && source.state === 'verified' && approved && <details><summary>{t('Link a published field', 'প্রকাশিত তথ্য যুক্ত করুন')}</summary>
       <form className="stack" onSubmit={link}>
         <label>{t('Data category', 'তথ্যের বিভাগ')}<select name="category">{approved.terms.categories.map(c => <option key={c}>{c}</option>)}</select></label>
         <label>{t('Academic cycle', 'শিক্ষাবর্ষ')}<select name="cycle">{approved.terms.cycles.map(c => <option key={c}>{c}</option>)}</select></label>
+        {!source.institutionId && <label>{t('Institution ID, if applicable', 'প্রযোজ্য হলে প্রতিষ্ঠানের আইডি')}
+          <input name="fieldInstitution" pattern="[0-9a-fA-F\-]{36}" />
+        </label>}
+        <fieldset className="evidence-scope"><legend>{t('Published programme, if applicable', 'প্রযোজ্য হলে প্রকাশিত প্রোগ্রাম')}</legend>
+          <p><a href="/programmes">{t('Find the programme and its evidence revision', 'প্রোগ্রাম ও প্রমাণের সংস্করণ খুঁজুন')}</a></p>
+          <label>{t('Programme ID', 'প্রোগ্রাম আইডি')}<input name="programmeId" pattern="[0-9a-fA-F\-]{36}" /></label>
+          <label>{t('Published revision', 'প্রকাশিত সংস্করণ')}<input name="programmeRevision" type="number" min={1} max={2147483647} /></label>
+        </fieldset>
         <label>{t('Field', 'ক্ষেত্র')}<select name="field">{approved.terms.fields.map(f => <option key={f}>{f}</option>)}</select></label>
         <label>{t('Subject (institution or programme)', 'বিষয় (প্রতিষ্ঠান বা প্রোগ্রাম)')}<input name="subject" required maxLength={200} /></label>
         <label>{t('Published value', 'প্রকাশিত মান')}<input name="value" required maxLength={2000} /></label>
@@ -298,7 +314,7 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
 
 export function CoverageMatrix({ bn }: { bn: boolean }) {
   const t: T = (en, bangla) => bn ? bangla : en
-  const [filter, setFilter] = useState<{ page: number; destination?: string; category?: string; cycle?: number }>({ page: 0 })
+  const [filter, setFilter] = useState<{ page: number; destination?: string; category?: string; cycle?: number; institution?: string }>({ page: 0 })
   const [data, setData] = useState<Coverage>()
   const [error, fail] = useState(0)
   const [version, bump] = useState(0)
@@ -312,7 +328,7 @@ export function CoverageMatrix({ bn }: { bn: boolean }) {
   }, [filter, version])
   if (error) return <Failure status={error} t={t} retry={() => bump(v => v + 1)} />
   const number = (value: number | string) => Number(value).toLocaleString(bn ? 'bn' : 'en', { useGrouping: false })
-  const filtered = !!(filter.destination || filter.category || filter.cycle)
+  const filtered = !!(filter.destination || filter.category || filter.cycle || filter.institution)
   return <section className="coverage">
     <p>{t('Destination × institution × data category × academic cycle. Missing rows mean unknown coverage, not zero providers.', 'গন্তব্য × প্রতিষ্ঠান × তথ্যের বিভাগ × শিক্ষাবর্ষ। সারি না থাকা মানে কভারেজ অজানা।')}</p>
     <form onSubmit={e => {
@@ -320,9 +336,11 @@ export function CoverageMatrix({ bn }: { bn: boolean }) {
       const form = new FormData(e.currentTarget)
       setData(undefined)
       setFilter({ page: 0, destination: text(form, 'destination') || undefined, category: text(form, 'category') || undefined,
+        institution: text(form, 'institution') || undefined,
         cycle: Number(form.get('cycle')) || undefined })
     }}>
       <input name="destination" maxLength={2} pattern="[A-Za-z]{2}" aria-label={t('Destination code', 'গন্তব্য দেশের কোড')} placeholder={t('Country', 'দেশ')} />
+      <input name="institution" pattern="[0-9a-fA-F\-]{36}" aria-label={t('Institution ID', 'প্রতিষ্ঠানের আইডি')} placeholder={t('Institution ID', 'প্রতিষ্ঠানের আইডি')} />
       <select name="category" aria-label={t('Data category', 'তথ্যের বিভাগ')}><option value="">{t('All categories', 'সব বিভাগ')}</option>{categories.map(c => <option key={c}>{c}</option>)}</select>
       <input name="cycle" type="number" min={2000} max={2100} aria-label={t('Academic cycle', 'শিক্ষাবর্ষ')} placeholder={t('Cycle', 'বর্ষ')} />
       <button>{t('Filter', 'ফিল্টার')}</button>
@@ -337,7 +355,7 @@ export function CoverageMatrix({ bn }: { bn: boolean }) {
               t('Verified / sources', 'যাচাইকৃত / উৎস'), t('Live / fields', 'সক্রিয় / তথ্য'), t('Status', 'অবস্থা')].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
             <tbody>{data.items.map(cell => <tr key={[cell.destination, cell.institutionId, cell.category, cell.cycle].join('|')}>
               <th scope="row">{cell.destination}</th>
-              <td>{cell.institutionId ?? t('All institutions', 'সব প্রতিষ্ঠান')}</td>
+              <td>{cell.institutionName ?? cell.institutionId ?? t('All institutions', 'সব প্রতিষ্ঠান')}</td>
               <td>{cell.category}</td><td>{number(cell.cycle)}</td>
               <td>{number(cell.verifiedSources)} / {number(cell.sources)}</td>
               <td>{number(cell.liveFields)} / {number(cell.fields)}</td>

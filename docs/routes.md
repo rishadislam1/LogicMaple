@@ -159,3 +159,11 @@ The public views support loading, empty, unavailable, missing and unverified sta
 | /admin/admissions/programmes | MFA editorial staff. Select a verified institution and department, edit all nested programme records, view revision history. MFA reviewer, administrator or owner publishes or archives. | GET and POST /v1/admissions/admin/departments, GET and POST /v1/admissions/admin/programmes, GET and PUT /v1/admissions/admin/programmes/{id}, GET /v1/admissions/admin/programmes/{id}/history |
 
 The public views cover empty, unavailable and unpublished states. The editor covers denied access, validation and stale revision conflicts. All Step 11 nested operations are grouped in one editor. Later scoring and unrelated admissions screens in S31 stay planned. See ProgrammeVersionsAndPublication, ProgrammeTests and tests/home.mjs.
+
+### Step 12 catalogue evidence follow-up
+
+| View | Access and action | API |
+|---|---|---|
+| /admin/data/rights | MFA directory staff submit source rights. An independent reviewer approves the source and links a field to evidence. A programme link identifies the published revision and resolves the institution through Directory. | /v1/sources and /v1/sources/{id}/fields |
+| /admin/data/coverage | MFA directory staff filter by destination, institution, data category and cycle. Historical fields stay visible in the source history. | GET /v1/sources/coverage |
+| /programmes/[id]/evidence | Guest. See original editorial citations and verified registry links for the displayed revision, with an empty or unavailable state. | GET /v1/admissions/programmes/{id}/evidence?revision={number} |

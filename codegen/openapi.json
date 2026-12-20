@@ -819,6 +819,14 @@
               ],
               "format": "int32"
             }
+          },
+          {
+            "name": "institution",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "responses": {
@@ -1940,6 +1948,52 @@
         }
       }
     },
+    "/v1/admissions/programmes/{id}/evidence": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProgrammeEvidence"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admissions/admin/access": {
       "get": {
         "tags": [
@@ -2621,7 +2675,8 @@
           "verifiedSources",
           "fields",
           "liveFields",
-          "status"
+          "status",
+          "institutionName"
         ],
         "type": "object",
         "properties": {
@@ -2680,6 +2735,12 @@
           },
           "status": {
             "type": "string"
+          },
+          "institutionName": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -3311,6 +3372,22 @@
           "checkedOn": {
             "type": "string",
             "format": "date"
+          },
+          "programmeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "programmeRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -3330,7 +3407,9 @@
           "checkedOn",
           "at",
           "attribution",
-          "live"
+          "live",
+          "programmeId",
+          "programmeRevision"
         ],
         "type": "object",
         "properties": {
@@ -3395,6 +3474,22 @@
           },
           "live": {
             "type": "boolean"
+          },
+          "programmeId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "programmeRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -4219,6 +4314,60 @@
             "items": {
               "$ref": "#/components/schemas/IntakeInput"
             }
+          }
+        }
+      },
+      "ProgrammeEvidence": {
+        "required": [
+          "fieldId",
+          "category",
+          "field",
+          "value",
+          "url",
+          "hash",
+          "pointer",
+          "checkedOn",
+          "attribution",
+          "sourceRevision"
+        ],
+        "type": "object",
+        "properties": {
+          "fieldId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "hash": {
+            "type": "string"
+          },
+          "pointer": {
+            "type": "string"
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },

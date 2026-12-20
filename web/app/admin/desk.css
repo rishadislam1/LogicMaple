@@ -63,6 +63,8 @@
 .desk .source { border-top:4px solid #329DD2; margin:28px 0; padding-top:16px; }
 .desk .source dl { display:grid; grid-template-columns:minmax(0,11rem) minmax(0,1fr); gap:8px 16px; }
 .desk .source dd { margin:0; }
+.desk .source .evidence-scope { display:grid; gap:.75rem; min-inline-size:0; border:1px solid var(--line); border-inline-start:3px solid #329DD2; padding:1rem; }
+.desk .source .evidence-scope p { margin:0; }
 .desk code { overflow-wrap:anywhere; }
 .desk .matrix { overflow-x:auto; }
 .desk table { border-collapse:collapse; width:100%; }

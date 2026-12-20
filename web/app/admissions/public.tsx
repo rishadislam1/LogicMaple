@@ -164,7 +164,39 @@ function ProgrammeDetail({data,section,bn}: {data:Schema['ProgrammeView']; secti
           <a href={round.portal}>{t('Check the official portal','অফিসিয়াল পোর্টাল দেখুন')}</a>
           <Evidence source={round.source} bn={bn}/></section>)}</>}
       {section==='evidence' && <><h2>{t('Programme source','প্রোগ্রামের উৎস')}</h2><Evidence source={draft.source} bn={bn}/>
-        <p>{t('Published revision','প্রকাশিত সংস্করণ')} {programme.revision}</p></>}
+        <p>{t('Published revision','প্রকাশিত সংস্করণ')} {programme.revision}</p>
+        <RegisteredEvidence id={programme.id} revision={Number(programme.revision)} bn={bn}/></>}
     </div>
   </>
+}
+
+function RegisteredEvidence({id,revision,bn}: {id:string; revision:number; bn:boolean}) {
+  const t=(a:string,b:string)=>bn?b:a
+  const [evidence,setEvidence]=useState<Schema['ProgrammeEvidence'][]>()
+  const [error,fail]=useState(false)
+  useEffect(()=>{
+    const controller=new AbortController()
+    api.GET('/v1/admissions/programmes/{id}/evidence',{signal:controller.signal,params:{path:{id},query:{revision}}})
+      .then(({data})=>{
+        if (!controller.signal.aborted) {
+          if (Array.isArray(data)) setEvidence(data)
+          else fail(true)
+        }
+      }).catch(()=>{if(!controller.signal.aborted) fail(true)})
+    return ()=>controller.abort()
+  },[id,revision])
+  return <section>
+    <h2>{t('Verified field evidence','যাচাইকৃত তথ্যের প্রমাণ')}</h2>
+    {error ? <p role="alert">{t('Field evidence is unavailable.','তথ্যের প্রমাণ এখন পাওয়া যাচ্ছে না।')}</p> :
+      !evidence ? <p role="status">{t('Loading field evidence…','তথ্যের প্রমাণ লোড হচ্ছে…')}</p> :
+      evidence.length===0 ? <p>{t('No current registry evidence is linked to this revision.','এই সংস্করণে বর্তমান রেজিস্ট্রি প্রমাণ যুক্ত নেই।')}</p> :
+      evidence.map(item=><section className="programme-evidence" key={item.fieldId}>
+        <h3>{item.field}</h3><p>{item.value}</p>
+        <p className="cat-source"><a href={item.url}>{item.pointer}</a>{' · '}
+          <time dateTime={item.checkedOn}>{item.checkedOn}</time><br/>{item.attribution}</p>
+        <details><summary>{t('Evidence record','প্রমাণের রেকর্ড')}</summary>
+          <p>{t('Source revision','উৎসের সংস্করণ')} {item.sourceRevision}</p><code>{item.hash}</code>
+        </details>
+      </section>)}
+  </section>
 }

@@ -327,7 +327,9 @@ async function sourceGovernance() {
     const cookies = [{ url: base, name: 'lm-signed-in', value: '1' }]
     if (width === 768) cookies.push({ url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' })
     await page.context().addCookies(cookies)
-    let allowed = true, decisions = [], submitted = []
+    let allowed = true, decisions = [], submitted = [], linked = []
+    const programmeId='50000000-0000-0000-0000-000000000001'
+    const institutionId='70000000-0000-0000-0000-000000000001'
     const row = { id: '11111111-1111-1111-1111-111111111111', code: 'synthetic-register', name: 'Synthetic register',
       publisher: 'Publisher', destination: 'XA', institutionId: null, state: 'pending', latestRevision: 1,
       approvedRevision: null, reviewBy: null, nextRun: null, version: 7 }
@@ -356,8 +358,13 @@ async function sourceGovernance() {
       decisions.push(route.request().postDataJSON())
       return route.fulfill({ status: 403, json: { status: 403, reason: 'independent-reviewer-required', id: null } })
     })
+    await page.route('**/api/v1/sources/*/fields', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      linked.push(route.request().postDataJSON())
+      return route.fulfill({ status: 201, json: { status: 201, reason: '', id: row.id } })
+    })
     await page.route('**/api/v1/sources/coverage*', route => route.fulfill({ json: { total: 1, live: 0, more: false, items: [
-      { destination: 'XA', institutionId: null, category: 'fees', cycle: 2026, sources: 1, verifiedSources: 0,
+      { destination: 'XA', institutionId, institutionName: 'Example University', category: 'fees', cycle: 2026, sources: 1, verifiedSources: 0,
         fields: 0, liveFields: 0, status: 'unverified' }] } }))
     await mockHub(page, 'notifications')
     page.on('dialog', dialog => dialog.accept())
@@ -385,8 +392,21 @@ async function sourceGovernance() {
     await noOverflow(page)
     await audit(page)
     if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/rights-' + width + '.png', fullPage: true })
+    row.state='verified'
+    row.approvedRevision=1
+    await page.reload({waitUntil:'networkidle'})
+    const evidenceForm=page.locator('.desk .source form:has(input[name=programmeId])')
+    await page.locator('.desk .source details:has(input[name=programmeId]) > summary').click()
+    for(const [name,value] of Object.entries({programmeId,programmeRevision:'1',fieldInstitution:institutionId,
+      subject:'Programme tuition',value:'EUR 900',evidenceUrl:terms.allowedUrls[0],evidenceHash:terms.evidenceHash,
+      pointer:'Row 2',checkedOn:'2026-01-01'}))
+      await evidenceForm.locator('[name='+name+']').fill(value)
+    await evidenceForm.getByRole('button').click()
+    await until(()=>linked.length===1,'programme evidence submission')
+    assert.deepEqual([linked[0].programmeId,linked[0].programmeRevision,linked[0].institutionId],[programmeId,1,institutionId])
     await page.goto(base + '/admin/data/coverage', { waitUntil: 'networkidle' })
     await page.locator('.desk .matrix td .state').waitFor()
+    await page.getByText('Example University').waitFor()
     await noOverflow(page)
     await audit(page)
     if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/coverage-' + width + '.png', fullPage: true })
@@ -658,6 +678,12 @@ try {
       const path=new URL(route.request().url()).pathname
       if(path.includes('/admin/')&&!staff) return route.fulfill({status:403})
       if(path.endsWith('/access')) return route.fulfill({json:{edit:true,publish:false}})
+      if(path.endsWith('/evidence')) {
+        assert.equal(new URL(route.request().url()).searchParams.get('revision'),'1')
+        return route.fulfill({json:[{fieldId:id,category:'fees',field:'tuition',value:'EUR 14000',
+          url:'https://evidence.example.test/tuition',hash:'a'.repeat(64),pointer:'Tuition table',checkedOn:'2025-12-01',
+          attribution:'Example registry',sourceRevision:2}]})
+      }
       if(path.endsWith('/history')) return route.fulfill({json:[1]})
       if(path.endsWith('/programmes')) return route.fulfill({json:{items:[programme,science],next:null}})
       if(path.endsWith('/'+toeflId)) return route.fulfill({json:{programme:science,dates,draft:{...draft,
@@ -691,6 +717,9 @@ try {
     await audit(page)
     await noOverflow(page)
     if(process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/programme-'+width+'.png',fullPage:true})
+    await page.locator('.programme-tabs a').last().click()
+    await page.locator('.programme-evidence a[href="https://evidence.example.test/tuition"]').waitFor()
+    await audit(page)
     await page.goto(base+'/admin/admissions/programmes')
     await page.locator('.programme [role=alert]').waitFor()
     staff=true
