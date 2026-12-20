@@ -1,11 +1,20 @@
 import type { components } from '../api/schema'
 
 type Schemas = components['schemas']
-export type Value = string | boolean | null | Value[] | { [property: string]: Value }
+export type Value = string | number | boolean | null | Value[] | { [property: string]: Value }
 export type Model = { [property: string]: Value }
 type Label = [string, string]
 export type FormSchema = Record<string, Field>
-export type Field = { label: Label; schema?: FormSchema; many?: boolean; type?: 'date' | 'url' | 'checkbox' | 'id' }
+export type Field = {
+  label: Label
+  schema?: FormSchema
+  many?: boolean
+  type?: 'date' | 'url' | 'checkbox' | 'id' | 'number' | 'datetime-local'
+  optional?: boolean
+  maxLength?: number
+  options?: { value: string | number; label: string }[]
+  visible?: (model: Model) => boolean
+}
 const names: FormSchema = {
   language: { label: ['Language tag', 'ভাষার ট্যাগ'] }, name: { label: ['Name or alias', 'নাম বা বিকল্প নাম'] }
 }
@@ -58,6 +67,7 @@ export function initial(field: Field): Value {
   if (field.schema) return blank(field.schema)
   if (field.type === 'checkbox') return false
   if (field.type === 'id') return crypto.randomUUID()
+  if (field.optional || field.type === 'number' || field.options) return null
   return field.type === 'date' ? null : ''
 }
 

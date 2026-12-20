@@ -3,7 +3,8 @@ import { createDirectoryClient } from '../api/client'
 export const api = createDirectoryClient()
 export const route = (key:string) => key === 'dashboard' ? '/admin' : key === 'jobs' ? '/admin/operations/jobs'
   : key === 'sources' ? '/admin/data/rights' : key === 'coverage' ? '/admin/data/coverage'
-    : key === 'directory' ? '/admin/directory/countries' : '/admin/access/' + key
+    : key === 'directory' ? '/admin/directory/countries'
+      : key === 'admissions' ? '/admin/admissions/programmes' : '/admin/access/' + key
 
 export async function change(action:string, id:string, value = '') {
   const { data } = await api.GET('/v1/auth/csrf')

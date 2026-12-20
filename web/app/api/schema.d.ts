@@ -1925,6 +1925,423 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/programmes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    institution?: string;
+                    q?: string;
+                    after?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/programmes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammeView"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdmissionsPermissions"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    institution: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DepartmentView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DepartmentInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DepartmentView"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/programmes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    institution?: string;
+                    q?: string;
+                    after?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProgrammeWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammeView"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/programmes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    revision?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammeView"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProgrammeWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProgrammeView"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/programmes/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    before?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": (number | string)[];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1957,6 +2374,14 @@ export interface components {
             id: string;
             label: string;
             detail: string;
+        };
+        AdmissionsPermissions: {
+            edit: boolean;
+            publish: boolean;
+        };
+        ApplicantCategory: {
+            code: string;
+            label: string;
         };
         ApplicantClassification: {
             code: string;
@@ -2027,8 +2452,23 @@ export interface components {
             english: string;
             bangla: string;
         };
+        Credits: {
+            /** Format: double */
+            amount: number | string;
+            system: string;
+        };
         Csrf: {
             token: string;
+        };
+        CutoffPrecision: number;
+        DeadlineInput: {
+            wording: string;
+            rolling: boolean;
+            localCutoff: null | string;
+            zoneId: null | string;
+            /** Format: int32 */
+            offsetMinutes: null | number | string;
+            precision: null | components["schemas"]["CutoffPrecision"];
         };
         Decision: {
             /** Format: uint32 */
@@ -2049,6 +2489,19 @@ export interface components {
             note: string;
             /** Format: date-time */
             at: string;
+        };
+        DegreeLevel: number;
+        DepartmentInput: {
+            /** Format: uuid */
+            institutionId: string;
+            name: string;
+        };
+        DepartmentView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            institutionId: string;
+            name: string;
         };
         DestinationFacts: {
             names: components["schemas"]["LocalizedName"][];
@@ -2096,9 +2549,35 @@ export interface components {
             checkedOn: string;
             note: string;
         };
+        Evidence: {
+            /** Format: uri */
+            officialSource: string;
+            /** Format: date */
+            checkedOn: string;
+        };
+        ExceptionInput: {
+            category: string;
+            /** Format: uuid */
+            specializationId: null | string;
+            wording: string;
+            source: components["schemas"]["Evidence"];
+        };
         ExternalIdentifier: {
             registry: string;
             value: string;
+        };
+        FeeInput: {
+            name: string;
+            /** Format: double */
+            amount: null | number | string;
+            currency: string;
+            basis: string;
+            category: string;
+            source: components["schemas"]["Evidence"];
+        };
+        Field: {
+            code: string;
+            name: string;
         };
         FieldInput: {
             /** Format: uuid */
@@ -2138,6 +2617,16 @@ export interface components {
             attribution: string;
             live: boolean;
         };
+        IeltsBands: {
+            /** Format: double */
+            listening: null | number | string;
+            /** Format: double */
+            reading: null | number | string;
+            /** Format: double */
+            writing: null | number | string;
+            /** Format: double */
+            speaking: null | number | string;
+        };
         InstitutionFacts: {
             names: components["schemas"]["LocalizedName"][];
             ownership: string;
@@ -2146,6 +2635,12 @@ export interface components {
             campuses: components["schemas"]["Campus"][];
             accreditation: components["schemas"]["Accreditation"][];
             evidence: components["schemas"]["DirectoryEvidence"];
+        };
+        InstitutionLabel: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            destination: string;
         };
         InstitutionPage: {
             items: components["schemas"]["InstitutionView"][];
@@ -2167,6 +2662,14 @@ export interface components {
             /** Format: int32 */
             revision: number | string;
             state: string;
+        };
+        IntakeInput: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            rounds: components["schemas"]["RoundInput"][];
+            /** Format: uuid */
+            successor: null | string;
         };
         Item: {
             /** Format: uuid */
@@ -2230,6 +2733,7 @@ export interface components {
             eea: boolean;
             evidence: components["schemas"]["DirectoryEvidence"];
         };
+        Modality: number;
         NewRevision: {
             /** Format: uint32 */
             version: number | string;
@@ -2294,6 +2798,57 @@ export interface components {
             roles: string[];
             sessions: components["schemas"]["SessionInfo"][];
         };
+        ProgrammeDraft: {
+            title: string;
+            /** Format: int32 */
+            academicYearStart: number | string;
+            level: components["schemas"]["DegreeLevel"];
+            modality: components["schemas"]["Modality"];
+            /** Format: int32 */
+            durationMonths: number | string;
+            language: string;
+            requiredCredits: components["schemas"]["Credits"];
+            field: components["schemas"]["Field"];
+            source: components["schemas"]["Evidence"];
+            specializations: components["schemas"]["Specialization"][];
+            categories: components["schemas"]["ApplicantCategory"][];
+            fees: components["schemas"]["FeeInput"][];
+            rules: components["schemas"]["RuleInput"][];
+            exceptions: components["schemas"]["ExceptionInput"][];
+            intakes: components["schemas"]["IntakeInput"][];
+        };
+        ProgrammePage: {
+            items: components["schemas"]["ProgrammeRow"][];
+            /** Format: uuid */
+            next: null | string;
+        };
+        ProgrammeRow: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: int32 */
+            year: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: int32 */
+            publishedRevision: null | number | string;
+            department: components["schemas"]["DepartmentView"];
+            institution: null | components["schemas"]["InstitutionLabel"];
+            archived: boolean;
+        };
+        ProgrammeView: {
+            programme: components["schemas"]["ProgrammeRow"];
+            draft: components["schemas"]["ProgrammeDraft"];
+            dates: components["schemas"]["RoundDate"][];
+        };
+        ProgrammeWrite: {
+            /** Format: uuid */
+            departmentId: string;
+            /** Format: int32 */
+            expectedRevision: number | string;
+            action: string;
+            draft: components["schemas"]["ProgrammeDraft"];
+        };
         Reauthenticate: {
             password: string;
             code: null | string;
@@ -2323,6 +2878,36 @@ export interface components {
             /** Format: date-time */
             at: string;
         };
+        RoundDate: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            cutoffUtc: null | string;
+        };
+        RoundInput: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            category: string;
+            /** Format: uri */
+            portal: string;
+            deadline: components["schemas"]["DeadlineInput"];
+            closed: boolean;
+            source: components["schemas"]["Evidence"];
+        };
+        RuleInput: {
+            kind: components["schemas"]["RuleKind"];
+            category: string;
+            /** Format: uuid */
+            specializationId: null | string;
+            /** Format: double */
+            minimum: null | number | string;
+            scale: null | string;
+            wording: string;
+            source: components["schemas"]["Evidence"];
+            bands: null | components["schemas"]["IeltsBands"];
+        };
+        RuleKind: number;
         ScheduleRequest: {
             /** Format: uint32 */
             version: number | string;
@@ -2396,6 +2981,12 @@ export interface components {
             refreshHours: number | string;
             evidenceUrl: string;
             evidenceHash: string;
+        };
+        Specialization: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            field: components["schemas"]["Field"];
         };
         Verify: {
             email: string;

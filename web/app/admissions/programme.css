@@ -1,0 +1,18 @@
+.programme { --programme-ink:#080F1B; --programme-azure:#329DD2; --programme-vermilion:#FF4C2B; }
+.programme-byline { margin: 0 0 1.3rem; color: var(--lm-muted); }
+.programme-tabs,.programme-filters { display:flex; flex-wrap:wrap; gap:.55rem 1.1rem; margin-block:1rem; }
+.programme-tabs { border-bottom:1px solid var(--line); }
+.programme-tabs a { padding:.6rem .15rem; }
+.programme-tabs a[aria-current] { border-bottom:4px solid var(--programme-vermilion); font-weight:700; }
+.programme select { max-width:100%; min-height:44px; padding:.45rem .6rem; border:1px solid var(--lm-muted); border-radius:5px; background:var(--lm-surface); color:var(--lm-text); font:inherit; }
+.programme .cat-source { border-color:var(--programme-azure); }
+.programme .cat-code { background:var(--programme-ink); }
+.programme details { border:1px solid var(--line); padding:.75rem; margin: .5rem 0; }
+.programme summary { cursor:pointer; font-weight:700; }
+.programme .cat-edit,.programme .cat-fields,.programme .cat-nested { grid-template-columns:minmax(0,1fr); }
+.programme .cat-edit :is(div,fieldset,input,select) { min-inline-size:0; }
+.programme .cat-edit legend { max-inline-size:100%; overflow-wrap:anywhere; }
+.programme .cat-edit :is(button,select) { margin-bottom:.25rem; }
+@media(max-width:540px) {
+  .programme .cat-edit fieldset,.programme .cat-nested { margin-inline:0; padding-inline:.4rem; }
+}

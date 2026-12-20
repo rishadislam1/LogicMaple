@@ -18,7 +18,7 @@ const sections: Record<string,string[]> = {
   audit:['Audit log','পরিবর্তনের ইতিহাস'], flags:['Feature flags','ফিচার নিয়ন্ত্রণ'], settings:['Site settings','সাইট সেটিংস'],
   jobs:['Live job monitor','লাইভ কাজের মনিটর'],
   sources:['Source rights','উৎসের অনুমতি'], coverage:['Coverage matrix','কভারেজ তালিকা'],
-  directory:['Directory catalogue','ডিরেক্টরি ক্যাটালগ']
+  directory:['Directory catalogue','ডিরেক্টরি ক্যাটালগ'], admissions:['Programme editor','প্রোগ্রাম সম্পাদক']
 }
 const empty = '00000000-0000-0000-0000-000000000000'
 type Data = components['schemas']['Workspace']

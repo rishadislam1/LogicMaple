@@ -623,6 +623,90 @@ try {
     await page.close()
   }
   console.log('Destination coverage, multilingual campuses, editor permissions and axe passed')
+  for (const width of [360,768,1440]) {
+    const page=await browser.newPage({viewport:{width,height:900}})
+    const bn=width===768
+    if(bn) await page.context().addCookies([
+      {url:base,name:'lm-language',value:'bn'}, {url:base,name:'lm-theme',value:'dark'}
+    ])
+    const id='50000000-0000-0000-0000-000000000001'
+    const toeflId='50000000-0000-0000-0000-000000000002'
+    const source={officialSource:'https://evidence.example.test',checkedOn:'2025-12-01'}
+    const institution={id:'70000000-0000-0000-0000-000000000001',name:'Example University',destination:'DE'}
+    const department={id:'80000000-0000-0000-0000-000000000001',institutionId:institution.id,name:'Engineering'}
+    const programme={id,title:'Integrated engineering',year:2026,revision:1,publishedRevision:1,department,institution,archived:false}
+    const science={...programme,id:toeflId,title:'Integrated science',department:{...department,name:'Science'}}
+    const round=(id,name,rolling)=>({id,name,closed:false,category:'non-eu',portal:'https://apply.example.test/'+id,source,
+      deadline:{wording:rolling?'Until places fill':'15 July, 17:00',rolling,localCutoff:rolling?null:'2099-07-15T17:00',zoneId:rolling?null:'Europe/Paris',offsetMinutes:null,precision:rolling?null:1}})
+    const draft={
+      title:programme.title,academicYearStart:2026,level:2,modality:0,durationMonths:60,language:'English',
+      requiredCredits:{amount:300,system:'ECTS'},field:{code:'061',name:'Computing'},source,
+      categories:[{code:'non-eu',label:'Non-EU'}],specializations:[],
+      fees:[{name:'Tuition',amount:14000,currency:'EUR',basis:'Academic year',category:'non-eu',source}],
+      rules:[{kind:0,category:'non-eu',specializationId:null,minimum:7,scale:'IELTS',wording:'Engineering rule',source,
+        bands:{listening:null,reading:null,writing:6,speaking:null}}],exceptions:[],
+      intakes:[
+        {id:'current',name:'Current intake',successor:null,rounds:[round('fixed','Round one',false),round('rolling','Rolling call',true)]},
+        {id:'old',name:'Superseded intake',successor:'current',rounds:[round('old-call','Old call',true)]},
+      ],
+    }
+    const dates=[{id:'fixed',cutoffUtc:'2099-07-15T15:00:00Z'},{id:'rolling',cutoffUtc:null},{id:'old-call',cutoffUtc:null}]
+    let staff=false
+    let saves=0
+    await page.route('**/api/v1/auth/csrf',route=>route.fulfill({json:{token:'fixture'}}))
+    await page.route('**/api/v1/admissions/**',route=>{
+      const path=new URL(route.request().url()).pathname
+      if(path.includes('/admin/')&&!staff) return route.fulfill({status:403})
+      if(path.endsWith('/access')) return route.fulfill({json:{edit:true,publish:false}})
+      if(path.endsWith('/history')) return route.fulfill({json:[1]})
+      if(path.endsWith('/programmes')) return route.fulfill({json:{items:[programme,science],next:null}})
+      if(path.endsWith('/'+toeflId)) return route.fulfill({json:{programme:science,dates,draft:{...draft,
+        fees:[{...draft.fees[0],amount:9200}],rules:[{...draft.rules[0],kind:1,minimum:92,scale:'TOEFL',bands:null,wording:'Science rule'}]}}})
+      if(route.request().method()==='PUT') {
+        assert.equal(route.request().headers()['x-csrf'],'fixture')
+        const data=route.request().postDataJSON()
+        assert.equal(data.expectedRevision,1)
+        assert.equal(data.action,'draft')
+        assert.equal(data.draft.title,'Updated engineering')
+        saves++
+        return route.fulfill({json:{programme:{...programme,revision:2,title:data.draft.title},draft:data.draft,dates}})
+      }
+      return route.fulfill({json:{programme,draft,dates}})
+    })
+    await page.goto(base+'/programmes')
+    await page.getByRole('link',{name:programme.title}).click()
+    await page.getByRole('heading',{name:programme.title}).waitFor()
+    await page.locator('.programme-tabs a').nth(1).click()
+    await page.getByText('Engineering rule').waitFor()
+    await page.locator('.programme-tabs a').nth(2).click()
+    await page.getByText('EUR 14000').waitFor()
+    await page.goto(base+'/programmes/'+toeflId+'/requirements')
+    await page.getByText('Science rule').waitFor()
+    assert.equal(await page.getByText('Engineering rule').count(),0)
+    await page.locator('.programme-tabs a').nth(2).click()
+    await page.getByText('EUR 9200').waitFor()
+    await page.goto(base+'/programmes/'+id+'/apply')
+    await page.locator('a[href="https://apply.example.test/rolling"]').waitFor()
+    assert.equal(await page.locator('a[href="https://apply.example.test/old-call"]').count(),0)
+    await audit(page)
+    await noOverflow(page)
+    if(process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/programme-'+width+'.png',fullPage:true})
+    await page.goto(base+'/admin/admissions/programmes')
+    await page.locator('.programme [role=alert]').waitFor()
+    staff=true
+    await page.reload()
+    await page.locator('.cat-list button').first().click()
+    await page.locator('.cat-edit input').first().fill('Updated engineering')
+    assert.equal(await page.locator('.cat-edit button[value=publish]').count(),0)
+    await page.locator('.cat-edit button[value=draft]').click()
+    await page.getByRole('heading',{name:'Updated engineering'}).waitFor()
+    assert.equal(saves,1)
+    if(process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/programme-editor-'+width+'.png',fullPage:true})
+    await audit(page)
+    await noOverflow(page)
+    await page.close()
+  }
+  console.log('Programme scopes, fees, application calls, draft editor and axe passed')
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()

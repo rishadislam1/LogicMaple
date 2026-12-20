@@ -139,6 +139,7 @@ function UniversityDetails({ item, bn }: { item: Institution; bn: boolean }) {
   return <div className="cat-details">
     <dl><dt>{t('Destination', 'গন্তব্য')}</dt><dd><a href={'/countries/' + item.destinationCode}>{item.destinationCode}</a></dd>
       <dt>{t('Ownership', 'মালিকানা')}</dt><dd>{facts.ownership}</dd></dl>
+    <p><a href={'/programmes?institution=' + item.id}>{t('Browse programmes at this university', 'এই বিশ্ববিদ্যালয়ের প্রোগ্রাম দেখুন')}</a></p>
     <section><h2>{t('Names and aliases', 'নাম ও বিকল্প নাম')}</h2><Aliases names={facts.names} /></section>
     <section><h2>{t('Campuses', 'ক্যাম্পাস')}</h2>{facts.campuses.length === 0 && <p>{t('No verified campuses.', 'যাচাইকৃত ক্যাম্পাস নেই।')}</p>}
       {facts.campuses.map(campus => <div key={campus.id}>
