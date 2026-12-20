@@ -320,6 +320,86 @@ async function liveUpdates() {
   console.log('Notification drawer, dedupe, reconnect refresh, logout disposal, revocation and axe passed')
 }
 
+async function sourceGovernance() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    page.setDefaultTimeout(8000)
+    const cookies = [{ url: base, name: 'lm-signed-in', value: '1' }]
+    if (width === 768) cookies.push({ url: base, name: 'lm-language', value: 'bn' }, { url: base, name: 'lm-theme', value: 'dark' })
+    await page.context().addCookies(cookies)
+    let allowed = true, decisions = [], submitted = []
+    const row = { id: '11111111-1111-1111-1111-111111111111', code: 'synthetic-register', name: 'Synthetic register',
+      publisher: 'Publisher', destination: 'XA', institutionId: null, state: 'pending', latestRevision: 1,
+      approvedRevision: null, reviewBy: null, nextRun: null, version: 7 }
+    const terms = { licence: 'Synthetic licence', licenceUrl: 'https://register.example.test/licence', attribution: 'Synthetic',
+      allowedUrls: ['https://register.example.test/open'], requestsPerMinute: 6, concurrency: 1, method: 'permitted-page',
+      languages: ['en'], fields: ['tuition'], categories: ['fees'], cycles: [2026], refreshHours: 168,
+      evidenceUrl: 'https://register.example.test/licence', evidenceHash: 'a'.repeat(64) }
+    await page.route('**/api/v1/auth/admin/workspace*', route => route.fulfill({ json: {
+      sections: ['dashboard', 'sources', 'coverage'], users: 1, sessions: 1, invitations: 0,
+      roles: [], notice: '', showNotice: false, rows: [], more: false } }))
+    await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { token: 'fixture' } }))
+    await page.route('**/api/v1/notifications*', route => route.fulfill({ json: { items: [], latest: 0, unread: 0 } }))
+    await page.route(/\/api\/v1\/sources(\?.*)?$/, route => {
+      if (route.request().method() === 'POST') {
+        assert.equal(route.request().headers()['x-csrf'], 'fixture')
+        submitted.push(route.request().postDataJSON())
+        return route.fulfill({ status: 409, json: { status: 409, reason: 'duplicate-code', id: null } })
+      }
+      return allowed ? route.fulfill({ json: { items: [row], more: false, canSubmit: true, canReview: true } }) : route.fulfill({ status: 403 })
+    })
+    await page.route('**/api/v1/sources/' + row.id, route => route.fulfill({ json: { source: row,
+      revisions: [{ number: 1, terms, submittedBy: row.id, at: '2026-12-19T10:00:00Z' }],
+      decisions: [{ action: 'submit', revision: 1, actor: row.id, note: '', at: '2026-12-19T10:00:00Z' }],
+      fields: [], canSubmit: true, canReview: true } }))
+    await page.route('**/api/v1/sources/*/decisions', route => {
+      decisions.push(route.request().postDataJSON())
+      return route.fulfill({ status: 403, json: { status: 403, reason: 'independent-reviewer-required', id: null } })
+    })
+    await page.route('**/api/v1/sources/coverage*', route => route.fulfill({ json: { total: 1, live: 0, more: false, items: [
+      { destination: 'XA', institutionId: null, category: 'fees', cycle: 2026, sources: 1, verifiedSources: 0,
+        fields: 0, liveFields: 0, status: 'unverified' }] } }))
+    await mockHub(page, 'notifications')
+    page.on('dialog', dialog => dialog.accept())
+    await page.goto(base + '/admin/data/rights', { waitUntil: 'networkidle' })
+    await page.locator('.desk .sources li button').click()
+    await page.locator('.desk .source input[name=note]').fill('Synthetic review')
+    await page.locator('.desk .source button[value=approve]').waitFor()
+    await page.locator('.desk .source input[name=reviewBy]').fill('2027-01-31')
+    await page.locator('.desk .source button[value=approve]').click()
+    await page.locator('.desk .source [role=status]:not(:empty)').waitFor()
+    await until(() => decisions.length === 1, 'decision request')
+    assert.deepEqual(decisions[0], { version: 7, action: 'approve', revision: 1, reviewBy: '2027-01-31', note: 'Synthetic review' })
+    await page.locator('.desk .new-source summary').click()
+    const form = page.locator('.desk .new-source form')
+    for (const [name, value] of Object.entries({ code: 'second-register', name: 'Second', publisher: 'Publisher', destination: 'xa',
+      licence: 'Synthetic', licenceUrl: terms.licenceUrl, attribution: 'Synthetic', allowedUrls: terms.allowedUrls[0],
+      fields: 'name, tuition', cycles: '2026', evidenceUrl: terms.evidenceUrl, evidenceHash: terms.evidenceHash }))
+      await form.locator('[name=' + name + ']').fill(value)
+    await form.locator('input[value=fees]').check()
+    await form.locator('button').click()
+    await until(() => submitted.length === 1, 'source submission')
+    assert.equal(submitted[0].destination, 'XA')
+    assert.deepEqual(submitted[0].terms.fields, ['name', 'tuition'])
+    await page.locator('.desk .sources > [role=status]:not(:empty)').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/rights-' + width + '.png', fullPage: true })
+    await page.goto(base + '/admin/data/coverage', { waitUntil: 'networkidle' })
+    await page.locator('.desk .matrix td .state').waitFor()
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/coverage-' + width + '.png', fullPage: true })
+    allowed = false
+    await page.goto(base + '/admin/data/rights', { waitUntil: 'networkidle' })
+    await page.locator('.desk [role=alert]').waitFor()
+    assert.equal(await page.locator('.desk .sources').count(), 0)
+    assert.equal((await page.goto(base + '/admin/data/unknown')).status(), 404)
+    await page.close()
+  }
+  console.log('Source rights, coverage matrix, denial and axe passed')
+}
+
 async function jobMonitor() {
   for (const width of [360, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
@@ -386,6 +466,7 @@ async function jobMonitor() {
 try {
   await liveUpdates()
   await jobMonitor()
+  await sourceGovernance()
   for (const width of [360,768,1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
     if (width === 768) await page.context().addCookies([

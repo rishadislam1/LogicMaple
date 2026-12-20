@@ -898,6 +898,305 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    state?: string;
+                    query?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SourcePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NewSource"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Outcome"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    destination?: string;
+                    category?: string;
+                    cycle?: number | string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CoveragePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SourceDetail"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/{id}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NewRevision"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Outcome"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/{id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["Decision"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/{id}/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ScheduleRequest"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/{id}/fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FieldInput"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Outcome"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/notifications": {
         parameters: {
             query?: never;
@@ -1151,6 +1450,31 @@ export interface components {
             /** Format: date-time */
             updatedUtc: string;
         };
+        CoverageCell: {
+            destination: string;
+            /** Format: uuid */
+            institutionId: null | string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            /** Format: int32 */
+            sources: number | string;
+            /** Format: int32 */
+            verifiedSources: number | string;
+            /** Format: int32 */
+            fields: number | string;
+            /** Format: int32 */
+            liveFields: number | string;
+            status: string;
+        };
+        CoveragePage: {
+            items: components["schemas"]["CoverageCell"][];
+            /** Format: int32 */
+            total: number | string;
+            /** Format: int32 */
+            live: number | string;
+            more: boolean;
+        };
         CreateCountry: {
             code: string;
             english: string;
@@ -1159,6 +1483,26 @@ export interface components {
         Csrf: {
             token: string;
         };
+        Decision: {
+            /** Format: uint32 */
+            version: number | string;
+            action: string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: date */
+            reviewBy: null | string;
+            note: string;
+        };
+        DecisionView: {
+            action: string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: uuid */
+            actor: string;
+            note: string;
+            /** Format: date-time */
+            at: string;
+        };
         Details: {
             folder: string;
             tags: string;
@@ -1166,6 +1510,44 @@ export interface components {
             credit: string;
             /** Format: date-time */
             expires: null | string;
+        };
+        FieldInput: {
+            /** Format: uuid */
+            institutionId: null | string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            subject: string;
+            field: string;
+            value: string;
+            evidenceUrl: string;
+            evidenceHash: string;
+            pointer: string;
+            /** Format: date */
+            checkedOn: string;
+        };
+        FieldView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: uuid */
+            institutionId: null | string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            subject: string;
+            field: string;
+            value: string;
+            evidenceUrl: string;
+            evidenceHash: string;
+            pointer: string;
+            /** Format: date */
+            checkedOn: string;
+            /** Format: date-time */
+            at: string;
+            attribution: string;
+            live: boolean;
         };
         Item: {
             /** Format: uuid */
@@ -1216,6 +1598,20 @@ export interface components {
             /** @default false */
             recovery: boolean;
         };
+        NewRevision: {
+            /** Format: uint32 */
+            version: number | string;
+            terms: components["schemas"]["SourceTerms"];
+        };
+        NewSource: {
+            code: string;
+            name: string;
+            publisher: string;
+            destination: string;
+            /** Format: uuid */
+            institutionId: null | string;
+            terms: components["schemas"]["SourceTerms"];
+        };
         NoticePage: {
             items: components["schemas"]["NoticeView"][];
             /** Format: int64 */
@@ -1233,6 +1629,14 @@ export interface components {
             /** Format: date-time */
             created: string;
             read: boolean;
+        };
+        Outcome: {
+            /** Format: int32 */
+            status: number | string;
+            /** @default  */
+            reason: string;
+            /** Format: uuid */
+            id?: null | string;
         };
         Preferences: {
             displayName: string;
@@ -1278,6 +1682,20 @@ export interface components {
             /** Format: int32 */
             revision: number | string;
         };
+        RevisionView: {
+            /** Format: int32 */
+            number: number | string;
+            terms: components["schemas"]["SourceTerms"];
+            /** Format: uuid */
+            submittedBy: string;
+            /** Format: date-time */
+            at: string;
+        };
+        ScheduleRequest: {
+            /** Format: uint32 */
+            version: number | string;
+            enabled: boolean;
+        };
         SessionInfo: {
             /** Format: uuid */
             id: string;
@@ -1292,6 +1710,60 @@ export interface components {
         };
         SiteNotice: {
             message: string;
+        };
+        SourceDetail: {
+            source: components["schemas"]["SourceRow"];
+            revisions: components["schemas"]["RevisionView"][];
+            decisions: components["schemas"]["DecisionView"][];
+            fields: components["schemas"]["FieldView"][];
+            canSubmit: boolean;
+            canReview: boolean;
+        };
+        SourcePage: {
+            items: components["schemas"]["SourceRow"][];
+            more: boolean;
+            canSubmit: boolean;
+            canReview: boolean;
+        };
+        SourceRow: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            publisher: string;
+            destination: string;
+            /** Format: uuid */
+            institutionId: null | string;
+            state: string;
+            /** Format: int32 */
+            latestRevision: number | string;
+            /** Format: int32 */
+            approvedRevision: null | number | string;
+            /** Format: date */
+            reviewBy: null | string;
+            /** Format: date-time */
+            nextRun: null | string;
+            /** Format: uint32 */
+            version: number | string;
+        };
+        SourceTerms: {
+            licence: string;
+            licenceUrl: string;
+            attribution: string;
+            allowedUrls: string[];
+            /** Format: int32 */
+            requestsPerMinute: number | string;
+            /** Format: int32 */
+            concurrency: number | string;
+            method: string;
+            languages: string[];
+            fields: string[];
+            categories: string[];
+            cycles: (number | string)[];
+            /** Format: int32 */
+            refreshHours: number | string;
+            evidenceUrl: string;
+            evidenceHash: string;
         };
         Verify: {
             email: string;

@@ -8,6 +8,7 @@ import { useSettings } from '../store'
 import type { components } from '../api/schema'
 import { api, change, route } from './actions'
 import JobMonitor from './jobs'
+import { CoverageMatrix, SourceRegistry } from './sources'
 import { NotificationBell } from '../notifications'
 
 const sections: Record<string,string[]> = {
@@ -15,7 +16,8 @@ const sections: Record<string,string[]> = {
   roles:['Staff roles','কর্মীর ভূমিকা'], permissions:['Permission matrix','অনুমতি তালিকা'],
   sessions:['Sessions','সেশন'], invitations:['Invitations','আমন্ত্রণ'], history:['Access history','প্রবেশের ইতিহাস'],
   audit:['Audit log','পরিবর্তনের ইতিহাস'], flags:['Feature flags','ফিচার নিয়ন্ত্রণ'], settings:['Site settings','সাইট সেটিংস'],
-  jobs:['Live job monitor','লাইভ কাজের মনিটর']
+  jobs:['Live job monitor','লাইভ কাজের মনিটর'],
+  sources:['Source rights','উৎসের অনুমতি'], coverage:['Coverage matrix','কভারেজ তালিকা']
 }
 const empty = '00000000-0000-0000-0000-000000000000'
 type Data = components['schemas']['Workspace']
@@ -61,7 +63,7 @@ export default function Workspace({section}: {section:string}) {
   }
   const links = data?.sections.filter(key=>[name(key),key].join(' ').toLowerCase().includes(command.trim().toLowerCase())) ?? []
   const cards = ['users','sessions','invitations'] as const
-  const paged = !['dashboard','settings','flags','permissions','jobs'].includes(section)
+  const paged = !['dashboard','settings','flags','permissions','jobs','sources','coverage'].includes(section)
   return <div className="desk">
     <title>{name(section) + ' | LogicMaple'}</title>
     <aside>
@@ -95,6 +97,8 @@ export default function Workspace({section}: {section:string}) {
           {data.sections.filter(key=>key!=='dashboard').map(key=><a className="jump" key={key} href={route(key)}>{name(key)}<ArrowUpRight aria-hidden/></a>)}
         </>}
         {section==='jobs' && <JobMonitor bn={bn} />}
+        {section==='sources' && <SourceRegistry bn={bn} />}
+        {section==='coverage' && <CoverageMatrix bn={bn} />}
         {section==='flags' && <button disabled={busy} onClick={()=>apply('banner',empty,data.showNotice?'off':'on')}>
           {data.showNotice?t('Disable public banner','সাইটের বার্তা বন্ধ করুন'):t('Enable public banner','সাইটের বার্তা চালু করুন')}</button>}
         {section==='settings' && <form onSubmit={e=>{e.preventDefault(); void apply('notice',empty,String(new FormData(e.currentTarget).get('notice')) )}}>
