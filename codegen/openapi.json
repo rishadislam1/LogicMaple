@@ -5049,6 +5049,14 @@
           },
           "evidenceHash": {
             "type": "string"
+          },
+          "retainSnapshots": {
+            "type": "boolean",
+            "default": false
+          },
+          "allowBrowser": {
+            "type": "boolean",
+            "default": false
           }
         }
       },

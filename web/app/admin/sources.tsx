@@ -58,6 +58,7 @@ const terms = (form: FormData): Terms => ({
   method: text(form, 'method'), languages: list(form, 'languages'), fields: list(form, 'fields', /[,\n]+/),
   categories: form.getAll('categories').map(String), cycles: list(form, 'cycles').map(Number),
   refreshHours: Number(form.get('refresh')), evidenceUrl: text(form, 'evidenceUrl'), evidenceHash: text(form, 'evidenceHash').toLowerCase(),
+  retainSnapshots: form.has('retainSnapshots'), allowBrowser: form.has('allowBrowser'),
 })
 
 // Turns a mutation reply into a message. Returns true when the change was saved.
@@ -100,6 +101,12 @@ function TermsFields({ t, value }: { t: T; value?: Terms }) {
     <label>{t('Requests per minute', 'প্রতি মিনিটে অনুরোধ')}<input name="rate" type="number" min={1} max={60} required defaultValue={value?.requestsPerMinute ?? 6} /></label>
     <label>{t('Parallel requests', 'একসাথে অনুরোধ')}<input name="concurrency" type="number" min={1} max={4} required defaultValue={value?.concurrency ?? 1} /></label>
     <label>{t('Refresh every (hours)', 'হালনাগাদের ব্যবধান (ঘণ্টা)')}<input name="refresh" type="number" min={1} max={8760} required defaultValue={value?.refreshHours ?? 168} /></label>
+    <fieldset className="evidence-scope"><legend>{t('Acquisition permissions', 'সংগ্রহের অনুমতি')}</legend>
+      <label className="check"><input type="checkbox" name="retainSnapshots" defaultChecked={value?.retainSnapshots} />
+        {t('Licence permits retaining raw snapshots', 'লাইসেন্স মূল স্ন্যাপশট রাখার অনুমতি দেয়')}</label>
+      <label className="check"><input type="checkbox" name="allowBrowser" defaultChecked={value?.allowBrowser} />
+        {t('Permit offline rendering for a permitted page', 'অনুমোদিত পৃষ্ঠা অফলাইনে রেন্ডারের অনুমতি দিন')}</label>
+    </fieldset>
     <label>{t('Languages (two-letter codes)', 'ভাষা (দুই অক্ষরের কোড)')}<input name="languages" required defaultValue={value?.languages.join(', ') ?? 'en'} /></label>
     <label>{t('Field scope, comma separated', 'ক্ষেত্রের সীমা, কমা দিয়ে')}<input name="fields" required defaultValue={value?.fields.join(', ')} /></label>
     <label>{t('Academic cycles (start years)', 'শিক্ষাবর্ষ (শুরুর বছর)')}<input name="cycles" required defaultValue={value?.cycles.join(', ')} /></label>
@@ -263,6 +270,10 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
         <dt>{t('Attribution', 'কৃতিত্ব স্বীকার')}</dt><dd>{revision.terms.attribution}</dd>
         <dt>{t('Allowed addresses', 'অনুমোদিত ঠিকানা')}</dt><dd>{revision.terms.allowedUrls.join(' · ')}</dd>
         <dt>{t('Retrieval', 'সংগ্রহ')}</dt><dd>{revision.terms.method} · {revision.terms.requestsPerMinute}/min · ×{revision.terms.concurrency} · {revision.terms.refreshHours}h</dd>
+        <dt>{t('Snapshot retention', 'স্ন্যাপশট সংরক্ষণ')}</dt><dd>{revision.terms.retainSnapshots
+          ? t('Raw permitted', 'মূল স্ন্যাপশট অনুমোদিত') : t('Hash and metadata only', 'শুধু হ্যাশ ও মেটাডেটা')}</dd>
+        <dt>{t('Offline renderer', 'অফলাইন রেন্ডারার')}</dt><dd>{revision.terms.allowBrowser
+          ? t('Permitted', 'অনুমোদিত') : t('Disabled', 'বন্ধ')}</dd>
         <dt>{t('Scope', 'সীমা')}</dt><dd>{revision.terms.categories.join(', ')} · {revision.terms.fields.join(', ')} · {revision.terms.cycles.join(', ')} · {revision.terms.languages.join(', ')}</dd>
         <dt>{t('Rights evidence', 'অনুমতির প্রমাণ')}</dt><dd><a href={revision.terms.evidenceUrl} rel="noreferrer" target="_blank">{revision.terms.evidenceUrl}</a><br /><code>{revision.terms.evidenceHash}</code></dd>
       </dl>

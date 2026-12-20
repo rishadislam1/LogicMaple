@@ -3045,6 +3045,10 @@ export interface components {
             refreshHours: number | string;
             evidenceUrl: string;
             evidenceHash: string;
+            /** @default false */
+            retainSnapshots: boolean;
+            /** @default false */
+            allowBrowser: boolean;
         };
         Specialization: {
             /** Format: uuid */

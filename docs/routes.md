@@ -167,3 +167,7 @@ The public views cover empty, unavailable and unpublished states. The editor cov
 | /admin/data/rights | MFA directory staff submit source rights. An independent reviewer approves the source and links a field to evidence. A programme link identifies the published revision and resolves the institution through Directory. | /v1/sources and /v1/sources/{id}/fields |
 | /admin/data/coverage | MFA directory staff filter by destination, institution, data category and cycle. Historical fields stay visible in the source history. | GET /v1/sources/coverage |
 | /programmes/[id]/evidence | Guest. See original editorial citations and verified registry links for the displayed revision, with an empty or unavailable state. | GET /v1/admissions/programmes/{id}/evidence?revision={number} |
+
+### Step 13 acquisition
+
+Operator entry point is the API executable with --acquire verify, start, resume, status and upload. It uses the existing source rights workflow at /admin/data/rights. Approved source submissions can explicitly permit raw retention and offline rendering. Without those permissions, capture digest metadata only and leave the renderer off. The operator command prints run status and retry time. It does not publish values or create a public route. See AcquisitionTests and AcquisitionCheckpointSurvivesProcessScope.
