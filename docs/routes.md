@@ -177,3 +177,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | View | Access and action | API |
 |---|---|---|
 | /admin/data/reconciliation | MFA stewardship and review. Stage a retained snapshot, resolve identity, compare evidence and accepted values, approve, correct and roll back. | GET and POST /v1/extraction/reviews, GET /v1/extraction/reviews/{id}, POST /v1/extraction/reviews/{id}/decisions |
+
+### Step 16 country expansion
+
+| View | Access and action | API |
+|---|---|---|
+| /admin/data/expansion | MFA source staff. Audit all country rows, filter by country, group or workflow state, and drill into source rights or reconciliation. | GET /v1/country-connectors/coverage |
+| /admin/data/rights?country=XX | Source rights search starts with the selected country code. | GET /v1/sources |
+| /admin/data/reconciliation?country=XX | Inspect and review proposals for one destination. | GET /v1/extraction/reviews?country=XX |

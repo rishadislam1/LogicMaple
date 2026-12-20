@@ -425,6 +425,68 @@ async function sourceGovernance() {
   console.log('Source rights, coverage matrix, denial and axe passed')
 }
 
+async function countryExpansion() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 880 } })
+    let denied = false
+    let unavailable = true
+    const empty = code => ({
+      code, name: code, focus: 'Verify the local authority', groups: [], sources: 0, approved: 0, scheduled: 0,
+      pending: 0, reconciled: 0, failedRuns: 0, lastCapture: null, nextRightsReview: null, state: 'no-sources', fieldGroups: [],
+    })
+    const countries = [
+      { ...empty('AL'), name: 'Albania', groups: ['Test region'], sources: 1, approved: 1, scheduled: 1,
+        pending: 1, state: 'awaiting-review', lastCapture: '2026-12-20T12:00:00Z', nextRightsReview: '2027-01-20',
+        fieldGroups: [{ category: 'fees', pending: 1, reconciled: 0 }] },
+      { ...empty('VA'), name: 'Vatican City / Holy See' },
+      ...Array.from({ length: 49 }, (_, i) => empty('Fixture-' + (i + 1))),
+    ]
+    await mockHub(page, 'notifications')
+    await page.route('**/api/v1/auth/admin/workspace*', route => route.fulfill({ json: {
+      sections: ['dashboard', 'sources', 'coverage', 'expansion', 'reconciliation'], users: 1, sessions: 1, invitations: 0,
+      notice: '', showNotice: false, roles: [], rows: [], more: false,
+    } }))
+    await page.route('**/api/v1/country-connectors/coverage', route => {
+      if (denied) return route.fulfill({ status: 403 })
+      if (unavailable) return route.fulfill({ status: 503 })
+      return route.fulfill({ json: { countries, groups: ['Test region'] } })
+    })
+    await page.route('**/api/v1/extraction/reviews*', route => {
+      assert.equal(new URL(route.request().url()).searchParams.get('country'), 'AL')
+      return route.fulfill({ json: { items: [], more: false, canApprove: true, canStage: false } })
+    })
+    await page.goto(base + '/admin/data/expansion')
+    await page.getByText('The country queue is unavailable.').waitFor()
+    unavailable = false
+    await page.getByRole('button', { name: 'Retry' }).click()
+    await page.getByText('51 / 51 destinations').waitFor()
+    assert.equal(await page.locator('.expansion-country').count(), 51)
+    await page.getByLabel('Find a country').fill('Holy See')
+    await page.getByText('1 / 51 destinations').waitFor()
+    await page.locator('.expansion-country summary').click()
+    await page.locator('.expansion-country').getByText('No registered sources', { exact: true }).waitFor()
+    await page.getByLabel('Find a country').fill('none found')
+    await page.getByText('No countries match these filters.').waitFor()
+    await page.getByLabel('Find a country').fill('')
+    await page.getByLabel('Group').selectOption('Test region')
+    await page.getByLabel('Workflow status').selectOption('awaiting-review')
+    await page.getByText('1 / 51 destinations').waitFor()
+    await page.locator('.expansion-country summary').click()
+    await page.getByText('Next rights review').waitFor()
+    await audit(page)
+    await noOverflow(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/country-expansion-' + width + '.png' })
+    await page.getByRole('link', { name: 'Review imports' }).click()
+    await page.getByText('Show all countries').waitFor()
+    await page.getByText('No extraction proposals yet.').waitFor()
+    denied = true
+    await page.goto(base + '/admin/data/expansion')
+    await page.getByRole('alert').getByText('Access denied. Check your role and MFA.').waitFor()
+    await page.close()
+  }
+  console.log('Country expansion zero-source rows, filtering, review navigation, retry, denial and axe passed')
+}
+
 async function reconciliation() {
   for (const width of [360, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
@@ -577,6 +639,7 @@ try {
   await liveUpdates()
   await jobMonitor()
   await sourceGovernance()
+  await countryExpansion()
   await reconciliation()
   for (const width of [360,768,1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })

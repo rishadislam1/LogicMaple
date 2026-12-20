@@ -1209,6 +1209,7 @@ export interface paths {
             parameters: {
                 query?: {
                     page?: number | string;
+                    country?: string;
                 };
                 header?: never;
                 path?: never;
@@ -1325,6 +1326,158 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/country-connectors/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExpansionQueue"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/country-connectors/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CountryConnector"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ConnectorScope"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/country-connectors/dry-run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CountryImport"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ConnectorPreview"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/country-connectors/stage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CountryImport"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Staged"];
+                    };
                 };
             };
         };
@@ -2584,6 +2737,68 @@ export interface components {
             code: string;
             names: components["schemas"]["LocalizedName"][];
         };
+        ConnectorPreview: {
+            scope: components["schemas"]["ConnectorScope"];
+            manifestHash: string;
+            evidenceHash: string;
+            /** Format: date-time */
+            capturedAt: string;
+            /** Format: int32 */
+            total: number | string;
+            /** Format: int32 */
+            flagged: number | string;
+            sample: components["schemas"]["ExtractedSubject"][];
+        };
+        ConnectorScope: {
+            country: string;
+            /** Format: uuid */
+            source: string;
+            /** Format: int32 */
+            rightsRevision: number | string;
+            /** Format: uint32 */
+            sourceVersion: number | string;
+            /** Format: int32 */
+            mappingVersion: number | string;
+            attribution: string;
+            /** Format: date */
+            reviewBy: null | string;
+            canSchedule: boolean;
+        };
+        CountryConnector: {
+            /** Format: int32 */
+            schemaVersion: number | string;
+            /** Format: int32 */
+            mappingVersion: number | string;
+            country: string;
+            /** Format: uuid */
+            source: string;
+            /** Format: int32 */
+            rightsRevision: number | string;
+            evidenceUrl: string;
+            format: string;
+            locale: string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            nameColumn: string;
+            idColumn: string;
+            campusColumn: null | string;
+            statusColumn: null | string;
+            fields: components["schemas"]["FieldMapping"][];
+            subjectKind: string;
+        };
+        CountryImport: {
+            connector: components["schemas"]["CountryConnector"];
+            /** Format: uuid */
+            run: string;
+            /** Format: int32 */
+            page: number | string;
+            /**
+             * Format: int32
+             * @default 20
+             */
+            limit: number | string;
+        };
         CountryPage: {
             items: components["schemas"]["CountryView"][];
             next: null | string;
@@ -2752,9 +2967,52 @@ export interface components {
             wording: string;
             source: components["schemas"]["Evidence"];
         };
+        ExpansionCountry: {
+            code: string;
+            name: string;
+            focus: string;
+            groups: string[];
+            /** Format: int32 */
+            sources: number | string;
+            /** Format: int32 */
+            approved: number | string;
+            /** Format: int32 */
+            scheduled: number | string;
+            /** Format: int32 */
+            pending: number | string;
+            /** Format: int32 */
+            reconciled: number | string;
+            /** Format: int32 */
+            failedRuns: number | string;
+            /** Format: date-time */
+            lastCapture: null | string;
+            /** Format: date */
+            nextRightsReview: null | string;
+            state: string;
+            fieldGroups: components["schemas"]["ExpansionFieldGroup"][];
+        };
+        ExpansionFieldGroup: {
+            category: string;
+            /** Format: int32 */
+            pending: number | string;
+            /** Format: int32 */
+            reconciled: number | string;
+        };
+        ExpansionQueue: {
+            countries: components["schemas"]["ExpansionCountry"][];
+            groups: string[];
+        };
         ExternalIdentifier: {
             registry: string;
             value: string;
+        };
+        ExtractedSubject: {
+            externalId: null | string;
+            name: string;
+            campus: string;
+            withdrawn: boolean;
+            fields: components["schemas"]["FieldProposal"][];
+            identity: components["schemas"]["IdentityEvidence"][];
         };
         ExtractRequest: {
             /** Format: uuid */
@@ -3153,6 +3411,9 @@ export interface components {
             /** Format: date-time */
             capturedAt: string;
             identity: components["schemas"]["IdentityEvidence"][];
+            /** Format: int32 */
+            mappingVersion?: null | number | string;
+            attribution?: null | string;
         };
         ReviewEvent: {
             action: string;

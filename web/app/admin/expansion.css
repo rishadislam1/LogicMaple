@@ -1,0 +1,37 @@
+.desk .expansion-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .85rem;
+  max-width: 52rem;
+}
+.desk .expansion-filters label { display: grid; gap: .2rem; }
+.desk .expansion-list { border: 1px solid var(--line); border-radius: 12px; background: var(--lm-surface); }
+.desk .expansion-country { border-inline-start: 4px solid transparent; }
+.desk .expansion-country + .expansion-country { border-top: 1px solid var(--line); }
+.desk .expansion-country[open] { border-inline-start-color: var(--lm-blue); }
+.desk .expansion-country[data-state="awaiting-review"] { border-inline-start-color: var(--orange); }
+.desk .expansion-country summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  padding: .8rem 1rem;
+  font-weight: 500;
+}
+.desk .expansion-country summary:hover, .desk .expansion-country[open] summary { background: var(--wash); }
+.desk .expansion-country summary strong { text-decoration: underline; text-decoration-color: var(--lm-blue); text-underline-offset: .2em; }
+.desk .expansion-country summary small { margin-inline-start: .3rem; color: var(--lm-muted); }
+.desk .expansion-status { font-size: .9rem; }
+.desk .expansion-content { padding: 0 1rem 1rem; }
+.desk .expansion-content dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+.desk .expansion-content dt { color: var(--lm-muted); font-size: .85rem; }
+.desk .expansion-content dd { margin: 0; font-weight: 700; }
+.desk .expansion-content nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 0; }
+.desk .expansion-content nav a { padding: .6rem 0; }
+.desk .expansion-content nav a:hover { background: var(--wash); }
+.desk .expansion-groups { margin: .75rem 0; }
+.desk .expansion-groups li { padding: .35rem 0; gap: .25rem .75rem; }
+@media (max-width: 570px) {
+  .desk .expansion-country summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .desk .expansion-status { grid-row: 2; }
+}

@@ -120,9 +120,9 @@ function TermsFields({ t, value }: { t: T; value?: Terms }) {
   </>
 }
 
-export function SourceRegistry({ bn }: { bn: boolean }) {
+export function SourceRegistry({ bn, country }: { bn: boolean; country?: string }) {
   const t: T = (en, bangla) => bn ? bangla : en
-  const [filter, setFilter] = useState({ page: 0, query: '', state: '' })
+  const [filter, setFilter] = useState({ page: 0, query: country ?? '', state: '' })
   const [data, setData] = useState<Page>()
   const [error, fail] = useState(0)
   // Rendered only after the client has loaded the workspace, so the address is readable here.
@@ -140,7 +140,10 @@ export function SourceRegistry({ bn }: { bn: boolean }) {
   }, [filter, version])
   function open(id: string) {
     select(id)
-    history.replaceState(null, '', id ? '?source=' + id : location.pathname)
+    const search = new URLSearchParams(location.search)
+    if (id) search.set('source', id)
+    else search.delete('source')
+    history.replaceState(null, '', location.pathname + (search.size ? '?' + search : ''))
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -161,7 +164,7 @@ export function SourceRegistry({ bn }: { bn: boolean }) {
       const form = new FormData(e.currentTarget)
       setFilter({ page: 0, query: text(form, 'q'), state: text(form, 'state') })
     }}>
-      <input type="search" name="q" maxLength={100} aria-label={t('Search sources', 'উৎস খুঁজুন')} placeholder={t('Name, code or country', 'নাম, কোড বা দেশ')} />
+      <input type="search" name="q" maxLength={100} defaultValue={country} aria-label={t('Search sources', 'উৎস খুঁজুন')} placeholder={t('Name, code or country', 'নাম, কোড বা দেশ')} />
       <select name="state" aria-label={t('Status', 'অবস্থা')}>
         <option value="">{t('All statuses', 'সব অবস্থা')}</option>
         {Object.keys(states).map(key => <option key={key} value={key}>{label(states, key, bn)}</option>)}
@@ -184,7 +187,7 @@ export function SourceRegistry({ bn }: { bn: boolean }) {
         <label>{t('Source code (lowercase)', 'উৎস কোড (ছোট হাতের)')}<input name="code" required pattern="[a-z0-9\-]{3,64}" /></label>
         <label>{t('Name', 'নাম')}<input name="name" required maxLength={200} /></label>
         <label>{t('Publisher', 'প্রকাশক')}<input name="publisher" required maxLength={200} /></label>
-        <label>{t('Destination code', 'গন্তব্য দেশের কোড')}<input name="destination" required pattern="[A-Za-z]{2}" maxLength={2} /></label>
+        <label>{t('Destination code', 'গন্তব্য দেশের কোড')}<input name="destination" defaultValue={country} required pattern="[A-Za-z]{2}" maxLength={2} /></label>
         <label>{t('Institution ID (optional)', 'প্রতিষ্ঠান আইডি (ঐচ্ছিক)')}<input name="institutionId" pattern="[0-9a-fA-F\-]{36}" /></label>
         <TermsFields t={t} />
         <button disabled={busy}>{t('Submit for review', 'পর্যালোচনায় পাঠান')}</button>

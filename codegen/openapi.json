@@ -1036,6 +1036,13 @@
               ],
               "format": "int32"
             }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1138,6 +1145,112 @@
         "responses": {
           "204": {
             "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/country-connectors/coverage": {
+      "get": {
+        "tags": [
+          "testhost"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpansionQueue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/country-connectors/verify": {
+      "post": {
+        "tags": [
+          "testhost"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountryConnector"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectorScope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/country-connectors/dry-run": {
+      "post": {
+        "tags": [
+          "testhost"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountryImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectorPreview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/country-connectors/stage": {
+      "post": {
+        "tags": [
+          "testhost"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountryImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Staged"
+                }
+              }
+            }
           }
         }
       }
@@ -2730,6 +2843,249 @@
           }
         }
       },
+      "ConnectorPreview": {
+        "required": [
+          "scope",
+          "manifestHash",
+          "evidenceHash",
+          "capturedAt",
+          "total",
+          "flagged",
+          "sample"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/ConnectorScope"
+          },
+          "manifestHash": {
+            "type": "string"
+          },
+          "evidenceHash": {
+            "type": "string"
+          },
+          "capturedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "flagged": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sample": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExtractedSubject"
+            }
+          }
+        }
+      },
+      "ConnectorScope": {
+        "required": [
+          "country",
+          "source",
+          "rightsRevision",
+          "sourceVersion",
+          "mappingVersion",
+          "attribution",
+          "reviewBy",
+          "canSchedule"
+        ],
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rightsRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sourceVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "uint32"
+          },
+          "mappingVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "reviewBy": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "canSchedule": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CountryConnector": {
+        "required": [
+          "schemaVersion",
+          "mappingVersion",
+          "country",
+          "source",
+          "rightsRevision",
+          "evidenceUrl",
+          "format",
+          "locale",
+          "category",
+          "cycle",
+          "nameColumn",
+          "idColumn",
+          "campusColumn",
+          "statusColumn",
+          "fields",
+          "subjectKind"
+        ],
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mappingVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "country": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rightsRevision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "evidenceUrl": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "cycle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "nameColumn": {
+            "type": "string"
+          },
+          "idColumn": {
+            "type": "string"
+          },
+          "campusColumn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "statusColumn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldMapping"
+            }
+          },
+          "subjectKind": {
+            "type": "string"
+          }
+        }
+      },
+      "CountryImport": {
+        "required": [
+          "connector",
+          "run",
+          "page"
+        ],
+        "type": "object",
+        "properties": {
+          "connector": {
+            "$ref": "#/components/schemas/CountryConnector"
+          },
+          "run": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "limit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 20
+          }
+        }
+      },
       "CountryPage": {
         "required": [
           "items",
@@ -3429,6 +3785,163 @@
           }
         }
       },
+      "ExpansionCountry": {
+        "required": [
+          "code",
+          "name",
+          "focus",
+          "groups",
+          "sources",
+          "approved",
+          "scheduled",
+          "pending",
+          "reconciled",
+          "failedRuns",
+          "lastCapture",
+          "nextRightsReview",
+          "state",
+          "fieldGroups"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "focus": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "approved": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "scheduled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pending": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reconciled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "failedRuns": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lastCapture": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "nextRightsReview": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "state": {
+            "type": "string"
+          },
+          "fieldGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpansionFieldGroup"
+            }
+          }
+        }
+      },
+      "ExpansionFieldGroup": {
+        "required": [
+          "category",
+          "pending",
+          "reconciled"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "pending": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "reconciled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ExpansionQueue": {
+        "required": [
+          "countries",
+          "groups"
+        ],
+        "type": "object",
+        "properties": {
+          "countries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpansionCountry"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "ExternalIdentifier": {
         "required": [
           "registry",
@@ -3441,6 +3954,46 @@
           },
           "value": {
             "type": "string"
+          }
+        }
+      },
+      "ExtractedSubject": {
+        "required": [
+          "externalId",
+          "name",
+          "campus",
+          "withdrawn",
+          "fields",
+          "identity"
+        ],
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "campus": {
+            "type": "string"
+          },
+          "withdrawn": {
+            "type": "boolean"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldProposal"
+            }
+          },
+          "identity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IdentityEvidence"
+            }
           }
         }
       },
@@ -5073,6 +5626,21 @@
             "items": {
               "$ref": "#/components/schemas/IdentityEvidence"
             }
+          },
+          "mappingVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "attribution": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

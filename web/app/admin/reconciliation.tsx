@@ -26,6 +26,7 @@ const reasons: Record<string, [string, string]> = {
   'ocr-unavailable': ['The local OCR service is unavailable.', 'লোকাল ওসিআর সেবা পাওয়া যাচ্ছে না।'],
   'schema-unavailable': ['The local schema extraction service is unavailable.', 'লোকাল স্কিমা সেবা পাওয়া যাচ্ছে না।'],
   'no-usable-evidence': ['No mapped values can be approved from this evidence.', 'এই প্রমাণ থেকে কোনো মান অনুমোদন করা যাচ্ছে না।'],
+  'independent-reviewer-required': ['Another reviewer must approve this import.', 'অন্য একজন পর্যালোচককে এই আমদানি অনুমোদন করতে হবে।'],
 }
 
 function Stage({ t, busy, send, staged }: { t: T; busy: boolean; send: (fn: Submit) => Promise<boolean>; staged: (id: string, replay: boolean) => void }) {
@@ -121,6 +122,8 @@ function Detail({ detail, t, busy, send, reload }: {
     {detail.withdrawn && <p className="review-conflict">{t('Source explicitly withdrew this listing.', 'উৎস থেকে এই তালিকা প্রত্যাহার করা হয়েছে।')}</p>}
     <dl className="review-meta">
       <div><dt>{t('Source revision', 'উৎসের সংস্করণ')}</dt><dd>{review.sourceRevision}</dd></div>
+      {detail.mappingVersion != null && <div><dt>{t('Connector mapping', 'সংযোগকারীর ম্যাপিং')}</dt><dd>{detail.mappingVersion}</dd></div>}
+      {detail.attribution && <div><dt>{t('Attribution', 'কৃতিত্ব স্বীকার')}</dt><dd>{detail.attribution}</dd></div>}
       <div><dt>{t('Captured at', 'সংগ্রহের সময়')}</dt><dd><time dateTime={detail.capturedAt}>{detail.capturedAt}</time></dd></div>
       <div><dt>{t('Evidence', 'প্রমাণ')}</dt><dd><a href={detail.evidenceUrl} rel="noreferrer">{t('Open source', 'উৎস খুলুন')}</a></dd></div>
       <div><dt>SHA-256</dt><dd className="review-digest">{detail.digest}</dd></div>
@@ -183,7 +186,7 @@ function Detail({ detail, t, busy, send, reload }: {
   </article>
 }
 
-export default function Reconciliation({ bn }: { bn: boolean }) {
+export default function Reconciliation({ bn, country }: { bn: boolean; country?: string }) {
   const t: T = (en, bangla) => bn ? bangla : en
   const [page, setPage] = useState(0)
   const [queue, setQueue] = useState<Schema['ReviewPage']>()
@@ -198,11 +201,11 @@ export default function Reconciliation({ bn }: { bn: boolean }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    api.GET('/v1/extraction/reviews', { params: { query: { page } }, signal: controller.signal })
+    api.GET('/v1/extraction/reviews', { params: { query: { page, country } }, signal: controller.signal })
       .then(({ data, response }) => { if (!controller.signal.aborted) { setQueue(data); failList(data ? 0 : response.status) } })
       .catch(() => { if (!controller.signal.aborted) failList(503) })
     return () => controller.abort()
-  }, [page, refresh])
+  }, [page, refresh, country])
   useEffect(() => {
     if (!selected) return
     const controller = new AbortController()
@@ -240,6 +243,7 @@ export default function Reconciliation({ bn }: { bn: boolean }) {
       <button onClick={reload}>{t('Retry', 'আবার চেষ্টা করুন')}</button>}</div>
   }
   return <section className="reconciliation" aria-busy={busy}>
+    {country && <p>{t('Country filter', 'দেশের ফিল্টার')} · {country} · <a href="/admin/data/reconciliation">{t('Show all countries', 'সব দেশ দেখুন')}</a></p>}
     <p role="status">{busy ? t('Saving…', 'সংরক্ষণ চলছে…') : message}</p>
     {listError ? error(listError) : !queue ? <p>{t('Loading reviews…', 'পর্যালোচনা লোড হচ্ছে…')}</p> : <>
       {queue.canStage && <Stage t={t} busy={busy} send={send} staged={(id, replay) => {

@@ -3,6 +3,7 @@ import { createDirectoryClient } from '../api/client'
 export const api = createDirectoryClient()
 export const route = (key:string) => key === 'dashboard' ? '/admin' : key === 'jobs' ? '/admin/operations/jobs'
   : key === 'sources' ? '/admin/data/rights' : key === 'coverage' ? '/admin/data/coverage'
+    : key === 'expansion' ? '/admin/data/expansion'
     : key === 'reconciliation' ? '/admin/data/reconciliation'
     : key === 'directory' ? '/admin/directory/countries'
       : key === 'admissions' ? '/admin/admissions/programmes' : '/admin/access/' + key
