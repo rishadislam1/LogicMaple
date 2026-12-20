@@ -568,6 +568,61 @@ try {
     await page.close()
   }
   console.log('File upload progress, quarantine, referenced file, access denial and axe passed')
+  for (const width of [360,768,1440]) {
+    const page = await browser.newPage({ viewport:{ width,height:900 } })
+    const bn = width === 768
+    if (bn) await page.context().addCookies([
+      { url:base, name:'lm-language', value:'bn' }, { url:base, name:'lm-theme', value:'dark' }
+    ])
+    const seed = { code:'AL', name:'Albania', territoryCode:'AL', coverage:'unverified', facts:null, revision:1 }
+    const id = '00000000-0000-0000-0000-000000000010'
+    const profile = { id,destinationCode:'AL',revision:2,coverage:'verified', facts:{
+      names:[{ language:'en',name:'Example University' },{ language:'bn',name:'উদাহরণ বিশ্ববিদ্যালয়' }],
+      ownership:'Example',officialDomains:[],externalIds:[],accreditation:[],
+      campuses:[
+        { id:'1',destinationCode:'AL',cityCode:'north',names:[{ language:'en',name:'North Campus' }] },
+        { id:'2',destinationCode:'AL',cityCode:'south',names:[{ language:'en',name:'South Campus' }] }
+      ],
+      evidence:{ url:'https://registry.example.test',checkedOn:'2026-01-01',note:'Synthetic browser fixture' }
+    } }
+    let edit = false
+    await page.route('**/api/v1/catalogue/**', route => {
+      const url = new URL(route.request().url())
+      const path = url.pathname
+      if (!edit && path.includes('/admin/')) return route.fulfill({status:403})
+      if (path.endsWith('/access')) return route.fulfill({json:{edit:true,publish:false}})
+      if (path.endsWith('/destinations/AL')) return route.fulfill({json:seed})
+      if (path.endsWith('/destinations')) return route.fulfill({json:{items:[seed],next:null}})
+      if (path.endsWith('/institutions/' + id)) return route.fulfill({json:profile})
+      return route.fulfill({json:{items:[profile],next:null}})
+    })
+    await page.goto(base+'/countries')
+    await page.locator('.cat-list a').click()
+    await page.locator('.catalogue [role=status]').filter({hasText:bn?'যাচাই বাকি':'Verification pending'}).waitFor()
+    assert.equal(await page.locator('.cat-details').count(),0)
+    await audit(page)
+    await page.goto(base+'/universities')
+    await page.locator('.cat-list a').click()
+    await page.getByText('North Campus').waitFor()
+    await page.getByText('South Campus').waitFor()
+    assert.equal(await page.locator('h1').textContent(),bn?'উদাহরণ বিশ্ববিদ্যালয়':'Example University')
+    await noOverflow(page)
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/university-'+width+'.png',fullPage:true})
+    await page.goto(base+'/admin/directory/countries')
+    await page.locator('.cat-admin [role=alert]').waitFor()
+    edit = true
+    await page.reload()
+    await page.locator('.cat-list button').first().click()
+    await page.locator('.cat-edit input[name=code]').waitFor()
+    assert.equal(await page.locator('.cat-edit button[value=verified]').count(),0)
+    await page.locator('.cat-edit input[type=checkbox]').check()
+    await page.locator('.cat-fields fieldset').first().getByRole('button').click()
+    await audit(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/destination-editor-'+width+'.png',fullPage:true})
+    await page.close()
+  }
+  console.log('Destination coverage, multilingual campuses, editor permissions and axe passed')
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()

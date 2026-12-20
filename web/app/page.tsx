@@ -83,6 +83,7 @@ function Guide() {
     <div>{topics.map(topic => <details id={topic.id} key={topic.id}>
       <summary><topic.icon aria-hidden size={23} /><span>{topic.name[i]}</span><ChevronDown aria-hidden size={20} /></summary>
       <h3>{topic.title[i]}</h3><p>{topic.text[i]}</p>
+      {topic.id === 'explore' && <a href="/countries">{i ? 'পড়াশোনার গন্তব্য দেখুন' : 'Browse study destinations'}</a>}
       {topic.id === 'studio' && <a download="LogicMaple-brief.txt" href={'data:text/plain;charset=utf-8,' + encodeURIComponent(brief)}>
         <Download size={16} aria-hidden />{i ? 'প্রকল্পের ফরম ডাউনলোড করুন' : 'Download a project brief template'}</a>}
     </details>)}</div>
