@@ -3895,6 +3895,114 @@
         }
       }
     },
+    "/v1/admissions/applications": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/applications/vault": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VaultFile"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/applications/{id}": {
+      "delete": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/v1/search": {
       "get": {
         "tags": [
@@ -8503,6 +8611,227 @@
           }
         }
       },
+      "PersonalPlan": {
+        "required": [
+          "details",
+          "history"
+        ],
+        "type": "object",
+        "properties": {
+          "details": {
+            "$ref": "#/components/schemas/PlanDetails"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanChange"
+            }
+          }
+        }
+      },
+      "PlanChange": {
+        "required": [
+          "at",
+          "status",
+          "deadline"
+        ],
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          }
+        }
+      },
+      "PlanDetails": {
+        "required": [
+          "programme",
+          "round",
+          "target",
+          "intake",
+          "apply",
+          "status",
+          "deadline",
+          "notes",
+          "offer",
+          "respondBy",
+          "outcome",
+          "steps"
+        ],
+        "type": "object",
+        "properties": {
+          "programme": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "round": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "target": {
+            "type": "string"
+          },
+          "intake": {
+            "type": "string"
+          },
+          "apply": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "offer": {
+            "type": "string"
+          },
+          "respondBy": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanStep"
+            }
+          }
+        }
+      },
+      "PlanStep": {
+        "required": [
+          "kind",
+          "title",
+          "due",
+          "remind",
+          "done",
+          "document"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "due": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "remind": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "document": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "PlanView": {
+        "required": [
+          "id",
+          "version",
+          "plan",
+          "unavailable"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PersonalPlan"
+          },
+          "unavailable": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "PlanWrite": {
+        "required": [
+          "id",
+          "version",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "details": {
+            "$ref": "#/components/schemas/PlanDetails"
+          }
+        }
+      },
       "Preferences": {
         "required": [
           "displayName",
@@ -10750,6 +11079,22 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "VaultFile": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

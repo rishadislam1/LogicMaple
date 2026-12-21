@@ -253,3 +253,10 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /tools/costs | Free guest or member estimate, one input currency and optional direct or inverse comparison. No saved applicant amounts. | POST /v1/admissions/budget |
 | /countries/[code]/guide | Public English or Bangla guide, available-language fallback, review warning, nationality exceptions and official links. Linked from country details. | GET /v1/admissions/guides?country=code |
 | /admin/admissions/costs | Reviewer, administrator or owner publishes, revises, archives, restores and imports permission-confirmed FX batches. | GET /v1/admissions/admin/access, GET and POST /v1/admissions/admin/guides, POST /v1/admissions/admin/rates |
+
+## 25 · Self-service application planner
+
+| Route | Audience and behavior | API |
+| --- | --- | --- |
+| /me/applications | Free CV, motivation, MOI request and sponsor templates. Authenticated students see only their own intake board, list, history, reminders and printable roadmap. Custom HTTPS targets or published programme rounds. | GET and POST /v1/admissions/applications, DELETE /v1/admissions/applications/{id}?version=n and public programme search/detail |
+| /me/files | Existing private document vault reused across plans. Only ready, unexpired documents owned by the student are selectable. | GET /v1/admissions/applications/vault plus existing media endpoints |

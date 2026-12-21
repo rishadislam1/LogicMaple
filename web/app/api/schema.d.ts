@@ -4150,6 +4150,136 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PlanView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PlanWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/applications/vault": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VaultFile"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/applications/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    version: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -5334,6 +5464,62 @@ export interface components {
             /** Format: uuid */
             id?: null | string;
         };
+        PersonalPlan: {
+            details: components["schemas"]["PlanDetails"];
+            history: components["schemas"]["PlanChange"][];
+        };
+        PlanChange: {
+            /** Format: date-time */
+            at: string;
+            status: string;
+            /** Format: date */
+            deadline: null | string;
+        };
+        PlanDetails: {
+            /** Format: uuid */
+            programme: null | string;
+            /** Format: uuid */
+            round: null | string;
+            target: string;
+            intake: string;
+            /** Format: uri */
+            apply: string;
+            status: string;
+            /** Format: date */
+            deadline: null | string;
+            notes: string;
+            offer: string;
+            /** Format: date */
+            respondBy: null | string;
+            outcome: string;
+            steps: components["schemas"]["PlanStep"][];
+        };
+        PlanStep: {
+            kind: string;
+            title: string;
+            /** Format: date */
+            due: null | string;
+            /** Format: date */
+            remind: null | string;
+            done: boolean;
+            /** Format: uuid */
+            document: null | string;
+        };
+        PlanView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            version: number | string;
+            plan: components["schemas"]["PersonalPlan"];
+            unavailable: string[];
+        };
+        PlanWrite: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            version: number | string;
+            details: components["schemas"]["PlanDetails"];
+        };
         Preferences: {
             displayName: string;
             analytics: boolean;
@@ -5863,6 +6049,11 @@ export interface components {
             draft: components["schemas"]["TranscriptDraft"];
             /** Format: uuid */
             version: null | string;
+        };
+        VaultFile: {
+            /** Format: uuid */
+            id: string;
+            name: string;
         };
         Verify: {
             email: string;

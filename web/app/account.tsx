@@ -116,6 +116,7 @@ export default function Account({ action }: { action: string }) {
     </> : <>
       <p>{me.email}</p>
       <p><a href="/me/files">{t('My files','আমার ফাইল')}</a></p>
+      <p><a href="/me/applications">{t('Application planner','আবেদন পরিকল্পনা')}</a></p>
       {me.roles.some(role => !['student','buyer','client'].includes(role)) &&
         <a href="/admin">{t('Admin workspace','প্রশাসন')}</a>}
       {invites.map(invite => <p key={invite.id}>{t('Staff invitation','কর্মীর আমন্ত্রণ')} · {invite.label}

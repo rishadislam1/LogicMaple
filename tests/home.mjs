@@ -1,3 +1,4 @@
+import { planner } from './planner.mjs'
 import { costs } from './costs.mjs'
 import { calendar } from './calendar.mjs'
 import { scholarships } from './scholarships.mjs'
@@ -816,6 +817,7 @@ async function jobMonitor() {
 }
 
 try {
+  await planner(browser, base, audit, noOverflow)
   await costs(browser, base, audit, noOverflow)
   await calendar(browser, base, audit, noOverflow)
   await scholarships(browser, base, audit, noOverflow)
