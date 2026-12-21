@@ -194,3 +194,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /admin/data/reconciliation | MFA reviewers can batch-approve previously resolved, low-risk records. Conflicts, withdrawals and high-impact fields require individual review. | POST /v1/data-quality/bulk-review |
 | /programmes/[id]/evidence | Guests see stale or held evidence and can submit a bounded correction report. | GET /v1/admissions/programmes/{id}/evidence, POST /v1/data-reports |
 | /admin/admissions/programmes?id={id} | MFA catalogue staff can open the programme named in an error report and use the existing editor and review permissions. | GET and PUT /v1/admissions/admin/programmes/{id} |
+
+### Step 18 public home and search
+
+| View | Access and action | API |
+|---|---|---|
+| / | Guest. Search published programmes, see closing deadlines and available scholarship and country guide entries, and read a featured free lesson. English and Bangla, with wide hero artwork and compact mobile branding. | GET /v1/search/home, GET /v1/search/suggest |
+| /search | Guest. Browse grouped results, use keyboard autocomplete, and apply URL filters and sort. Results have empty, invalid, retry and rate-limit states. Mobile filters open in a dialog. | GET /v1/search, GET /v1/search/suggest |
+| /admin/admissions/programmes | Existing MFA access and publication rules apply when recording a source-confirmed MOI decision. | Existing admissions programme edit endpoints |

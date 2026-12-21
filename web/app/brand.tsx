@@ -24,3 +24,10 @@ export function Brand({ full = false }: { full?: boolean }) {
     <div className="signature">{name}<small>Intelligent and sustainable growth</small></div>
   </div>
 }
+
+export function HeroArtwork() {
+  const { language, theme } = useSettings()
+  return <a className="hero-artwork" href="/" aria-label={language === 'en' ? 'LogicMaple home' : 'LogicMaple হোম'}>
+    <Image src={theme === 'light' ? dimensional : flat} unoptimized width={540} height={180} alt="" sizes="(min-width: 1100px) 540px, 1px"/>
+  </a>
+}

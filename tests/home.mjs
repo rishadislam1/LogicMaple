@@ -14,7 +14,7 @@ async function audit(page) {
 }
 
 async function noOverflow(page) {
-  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('html,header,.study,dialog[open],.foot')]
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('html,header,.programme-discovery,.catalogue-search,dialog[open],.foot')]
     .filter(el => el.scrollWidth > el.clientWidth + 1)
     .map(el => [el.tagName, el.className, el.scrollWidth, el.clientWidth])), [])
 }
@@ -50,6 +50,11 @@ async function view(width) {
       if (response.url().includes('LogicMaple-')) images.push(response.url())
     }
   })
+  await page.route('**/api/v1/search/home*', route => route.fulfill({ json: {
+    closingSoon: [{ kind:'programmes', id:'fixture', title:'Programme fixture', url:'/programmes/fixture', country:'FR', closes:'2099-01-15T17:00:00Z' }],
+    scholarships: [{ kind:'scholarships', id:'award', title:'Scholarship fixture', url:'https://example.test/award' }],
+    countryGuides: [{ kind:'countries', id:'FR', title:'France', url:'/countries/FR' }],
+  } }))
   await page.goto(base, { waitUntil: 'networkidle' })
   assert.equal(await page.title(), 'LogicMaple | Intelligent and sustainable growth')
   await page.keyboard.press('Tab')
@@ -67,20 +72,20 @@ async function view(width) {
     await page.evaluate(() => window.scrollTo(0, 0))
     assert.equal(await toggle.getAttribute('aria-pressed'), String(theme === 'dark'))
     await noOverflow(page)
-    const logo = page.locator('footer img')
-    if (width >= 560) {
+    const logo = page.locator('.hero-artwork img')
+    if (width >= 1100) {
       const variant = theme === 'dark' ? '2D' : '3D'
       await page.waitForFunction(v => {
-        const image = document.querySelector('footer img')
+        const image = document.querySelector('.hero-artwork img')
         return image?.currentSrc.includes('LogicMaple-' + v) && image.complete && image.naturalWidth > 0
       }, variant)
       const box = await logo.boundingBox()
-      assert.ok(box.width >= 440 && box.width === 3 * box.height)
-      assert.equal(await logo.getAttribute('alt'), 'LogicMaple — Intelligent and sustainable growth')
+      assert.ok(box.width >= 440 && Math.abs(box.width - 3 * box.height) < 0.1)
+      assert.equal(await logo.getAttribute('alt'), '')
       assert.equal(images.length, theme === 'light' ? 1 : 2)
     } else {
-      assert.equal(images.length, 0)
-      assert.ok(await page.locator('.signature').isVisible())
+      assert.ok(await logo.isHidden())
+      assert.ok(await page.locator('.header-brand .wordmark').isVisible())
     }
     await audit(page)
     if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/' + width + '-' + theme + '.png' })
@@ -93,28 +98,19 @@ async function view(width) {
     await page.locator('dialog[open]').waitFor()
     await noOverflow(page)
     await audit(page)
-    assert.equal(await page.locator('dialog nav a').count(), 6)
+    assert.equal(await page.locator('dialog nav a').count(), 4)
     await page.keyboard.press('Escape')
     await page.locator('dialog').waitFor({ state: 'detached' })
     assert.ok(await menu.evaluate(el => el === document.activeElement))
   }
   await page.keyboard.press('/')
   await page.locator('dialog input:focus').waitFor()
-  await page.keyboard.type('no-such-topic')
-  await page.locator('dialog [role=status]').waitFor()
-  await page.locator('dialog input').fill('academy')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Enter')
-  await page.locator('#academy[open] summary:focus').waitFor()
-  assert.equal(await page.locator('details').count(), 6)
-  for (const details of await page.locator('details').all()) {
-    if (await details.evaluate(node => node.open)) await details.locator('summary').click()
-    await details.locator('summary').focus()
-    await page.keyboard.press('Enter')
-    assert.ok(await details.locator('p').isVisible())
-    await page.keyboard.press('Space')
-    assert.ok(await details.locator('p').isHidden())
-  }
+  await page.keyboard.press('Escape')
+  await page.locator('dialog').waitFor({ state: 'detached' })
+  await page.getByRole('heading', { name:'Featured free learning' }).waitFor()
+  await page.getByRole('link', { name:'Programme fixture' }).waitFor()
+  await page.getByRole('link', { name:'Scholarship fixture' }).waitFor()
+  assert.equal(await page.getByRole('link', { name:/Browse tools|Request a project/ }).count(), 0)
   if (width === 360) await page.getByRole('button', { name: 'Menu' }).click()
   await page.locator(width === 360 ? 'dialog .locale' : 'footer .locale').click()
   await page.locator('select[name=language]').selectOption('bn')
@@ -138,46 +134,81 @@ async function view(width) {
 }
 
 async function searchAndErrors() {
-  const page = await browser.newPage()
+  const page = await browser.newPage({ viewport:{ width:360, height:900 } })
   page.setDefaultTimeout(8000)
-  let status = 401
+  let status = 503
   let items = []
-  await page.route('**/api/v1/countries*', route => route.fulfill({ status,
-    json: status === 200 ? { items, next: null } : { detail: 'private diagnostics' } }))
+  let searched = ''
+  let releaseFault
+  const sample = { kind:'programmes', id:'fixture', title:'Published engineering', url:'/programmes/fixture', country:'FR',
+    degree:1, language:'French', field:'061', checkedOn:'2026-01-01', closes:'2099-07-15T15:00:00Z', moiConfirmed:true }
+  await page.route('**/api/v1/search?*', async route => {
+    const query = new URL(route.request().url()).searchParams
+    searched = query.toString()
+    if (query.get('q') === 'test-boundary' && !releaseFault) await new Promise(resolve => { releaseFault = resolve })
+    const entries = query.get('q') === 'missing' ? [] : query.get('after') ? [{ ...sample, id:'page-2', title:'Second page fixture' }] : items
+    return route.fulfill({ status, json: status === 200 ? {
+      groups: entries.length ? [{ kind:'programmes', items:entries, next:query.get('after') ? null : 'fixture-cursor' }] : [],
+      facets: [{ kind:'country', value:'FR', label:'France', count:3 }],
+    } : { detail:'private diagnostics' } })
+  })
+  await page.route('**/api/v1/search/suggest?*', route => route.fulfill({ json:[sample] }))
   await page.goto(base, { waitUntil: 'networkidle' })
-  const input = page.locator('.study input')
-  const submit = page.locator('.study button.action')
-  await submit.click()
-  await page.locator('#field-error').waitFor()
-  await audit(page)
-  for (const [code, message] of [[401,'session'],[403,'access'],[429,'Too many'],[503,'unavailable'],[200,'published yet']]) {
+  await page.getByRole('combobox', { name:'Find a programme' }).fill('engi')
+  const option = page.getByRole('option', { name:/Published engineering/ })
+  await option.waitFor()
+  await page.getByRole('combobox', { name:'Find a programme' }).press('ArrowDown')
+  assert.equal(await option.getAttribute('aria-selected'), 'true')
+  await page.getByRole('combobox', { name:'Find a programme' }).press('Escape')
+  await page.getByRole('button', { name:'Search',exact:true }).click()
+  await page.waitForURL('**/search*')
+  for (const [code, message] of [[400,'Check the filter values'],[429,'Too many searches'],[503,'Search is unavailable'],[200,'No results match']]) {
     status = code
-    await input.fill('XA' + code)
-    await submit.click()
-    await page.locator('.results').getByText(message).first().waitFor()
+    await page.goto(base + '/search?kind=programmes&q=engineering')
+    await page.locator('.search-results').getByText(message, { exact:false }).waitFor()
     assert.doesNotMatch(await page.locator('body').innerText(), /private diagnostics/)
   }
-  items = [{ code: 'XA', english: 'Synthetic', bangla: 'পরীক্ষা', state: 'Published', revision: 1, updatedUtc: '2026-01-01T00:00:00Z' }]
-  await input.fill('XA')
-  await submit.click()
-  await page.getByText('Synthetic (XA)').waitFor()
-  await input.fill('missing')
-  await submit.click()
-  await page.getByText('No matches.', { exact: false }).waitFor()
-  // Fail only the browser's result sorter. Exercise the real Next boundary without a production fault route.
+  items = [sample]
+  await page.goto(base + '/search?kind=programmes&q=engineering')
+  await page.getByRole('link', { name:'Published engineering' }).waitFor()
+  await page.getByRole('button', { name:'Filters and sort' }).click()
+  const filters = page.getByRole('dialog', { name:'Filters and sort' })
+  await filters.getByLabel('Country code').fill('FR')
+  await filters.getByLabel('Applicant category code').fill('international')
+  await filters.getByLabel('Open now').check()
+  await filters.getByLabel('Confirmed MOI acceptance').check()
+  await audit(page)
+  await filters.getByRole('button', { name:'Apply filters' }).click()
+  await page.waitForURL(url => url.searchParams.get('moi') === 'true')
+  await until(() => searched.includes('openNow=true') && searched.includes('country=FR'), 'search URL filters')
+  const shared = page.url()
+  await page.getByRole('link', { name:'Next page' }).click()
+  await page.getByRole('link', { name:'Second page fixture' }).waitFor()
+  await page.goBack()
+  assert.equal(page.url(), shared)
+  await page.reload()
+  await page.getByRole('link', { name:'Published engineering' }).waitFor()
+  await page.getByText('MOI confirmed for this applicant category').waitFor()
+  assert.equal(await page.locator('.wordmark:visible').count(), 1)
+  await noOverflow(page)
+  await audit(page)
+  if (process.env.LM_SCREENSHOTS) await page.screenshot({ path:process.env.LM_SCREENSHOTS + '/search-360.png', fullPage:true })
+  await page.setViewportSize({width:1440,height:900})
+  await page.getByLabel('Country code').evaluate(input => { if (input.value !== 'FR') throw Error('Lost shared country filter') })
+  await audit(page)
+  await page.goto(base + '/search?kind=programmes&q=test-boundary')
+  await until(() => releaseFault, 'delayed result for route boundary')
   await page.evaluate(() => {
-    const original = Intl.Collator
-    window.restoreSort = () => { Intl.Collator = original }
-    Intl.Collator = function () { throw Error('test-only sort failure') }
+    const original = Intl.DateTimeFormat
+    window.restoreSearchDate = () => { Intl.DateTimeFormat = original }
+    Intl.DateTimeFormat = function () { throw Error('test-only date failure') }
   })
-  await input.fill('Syn')
-  await submit.click()
-  await page.getByRole('button', { name: 'Try again' }).waitFor()
+  releaseFault()
   await page.getByText('We couldn’t load this page').waitFor()
-  assert.doesNotMatch(await page.locator('body').innerText(), /test-only sort failure/)
-  await page.evaluate(() => window.restoreSort())
-  await page.getByRole('button', { name: 'Try again' }).click()
-  await page.locator('.hero').waitFor()
+  assert.doesNotMatch(await page.locator('body').innerText(), /test-only date failure/)
+  await page.evaluate(() => window.restoreSearchDate())
+  await page.getByRole('button', { name:'Try again' }).click()
+  await page.getByRole('link', { name:'Published engineering' }).waitFor()
   const missing = await page.goto(base + '/unassigned-screen', { waitUntil: 'networkidle' })
   assert.equal(missing.status(), 404)
   await page.getByRole('heading', { name: 'Page not found' }).waitFor()
@@ -186,7 +217,7 @@ async function searchAndErrors() {
   await page.getByRole('link', { name: 'Back to home' }).click()
   await page.locator('.hero').waitFor()
   await page.close()
-  console.log('Search, auth errors, route boundary, reset and 404 passed')
+  console.log('Search suggestions, URL filters, pagination, mobile sheet, failures and 404 passed')
 }
 
 async function until(check, what, ms = 8000) {
@@ -691,6 +722,9 @@ async function jobMonitor() {
 }
 
 try {
+  await ssr()
+  for (const width of [360, 768, 1440]) await view(width)
+  await searchAndErrors()
   await liveUpdates()
   await jobMonitor()
   await sourceGovernance()
@@ -958,9 +992,6 @@ try {
   }
   console.log('Programme scopes, fees, application calls, draft editor and axe passed')
   await dataQuality()
-  await ssr()
-  for (const width of [360, 768, 1440]) await view(width)
-  await searchAndErrors()
 } finally {
   await browser.close()
 }

@@ -44,6 +44,8 @@ export function programmeFields(model:Model,bn:boolean):FormSchema {
     rules:{label:['Language and entry rules','ভাষা ও ভর্তির নিয়ম'],many:true,schema:{
       kind:{label:['Rule type','নিয়মের ধরন'],options:options(ruleKinds,bn)},category,specializationId,
       minimum:num('Minimum','সর্বনিম্ন',true),scale:{label:['Scale','স্কেল'],optional:true},wording,source,
+      moiAccepted:{label:['MOI decision from source','উৎসে শিক্ষার মাধ্যমের সিদ্ধান্ত'],optional:true,visible:row=>Number(row.kind)===4,
+        options:[{value:'true',label:bn?'গ্রহণযোগ্য':'Confirmed accepted'},{value:'false',label:bn?'গ্রহণযোগ্য নয়':'Confirmed refused'}]},
       bands:{label:['IELTS component bands','IELTS অংশের ব্যান্ড'],visible:row=>row.kind===0,schema:{
         listening:num('Listening','শোনা',true),reading:num('Reading','পড়া',true),
         writing:num('Writing','লেখা',true),speaking:num('Speaking','বলা',true),
@@ -77,7 +79,11 @@ export function toDraft(model:Model):Draft {
   const draft=model as unknown as Draft
   return {
     ...draft,
-    rules:draft.rules.map(rule=>({...rule, bands:rule.kind===0?rule.bands:null})),
+    rules:draft.rules.map(rule=>{
+      const moi = String(rule.moiAccepted)
+      return {...rule, bands:rule.kind===0?rule.bands:null,
+        moiAccepted:Number(rule.kind)===4 && (moi==='true'||moi==='false') ? moi==='true' : null}
+    }),
     intakes:draft.intakes.map(intake=>({...intake,rounds:intake.rounds.map(round=>({...round,
       deadline:round.deadline.rolling
         ? {...round.deadline,localCutoff:null,zoneId:null,offsetMinutes:null,precision:null}

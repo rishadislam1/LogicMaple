@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
+import { ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useDispatch } from 'react-redux'
 import { NotificationBell } from './notifications'
@@ -10,17 +10,16 @@ import { createDirectoryClient } from './api/client'
 import { Brand } from './brand'
 import { currencies } from './preferences'
 import { usePreferences, useSettings } from './store'
-import { topics } from './topics'
-import { Panel, SearchField, Toast } from './ui'
+import { SearchBox } from './search/search-box'
+import { Panel, Toast } from './ui'
 
-function Links({ close, filter = '' }: { close?: () => void; filter?: string }) {
+function Links({ close }: { close?: () => void }) {
   const i = useSettings().language === 'bn' ? 1 : 0
-  const matches = topics.filter(topic => [...topic.name, ...topic.title, ...topic.text]
-    .some(value => value.toLowerCase().includes(filter.toLowerCase().trim())))
-  return matches.length ? matches.map(topic => <a key={topic.id} href={'/#' + topic.id} onClick={close}>
-    {close && <topic.icon size={19} aria-hidden />}{topic.name[i]}
-    {filter && <small>{topic.title[i]}</small>}
-  </a>) : <p role="status">{i ? 'মিল পাওয়া যায়নি। অন্য শব্দ লিখুন।' : 'No matching guides. Try another word.'}</p>
+  const links = [
+    ['/search', 'Explore', 'অনুসন্ধান'], ['/countries', 'Countries', 'দেশ'],
+    ['/search?kind=scholarships', 'Scholarships', 'বৃত্তি'], ['/#free-learning', 'Free learning', 'বিনামূল্যের শেখা'],
+  ]
+  return links.map(([href, en, bn]) => <a key={href} href={href} onClick={close}>{i ? bn : en}</a>)
 }
 
 type Section = 'menu' | 'search' | 'preferences'
@@ -33,15 +32,14 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => { dispatch(realtime.actions.stop()) }
   }, [dispatch])
   if (path === '/admin' || path.startsWith('/admin/')) return <>{children}</>
-  return <PublicShell>{children}</PublicShell>
+  return <PublicShell home={path === '/'} footerBrand={path !== '/' && path !== '/search'}>{children}</PublicShell>
 }
 
-function PublicShell({ children }: { children: ReactNode }) {
+function PublicShell({ children, home, footerBrand }: { children: ReactNode; home: boolean; footerBrand: boolean }) {
   const { theme, language, currency } = useSettings()
   const save = usePreferences()
   const bn = language === 'bn'
   const [panel, setPanel] = useState<Section>()
-  const [filter, setFilter] = useState('')
   const [announcement, announce] = useState('')
   useEffect(() => {
     createDirectoryClient().GET('/v1/site').then(({data}) => announce(data?.message ?? ''))
@@ -49,9 +47,9 @@ function PublicShell({ children }: { children: ReactNode }) {
   }, [])
   const [notice, setNotice] = useState('')
   const dismiss = useCallback(() => setNotice(''), [])
-  const close = () => { setPanel(undefined); setFilter('') }
-  const titles = bn ? { menu: 'মেনু', preferences: 'ভাষা ও মুদ্রা', search: 'নির্দেশিকা খুঁজুন' }
-    : { menu: 'Menu', preferences: 'Language and currency', search: 'Search guides' }
+  const close = () => setPanel(undefined)
+  const titles = bn ? { menu: 'মেনু', preferences: 'ভাষা ও মুদ্রা', search: 'LogicMaple-এ খুঁজুন' }
+    : { menu: 'Menu', preferences: 'Language and currency', search: 'Search LogicMaple' }
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey ||
@@ -68,14 +66,11 @@ function PublicShell({ children }: { children: ReactNode }) {
     aria-haspopup="dialog" onClick={() => setPanel('preferences')}>
     <Globe2 size={18} aria-hidden />{locale}<ChevronDown size={15} aria-hidden />
   </button>
-  const project = <a className="project" href="/#studio" onClick={close}>
-    {bn ? 'প্রকল্পের অনুরোধ' : 'Request a project'}<ArrowUpRight size={17} aria-hidden /></a>
   return <>
     <a className="skip" href="#main">{bn ? 'মূল বিষয়বস্তুতে যান' : 'Skip to content'}</a>
-    <header><div className="wrap top">
-      <Brand />
+    <header><div className={'wrap top' + (home ? ' top-home' : '')}>
+      <div className="header-brand"><Brand /></div>
       <nav aria-label={bn ? 'প্রধান' : 'Primary'}><Links /></nav>
-      {project}
       <div className="utilities">
         <NotificationBell />
         <button className="icon" aria-label={titles.search} aria-keyshortcuts="/" aria-haspopup="dialog"
@@ -92,16 +87,13 @@ function PublicShell({ children }: { children: ReactNode }) {
     {announcement && <div role="status" className="wrap" style={{overflowWrap:'anywhere',paddingBlock:12,borderBottom:'3px solid var(--orange)'}}>{announcement}</div>}
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
-      <Brand full />
+      {footerBrand && <Brand full />}
       <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /><a href="/me/settings">{bn ? 'অ্যাকাউন্ট' : 'Account'}</a></nav>
       {preferences}
     </div></footer>
     {panel && <Panel key={panel} title={titles[panel]} close={close} drawer={panel === 'menu'}>
-      {panel === 'menu' && <><Brand /><nav aria-label={titles.menu}><Links close={close} /></nav>{project}{preferences}</>}
-      {panel === 'search' && <>
-        <SearchField label={bn ? 'বিষয় লিখুন' : 'Search by topic'} value={filter} onChange={setFilter} />
-        <nav aria-label={titles.search}><Links close={close} filter={filter} /></nav>
-      </>}
+      {panel === 'menu' && <><Brand /><nav aria-label={titles.menu}><Links close={close} /></nav>{preferences}</>}
+      {panel === 'search' && <SearchBox/>}
       {panel === 'preferences' && <form className="settings" onSubmit={event => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)

@@ -2867,6 +2867,140 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    kind?: string;
+                    degree?: number | string;
+                    field?: string;
+                    country?: string;
+                    city?: string;
+                    intake?: string;
+                    maxCost?: number | string;
+                    currency?: string;
+                    basis?: string;
+                    cgpa?: number | string;
+                    scale?: string;
+                    language?: string;
+                    locale?: string;
+                    applicant?: string;
+                    moi?: boolean;
+                    publicOnly?: boolean;
+                    funding?: boolean;
+                    openNow?: boolean;
+                    closesBy?: string;
+                    sort?: string;
+                    after?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SearchPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search/suggest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    q: string;
+                    locale?: string;
+                    kind?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SearchResult"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/search/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    locale?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SearchHome"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3768,12 +3902,54 @@ export interface components {
             wording: string;
             source: components["schemas"]["Evidence"];
             bands: null | components["schemas"]["IeltsBands"];
+            moiAccepted?: null | boolean;
         };
         RuleKind: number;
         ScheduleRequest: {
             /** Format: uint32 */
             version: number | string;
             enabled: boolean;
+        };
+        SearchFacet: {
+            kind: string;
+            value: string;
+            label: string;
+            /** Format: int32 */
+            count: number | string;
+        };
+        SearchGroup: {
+            kind: string;
+            items: components["schemas"]["SearchResult"][];
+            next: null | string;
+        };
+        SearchHome: {
+            closingSoon: components["schemas"]["SearchResult"][];
+            scholarships: components["schemas"]["SearchResult"][];
+            countryGuides: components["schemas"]["SearchResult"][];
+        };
+        SearchPage: {
+            groups: components["schemas"]["SearchGroup"][];
+            facets: components["schemas"]["SearchFacet"][];
+        };
+        SearchResult: {
+            kind: string;
+            id: string;
+            title: string;
+            url: string;
+            country: null | string;
+            institution: null | string;
+            language: null | string;
+            /** Format: int32 */
+            degree: null | number | string;
+            field: null | string;
+            fieldName: null | string;
+            /** Format: date-time */
+            closes: null | string;
+            /** Format: date */
+            checkedOn: null | string;
+            open: boolean;
+            funded: boolean;
+            moiConfirmed: boolean;
         };
         SessionInfo: {
             /** Format: uuid */
