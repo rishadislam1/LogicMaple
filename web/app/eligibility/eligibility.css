@@ -1,0 +1,25 @@
+.eligibility, .rule-simulator { --eligibility-rule: var(--orange); }
+.eligibility { padding-block: clamp(2rem, 6vw, 5rem); max-width: 64rem; display: grid; gap: 1rem; }
+.eligibility h1 { font-size: clamp(2rem, 4.5vw, 3.8rem); }
+.eligibility p, .rule-simulator p { max-width: 68ch; }
+.eligibility [role="status"]:empty, .rule-simulator [role="status"]:empty { display: none; }
+.eligibility-form { display: grid; gap: .9rem; }
+.eligibility-form fieldset { min-width: 0; margin: 0; padding: clamp(.8rem,3vw,1.5rem); border: 1px solid var(--line); border-inline-start: 4px solid var(--lm-blue); }
+.eligibility-form legend { padding-inline: .3rem; font-weight: 750; }
+.eligibility-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .8rem; padding-block: .55rem; }
+.eligibility-fields label { display: grid; gap: .2rem; align-content: start; min-width: 0; }
+.eligibility-fields input, .eligibility-fields select, .rule-history select { width: 100%; min-width: 0; padding: .4rem .55rem; border: 1px solid var(--lm-muted); border-radius: .4rem; color: var(--lm-text); background: var(--lm-surface); }
+.eligibility-fields .money-fields { grid-column: 1 / -1; }
+.eligibility-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; }
+.eligibility :is(a,.eligibility-text), .rule-simulator a { color: var(--lm-link); text-decoration: underline; }
+.eligibility-actions button:not(.action):not(.eligibility-text) { padding: .45rem .7rem; border: 1px solid var(--lm-muted); border-radius: .4rem; }
+.eligibility .link-age:not([hidden]) { display: block; }
+.eligibility-results, .rule-simulator { display: grid; gap: .85rem; margin-block: 1rem; }
+.eligibility-matches { display: grid; gap: .8rem; }
+.eligibility-match { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; overflow-wrap: anywhere; }
+.eligibility-match .assessment-state { display: inline-block; margin-block: .4rem; padding: .12rem .45rem; font-weight: 750; border-inline-start: 3px solid var(--lm-blue); }
+.eligibility-match .assessment-state[data-state="failed"], .eligibility-match .assessment-state[data-state="needs-review"] { border-inline-start-color: var(--eligibility-rule); }
+.eligibility-match ul { padding-inline-start: 1.2rem; }
+.assessment-sources { margin-block: .2rem .55rem; }
+.requirement-wording { white-space: pre-line; }
+.rule-history { display: flex; flex-wrap: wrap; gap: .65rem; align-items: end; }

@@ -98,7 +98,7 @@ async function view(width) {
     await page.locator('dialog[open]').waitFor()
     await noOverflow(page)
     await audit(page)
-    assert.equal(await page.locator('dialog nav a').count(), 4)
+    assert.equal(await page.locator('dialog nav a').count(), 5)
     await page.keyboard.press('Escape')
     await page.locator('dialog').waitFor({ state: 'detached' })
     assert.ok(await menu.evaluate(el => el === document.activeElement))
@@ -226,6 +226,94 @@ async function until(check, what, ms = 8000) {
     if (Date.now() > end) throw Error('Timed out waiting for ' + what)
     await new Promise(resolve => setTimeout(resolve, 50))
   }
+}
+
+async function eligibility() {
+  for (const width of [360, 768, 1440]) {
+    const page = await browser.newPage({ viewport:{ width, height:900 } })
+    page.setDefaultTimeout(8000)
+    const bn = width === 768
+    if (bn) await page.context().addCookies([{ url:base, name:'lm-language', value:'bn' }, { url:base, name:'lm-theme', value:'dark' }])
+    let saved = null
+    let profile = null
+    let permitted = false
+    const id = 'b0000000-0000-4000-8000-000000000019'
+    const source = { officialSource:'https://eligibility.example.test/bd', checkedOn:'2026-01-01' }
+    await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json:{ token:'fixture' } }))
+    await page.route('**/api/v1/admissions/eligibility/draft', route => {
+      if (route.request().method() === 'PUT') {
+        assert.equal(route.request().headers()['x-csrf'], 'fixture')
+        saved = route.request().postDataJSON()
+        assert.equal(saved.applicant.citizenship, 'IN')
+        assert.equal(saved.applicant.residence, 'DE')
+        assert.equal(saved.applicant.qualificationCountry, 'BD')
+        assert.equal(saved.applicant.grade, 3.2)
+        assert.equal(saved.applicant.age, undefined)
+      }
+      return route.fulfill({ json:{ draft:saved, expired:false } })
+    })
+    await page.route('**/api/v1/admissions/eligibility/profile*', route => {
+      const request = route.request()
+      if (!permitted) return route.fulfill({ status:401 })
+      if (request.method() === 'PUT') {
+        assert.equal(request.headers()['x-csrf'], 'fixture')
+        profile = request.postDataJSON().draft
+      }
+      if (request.method() === 'DELETE') {
+        profile = null
+        return route.fulfill({ status:204 })
+      }
+      return route.fulfill({ json:{ draft:profile, version:profile ? id : null } })
+    })
+    await page.route('**/api/v1/admissions/eligibility/assess', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      const data = route.request().postDataJSON()
+      assert.equal(data.applicant.grade, 3.2)
+      assert.equal(data.applicant.qualificationCountry, 'BD')
+      assert.equal(data.age, null)
+      return route.fulfill({ json:{ items:[{ programme:id, title:'Evidence science', academicYear:2026, revision:2,
+        engineVersion:1, status:'matched', preferredMatched:0, ageRelevant:false, explanations:[
+          { metric:'grade', importance:'hard', status:'matched', reason:'requirement-met', requirement:'Bangladesh grade threshold', sources:[source] },
+          { metric:'work-months', importance:'preferred', status:'needs-review', reason:'missing-evidence', requirement:'Optional work evidence', sources:[source] },
+        ] }], next:null } })
+    })
+    await page.goto(base + '/tools/eligibility')
+    await page.locator('input[name=citizenship]').fill('IN')
+    await page.locator('input[name=residence]').fill('DE')
+    await page.locator('input[name=qualificationCountry]').fill('BD')
+    await page.getByRole('button', { name:bn ? 'এগিয়ে যান' : 'Continue' }).click()
+    await page.locator('input[name=grade]').fill('3.2')
+    await page.locator('input[name=gradeScale]').fill('CGPA 4.0')
+    await page.getByRole('button', { name:bn ? 'এই ব্রাউজারে সংরক্ষণ' : 'Save on this browser' }).click()
+    await page.getByText(bn ? 'এই ব্রাউজারে খসড়া সাত দিনের জন্য সংরক্ষিত হয়েছে।' : 'Draft saved on this browser for seven days.').waitFor()
+    await page.reload()
+    await page.locator('input[name=grade]').waitFor()
+    assert.equal(await page.locator('input[name=grade]').inputValue(), '3.2')
+    await page.getByRole('button', { name:bn ? 'এগিয়ে যান' : 'Continue' }).click()
+    assert.equal(await page.locator('input[name=age]').count(), 0)
+    await page.getByRole('button', { name:bn ? 'মূল্যায়ন চালান' : 'Run assessment' }).click()
+    await page.getByRole('link', { name:'Evidence science' }).waitFor()
+    await page.getByText('Bangladesh grade threshold').waitFor()
+    await audit(page)
+    await noOverflow(page)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path:`${process.env.LM_SCREENSHOTS}/eligibility-${width}.png`, fullPage:true })
+
+    await page.goto(base + '/me/profile')
+    await page.locator('.eligibility').getByRole('alert').waitFor()
+    permitted = true
+    await page.reload()
+    await page.getByRole('button', { name:bn ? 'ব্রাউজারের খসড়া লোড করুন' : 'Load browser draft' }).click()
+    await page.getByText(bn ? 'খসড়া ফরমে লোড হয়েছে। পরিবর্তন রাখতে সংরক্ষণ করুন।' : 'Draft loaded into the form. Save explicitly to keep your changes.').waitFor()
+    assert.equal(await page.locator('input[name=grade]').inputValue(), '3.2')
+    await page.getByRole('button', { name:bn ? 'ব্যক্তিগত প্রোফাইল সংরক্ষণ' : 'Save private profile' }).click()
+    await page.getByText(bn ? 'ব্যক্তিগত প্রোফাইল সংরক্ষিত হয়েছে।' : 'Private profile saved.').waitFor()
+    await audit(page)
+    page.on('dialog', dialog => void dialog.accept())
+    await page.getByRole('button', { name:bn ? 'সংরক্ষিত প্রোফাইল মুছুন' : 'Clear saved profile' }).click()
+    await page.getByText(bn ? 'সংরক্ষিত মূল্যায়ন মুছে ফেলা হয়েছে।' : 'Saved assessment cleared.').waitFor()
+    await page.close()
+  }
+  console.log('Eligibility guest resume, assessment sources, profile permissions, save, delete and axe passed')
 }
 
 // Emulates the SignalR JSON protocol over WebSockets so the real browser middleware is exercised.
@@ -725,6 +813,7 @@ try {
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()
+  await eligibility()
   await liveUpdates()
   await jobMonitor()
   await sourceGovernance()
@@ -928,6 +1017,14 @@ try {
           attribution:'Example registry',sourceRevision:2,freshness:'stale'}]})
       }
       if(path.endsWith('/history')) return route.fulfill({json:[1]})
+      if(path.endsWith('/publications')) return route.fulfill({json:[{revision:1,action:'publish',at:'2026-01-01T00:00:00Z',current:true}]})
+      if(path.endsWith('/simulate')) {
+        assert.equal(route.request().headers()['x-csrf'],'fixture')
+        assert.equal(route.request().postDataJSON().revision,1)
+        return route.fulfill({json:{ programme:id,title:programme.title,academicYear:2026,revision:1,engineVersion:1,
+          ageRelevant:false,status:'needs-review',preferredMatched:0,explanations:[{metric:'ielts',importance:'hard',status:'needs-review',
+            reason:'missing-evidence',requirement:'Engineering rule',sources:[source]}] }})
+      }
       if(path.endsWith('/programmes')) return route.fulfill({json:{items:[programme,science],next:null}})
       if(path.endsWith('/'+toeflId)) return route.fulfill({json:{programme:science,dates,draft:{...draft,
         fees:[{...draft.fees[0],amount:9200}],rules:[{...draft.rules[0],kind:1,minimum:92,scale:'TOEFL',bands:null,wording:'Science rule'}]}}})
@@ -986,6 +1083,14 @@ try {
     await page.getByRole('heading',{name:'Updated engineering'}).waitFor()
     assert.equal(saves,1)
     if(process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/programme-editor-'+width+'.png',fullPage:true})
+    if(width===360) {
+      await page.getByText('Eligibility simulator and publish history', {exact:true}).click()
+      const revisionSelector = page.getByRole('combobox', {name:'Simulation revision'})
+      await revisionSelector.locator('option').filter({hasText:'Current public revision'}).waitFor({state:'attached'})
+      await Promise.all([page.waitForResponse(response => response.url().includes('revision=1')), revisionSelector.selectOption('1')])
+      await page.getByRole('button',{name:'Simulate saved revision'}).click()
+      await page.getByText('More applicant evidence is needed', {exact:false}).waitFor()
+    }
     await audit(page)
     await noOverflow(page)
     await page.close()

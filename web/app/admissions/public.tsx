@@ -105,6 +105,7 @@ function ProgrammeDetail({data,section,bn}: {data:Schema['ProgrammeView']; secti
   return <>
     <p className="programme-byline">{programme.institution && <a href={'/universities/'+programme.institution.id}>{programme.institution.name}</a>}
       {' · '}{programme.department.name}{' · '}{year}–{year+1}</p>
+    <a className="cat-source" href={`/tools/eligibility?programme=${programme.id}`}>{t('Check eligibility', 'যোগ্যতা যাচাই করুন')}</a>
     <nav className="programme-tabs" aria-label={t('Programme sections','প্রোগ্রামের বিভাগ')}>
       {tabs.map(([key,en,local])=><a key={key} href={'/programmes/'+programme.id+'/'+key}
         aria-current={key===section?'page':undefined}>{t(en,local)}</a>)}

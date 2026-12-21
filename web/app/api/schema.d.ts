@@ -2526,6 +2526,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/admin/programmes/{id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RuleSimulation"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EligibilityMatch"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/programmes/{id}/publications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    before?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EligibilityPublication"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/access": {
         parameters: {
             query?: never;
@@ -2867,6 +2947,197 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/eligibility/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssessmentDraftView"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AssessmentDraft"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AssessmentDraftView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/eligibility/assess": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AssessmentRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EligibilityPage"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/eligibility/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EligibilityProfileView"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["EligibilityProfileWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EligibilityProfileView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    version: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -3046,6 +3317,62 @@ export interface components {
             code: string;
             description: string;
             evidence: components["schemas"]["DirectoryEvidence"];
+        };
+        ApplicantDetails: {
+            citizenship?: null | string;
+            residence?: null | string;
+            qualificationCountry?: null | string;
+            targetLevel?: null | components["schemas"]["DegreeLevel"];
+            previousLevel?: null | components["schemas"]["DegreeLevel"];
+            subject?: null | string;
+            gradeScale?: null | string;
+            /** Format: double */
+            grade?: null | number | string;
+            tests?: null | components["schemas"]["AssessmentScore"][];
+            /** Format: int32 */
+            workMonths?: null | number | string;
+            budget?: null | components["schemas"]["AssessmentMoney"];
+            sponsorFunds?: null | components["schemas"]["AssessmentMoney"];
+            moiEvidence?: null | boolean;
+            category?: null | string;
+            /** Format: uuid */
+            specialization?: null | string;
+        };
+        AssessmentDraft: {
+            applicant: components["schemas"]["ApplicantDetails"];
+            /** Format: uuid */
+            programme?: null | string;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            stage: number | string;
+        };
+        AssessmentDraftView: {
+            draft: null | components["schemas"]["AssessmentDraft"];
+            /** @default false */
+            expired: boolean;
+        };
+        AssessmentMoney: {
+            /** Format: double */
+            amount: number | string;
+            currency: string;
+        };
+        AssessmentRequest: {
+            applicant: components["schemas"]["ApplicantDetails"];
+            /** Format: uuid */
+            programme?: null | string;
+            /** Format: uuid */
+            after?: null | string;
+            /** Format: int32 */
+            age?: null | number | string;
+        };
+        AssessmentScore: {
+            test: string;
+            scale: string;
+            /** Format: double */
+            overall: null | number | string;
+            bands?: null | components["schemas"]["IeltsBands"];
         };
         AssetPage: {
             items: components["schemas"]["Item"][];
@@ -3294,6 +3621,76 @@ export interface components {
             /** Format: date */
             checkedOn: string;
             note: string;
+        };
+        EligibilityExplanation: {
+            metric: string;
+            importance: string;
+            status: string;
+            reason: string;
+            requirement: string;
+            sources: components["schemas"]["Evidence"][];
+        };
+        EligibilityGate: {
+            metric: string;
+            importance: string;
+            operator: string;
+            /** Format: double */
+            amount: null | number | string;
+            value: null | string;
+            unit: null | string;
+            scope: null | components["schemas"]["EligibilityScope"];
+            overrides: boolean;
+            wording: string;
+            source: components["schemas"]["Evidence"];
+            bands?: null | components["schemas"]["IeltsBands"];
+        };
+        EligibilityMatch: {
+            /** Format: uuid */
+            programme: string;
+            title: string;
+            institution: null | string;
+            /** Format: int32 */
+            academicYear: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: int32 */
+            engineVersion: number | string;
+            ageRelevant: boolean;
+            status: string;
+            /** Format: int32 */
+            preferredMatched: number | string;
+            explanations: components["schemas"]["EligibilityExplanation"][];
+        };
+        EligibilityPage: {
+            items: components["schemas"]["EligibilityMatch"][];
+            /** Format: uuid */
+            next: null | string;
+        };
+        EligibilityProfileView: {
+            draft: null | components["schemas"]["AssessmentDraft"];
+            /** Format: uuid */
+            version: null | string;
+        };
+        EligibilityProfileWrite: {
+            draft: components["schemas"]["AssessmentDraft"];
+            /** Format: uuid */
+            expectedVersion?: null | string;
+        };
+        EligibilityPublication: {
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            /** Format: date-time */
+            at: string;
+            current: boolean;
+        };
+        EligibilityScope: {
+            category?: null | string;
+            citizenship?: null | string;
+            residence?: null | string;
+            qualificationCountry?: null | string;
+            /** Format: uuid */
+            specialization?: null | string;
         };
         ErrorReport: {
             /** Format: uuid */
@@ -3689,6 +4086,7 @@ export interface components {
             rules: components["schemas"]["RuleInput"][];
             exceptions: components["schemas"]["ExceptionInput"][];
             intakes: components["schemas"]["IntakeInput"][];
+            eligibility?: null | components["schemas"]["EligibilityGate"][];
         };
         ProgrammeEvidence: {
             /** Format: uuid */
@@ -3905,6 +4303,13 @@ export interface components {
             moiAccepted?: null | boolean;
         };
         RuleKind: number;
+        RuleSimulation: {
+            applicant: components["schemas"]["ApplicantDetails"];
+            /** Format: int32 */
+            revision?: null | number | string;
+            /** Format: int32 */
+            age?: null | number | string;
+        };
         ScheduleRequest: {
             /** Format: uint32 */
             version: number | string;

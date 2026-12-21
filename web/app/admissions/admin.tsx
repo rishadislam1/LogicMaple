@@ -8,6 +8,7 @@ import { useSettings } from '../store'
 import { Fields } from '../catalogue/fields'
 import type { Model } from '../catalogue/field-model'
 import { pickName } from '../catalogue/names'
+import { RuleSimulator } from '../eligibility/simulator'
 import { emptyProgramme, programmeFields, toDraft } from './editor-model'
 import '../catalogue/catalogue.css'
 import './programme.css'
@@ -71,7 +72,9 @@ export default function ProgrammeAdmin({ reportedId }: { reportedId?: string }) 
   }
   function open(data:Schema['ProgrammeView'], latest:boolean) {
     setEditor(data)
-    change(data.draft as unknown as Model)
+    change({ ...data.draft, eligibility:(data.draft.eligibility ?? []).map(rule=>({ ...rule,
+      degreeValue:rule.metric==='degree' ? rule.value : null, ...(rule.metric==='degree' ? { value:null } : {}),
+    })) } as unknown as Model)
     setHistorical(!latest)
     if(latest) setRecord(data)
   }
@@ -243,6 +246,7 @@ export default function ProgrammeAdmin({ reportedId }: { reportedId?: string }) 
             <button type="button" disabled={busy} onClick={()=>setEditor(undefined)}>{t('Close','বন্ধ করুন')}</button>
           </div>
         </form>
+        {editor!=='new' && <RuleSimulator key={`${editor.programme.id}:${editor.programme.revision}`} programme={editor} bn={bn}/>}
       </>}
     </>}
   </main>

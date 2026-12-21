@@ -16,6 +16,8 @@ const wording:Field={label:['Published wording','প্রকাশিত ভা
 const num=(en:string,bn:string,optional=false):Field=>({label:[en,bn],type:'number',optional})
 const options=(items:string[][],bn:boolean)=>items.map((names,index)=>({value:index,label:names[bn?1:0]}))
 const records=(value:Model[string])=>Array.isArray(value)?value as Model[]:[]
+const paired=(bn:boolean, choices:[string,string,string][])=>choices.map(([value,en,local])=>({value,label:bn?local:en}))
+const country:Field={label:['Country code (uppercase)','দেশের কোড (বড় অক্ষর)'],maxLength:2,optional:true}
 
 export function programmeFields(model:Model,bn:boolean):FormSchema {
   const choices=(key:string,value:string,label:string)=>records(model[key]).filter(x=>x[value] && x[label])
@@ -52,6 +54,35 @@ export function programmeFields(model:Model,bn:boolean):FormSchema {
       }},
     }},
     exceptions:{label:['Exceptions','ব্যতিক্রম'],many:true,schema:{category,specializationId,wording,source}},
+    eligibility:{label:['Structured eligibility rules','কাঠামোবদ্ধ যোগ্যতার নিয়ম'],many:true,schema:{
+      metric:{label:['Criterion','মানদণ্ড'],options:paired(bn,[
+        ['grade','Grade','গ্রেড'],['degree','Previous degree','আগের ডিগ্রি'],['subject','Previous subject','আগের বিষয়'],
+        ['ielts','IELTS','IELTS'],['toefl','TOEFL','TOEFL'],['pte','PTE','PTE'],['duolingo','Duolingo','Duolingo'],['gre','GRE','GRE'],
+        ['moi','Medium-of-instruction evidence','শিক্ষার মাধ্যমের প্রমাণ'],['age','Age','বয়স'],['work-months','Work months','কাজের মাস'],
+        ['budget','Budget','বাজেট'],['sponsor-funds','Sponsor funds','স্পনসরের তহবিল'],
+      ])},
+      importance:{label:['Importance','গুরুত্ব'],options:paired(bn,[['hard','Required','আবশ্যক'],['preferred','Preferred','পছন্দের']])},
+      operator:{label:['Comparison','তুলনা'],options:paired(bn,[['minimum','Minimum','সর্বনিম্ন'],['maximum','Maximum','সর্বোচ্চ'],
+        ['equals','Equals','সমান'],['required-evidence','MOI evidence required','শিক্ষার মাধ্যমের প্রমাণ আবশ্যক'],
+        ['moi-waiver','MOI waives this test','শিক্ষার মাধ্যমের প্রমাণে পরীক্ষা মওকুফ']])},
+      amount:{...num('Threshold','সীমা',true),visible:row=>row.operator==='minimum'||row.operator==='maximum'},
+      unit:{label:['Exact scale or currency code','নির্দিষ্ট স্কেল বা মুদ্রা কোড'],optional:true,maxLength:32,
+        visible:row=>(row.operator==='minimum'||row.operator==='maximum') && row.metric!=='age' && row.metric!=='work-months'},
+      value:{label:['Exact subject','সঠিক বিষয়'],optional:true,maxLength:80,visible:row=>row.operator==='equals'&&row.metric==='subject'},
+      degreeValue:{label:['Prior degree required','প্রয়োজনীয় আগের ডিগ্রি'],visible:row=>row.operator==='equals'&&row.metric==='degree',
+        options:levels.map(([en,local],index)=>({value:['Bachelor','Master','Integrated','Doctorate','Other'][index],label:bn?local:en}))},
+      bands:{label:['Minimum IELTS bands','ন্যূনতম IELTS অংশের স্কোর'],visible:row=>row.metric==='ielts'&&row.operator==='minimum',schema:{
+        listening:num('Listening','শোনা',true),reading:num('Reading','পড়া',true),
+        writing:num('Writing','লেখা',true),speaking:num('Speaking','বলা',true),
+      }},
+      overrides:{label:['Replace a broader rule for the same criterion','একই মানদণ্ডের বিস্তৃত নিয়ম প্রতিস্থাপন করুন'],type:'checkbox'},
+      scope:{label:['Applicant scope','আবেদনকারীর পরিধি'],schema:{category:{...category,optional:true},specialization:specializationId,
+        citizenship:{...country,label:['Citizenship country code','নাগরিকত্বের দেশের কোড']},
+        residence:{...country,label:['Residence country code','বসবাসের দেশের কোড']},
+        qualificationCountry:{...country,label:['Qualification country code','যোগ্যতার দেশের কোড']},
+      }},
+      wording:{...wording,maxLength:500},source,
+    }},
     intakes:{label:['Intakes','ভর্তির পর্ব'],many:true,schema:{
       id,name:title,successor:{label:['Replacement intake, if superseded','প্রতিস্থাপনকারী পর্ব'],optional:true,
         options:choices('intakes','id','name')},
@@ -79,6 +110,17 @@ export function toDraft(model:Model):Draft {
   const draft=model as unknown as Draft
   return {
     ...draft,
+    eligibility:records(model.eligibility).map(rule=>{
+      const operator=String(rule.operator)
+      const metric=String(rule.metric)
+      const numeric=operator==='minimum'||operator==='maximum'
+      const {degreeValue,...record}=rule
+      return { ...record, amount:numeric ? rule.amount : null,
+        unit:numeric && metric!=='age' && metric!=='work-months' ? rule.unit : null,
+        value:operator==='equals' ? metric==='degree' ? degreeValue : rule.value : null,
+        bands:metric==='ielts' && operator==='minimum' ? rule.bands : null,
+      } as NonNullable<Draft['eligibility']>[number]
+    }),
     rules:draft.rules.map(rule=>{
       const moi = String(rule.moiAccepted)
       return {...rule, bands:rule.kind===0?rule.bands:null,

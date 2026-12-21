@@ -202,3 +202,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | / | Guest. Search published programmes, see closing deadlines and available scholarship and country guide entries, and read a featured free lesson. English and Bangla, with wide hero artwork and compact mobile branding. | GET /v1/search/home, GET /v1/search/suggest |
 | /search | Guest. Browse grouped results, use keyboard autocomplete, and apply URL filters and sort. Results have empty, invalid, retry and rate-limit states. Mobile filters open in a dialog. | GET /v1/search, GET /v1/search/suggest |
 | /admin/admissions/programmes | Existing MFA access and publication rules apply when recording a source-confirmed MOI decision. | Existing admissions programme edit endpoints |
+
+## 19 · Profiles and eligibility
+
+| Page | Access and behavior | API |
+| --- | --- | --- |
+| /tools/eligibility | Public. Resume a seven-day draft in the same browser, assess published programmes and inspect sourced reasons. Age is transient. | GET, PUT, DELETE /v1/admissions/eligibility/draft and POST /v1/admissions/eligibility/assess |
+| /me/profile | Verified student. Explicit save, load and delete with ownership and version checks. | GET, PUT, DELETE /v1/admissions/eligibility/profile |
+| /admin/admissions/programmes | MFA-protected programme editor. Simulate a saved revision and inspect publication history. | POST /v1/admissions/admin/programmes/{id}/simulate and GET /v1/admissions/admin/programmes/{id}/publications |

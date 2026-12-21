@@ -17,7 +17,8 @@ function Links({ close }: { close?: () => void }) {
   const i = useSettings().language === 'bn' ? 1 : 0
   const links = [
     ['/search', 'Explore', 'অনুসন্ধান'], ['/countries', 'Countries', 'দেশ'],
-    ['/search?kind=scholarships', 'Scholarships', 'বৃত্তি'], ['/#free-learning', 'Free learning', 'বিনামূল্যের শেখা'],
+    ['/search?kind=scholarships', 'Scholarships', 'বৃত্তি'], ['/tools/eligibility', 'Eligibility', 'যোগ্যতা'],
+    ['/#free-learning', 'Free learning', 'বিনামূল্যের শেখা'],
   ]
   return links.map(([href, en, bn]) => <a key={href} href={href} onClick={close}>{i ? bn : en}</a>)
 }
