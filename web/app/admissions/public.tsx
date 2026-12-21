@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { createDirectoryClient } from '../api/client'
 import type { components } from '../api/schema'
 import { useSettings } from '../store'
@@ -165,7 +165,8 @@ function ProgrammeDetail({data,section,bn}: {data:Schema['ProgrammeView']; secti
           <Evidence source={round.source} bn={bn}/></section>)}</>}
       {section==='evidence' && <><h2>{t('Programme source','প্রোগ্রামের উৎস')}</h2><Evidence source={draft.source} bn={bn}/>
         <p>{t('Published revision','প্রকাশিত সংস্করণ')} {programme.revision}</p>
-        <RegisteredEvidence id={programme.id} revision={Number(programme.revision)} bn={bn}/></>}
+        <RegisteredEvidence id={programme.id} revision={Number(programme.revision)} bn={bn}/>
+        <ReportError id={programme.id} bn={bn}/></>}
     </div>
   </>
 }
@@ -192,6 +193,8 @@ function RegisteredEvidence({id,revision,bn}: {id:string; revision:number; bn:bo
       evidence.length===0 ? <p>{t('No current registry evidence is linked to this revision.','এই সংস্করণে বর্তমান রেজিস্ট্রি প্রমাণ যুক্ত নেই।')}</p> :
       evidence.map(item=><section className="programme-evidence" key={item.fieldId}>
         <h3>{item.field}</h3><p>{item.value}</p>
+        {item.freshness === 'stale' && <p className="evidence-attention">{t('Check with the official source. This evidence is overdue for review.', 'অফিসিয়াল উৎসে যাচাই করুন। এই প্রমাণের পুনর্যাচাইয়ের সময় পেরিয়েছে।')}</p>}
+        {item.freshness === 'under-review' && <p className="evidence-attention">{t('Source under review. Last verified value shown.', 'উৎস পর্যালোচনাধীন। শেষ যাচাইকৃত মান দেখানো হচ্ছে।')}</p>}
         <p className="cat-source"><a href={item.url}>{item.pointer}</a>{' · '}
           <time dateTime={item.checkedOn}>{item.checkedOn}</time><br/>{item.attribution}</p>
         <details><summary>{t('Evidence record','প্রমাণের রেকর্ড')}</summary>
@@ -199,4 +202,48 @@ function RegisteredEvidence({id,revision,bn}: {id:string; revision:number; bn:bo
         </details>
       </section>)}
   </section>
+}
+
+function ReportError({ id, bn }: { id: string; bn: boolean }) {
+  const t = (en: string, local: string) => bn ? local : en
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  async function report(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy) return
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    setBusy(true)
+    setNotice('')
+    try {
+      const { data } = await api.GET('/v1/auth/csrf')
+      if (!data) throw Error('csrf')
+      const { response } = await api.POST('/v1/data-reports', {
+        headers: { 'X-CSRF': data.token },
+        body: { programmeId: id, area: String(fields.get('area')), description: String(fields.get('description')).trim() },
+      })
+      if (response.ok) {
+        form.reset()
+        setNotice(t('Report received for review.', 'প্রতিবেদন পর্যালোচনার জন্য গৃহীত হয়েছে।'))
+      } else setNotice(response.status === 429 ? t('Report limit reached. Try again later.', 'প্রতিবেদনের সীমা শেষ। পরে আবার চেষ্টা করুন।') :
+        t('The report could not be sent. Check the description and try again.', 'প্রতিবেদন পাঠানো যায়নি। বিবরণ দেখে আবার চেষ্টা করুন।'))
+    } catch { setNotice(t('Connection failed. Try again.', 'সংযোগ ব্যর্থ। আবার চেষ্টা করুন।')) }
+    finally { setBusy(false) }
+  }
+  return <details className="programme-report" id="report-error">
+    <summary>{t('Report an error', 'ভুল জানান')}</summary>
+    <form onSubmit={report}>
+      <label>{t('Information to check', 'যে তথ্য যাচাই করতে হবে')}<select name="area">
+        <option value="programme">{t('Programme details', 'প্রোগ্রামের বিবরণ')}</option>
+        <option value="deadline">{t('Deadline', 'সময়সীমা')}</option>
+        <option value="fees">{t('Fees', 'ফি')}</option>
+        <option value="requirements">{t('Requirements', 'শর্ত')}</option>
+        <option value="other">{t('Other', 'অন্যান্য')}</option>
+      </select></label>
+      <label>{t('Describe the issue', 'সমস্যার বিবরণ')}<textarea name="description" rows={4} minLength={10} maxLength={1000} required aria-describedby="report-privacy" /></label>
+      <p id="report-privacy">{t('Keep personal information and application details out of the report.', 'প্রতিবেদনে ব্যক্তিগত তথ্য বা আবেদনের বিবরণ দেবেন না।')}</p>
+      <button disabled={busy}>{t('Send report', 'প্রতিবেদন পাঠান')}</button>
+      <p role="status">{busy ? t('Sending…', 'পাঠানো হচ্ছে…') : notice}</p>
+    </form>
+  </details>
 }

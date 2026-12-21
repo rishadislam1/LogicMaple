@@ -19,7 +19,7 @@ const coverageStates: Record<string, [string, string]> = {
   live: ['Live', 'সক্রিয়'], 'no-data': ['Verified, no data', 'যাচাইকৃত, তথ্য নেই'], unverified: ['Not verified', 'যাচাই হয়নি'],
   paused: ['Paused', 'স্থগিত'], revoked: ['Revoked', 'বাতিল'],
 }
-const categories = ['institutions', 'programmes', 'admissions', 'fees', 'scholarships', 'visa', 'deadlines']
+const categories = ['institutions', 'programmes', 'admissions', 'fees', 'scholarships', 'visa', 'deadlines', 'language', 'fx']
 const methods = ['api', 'bulk-file', 'permitted-page', 'manual-import']
 const actions: Record<string, [string, string]> = {
   submit: ['Submitted', 'জমা'], approve: ['Approve', 'অনুমোদন'], reject: ['Reject', 'প্রত্যাখ্যান'], pause: ['Pause', 'স্থগিত করুন'],

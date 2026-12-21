@@ -15,7 +15,7 @@ import './programme.css'
 type Schema=components['schemas']
 const api=createDirectoryClient()
 
-export default function ProgrammeAdmin() {
+export default function ProgrammeAdmin({ reportedId }: { reportedId?: string }) {
   const language=useSettings().language
   const bn=language==='bn'
   const t=(en:string,local:string)=>bn?local:en
@@ -167,6 +167,9 @@ export default function ProgrammeAdmin() {
       <a href="/admin/directory/institutions">{t('University editor','বিশ্ববিদ্যালয় সম্পাদক')}</a>
     </nav>
     <h1>{heading}</h1>
+    {rights && reportedId && <button disabled={busy} onClick={() => void load(reportedId)}>{
+      t('Open reported programme', 'প্রতিবেদনে উল্লেখিত প্রোগ্রাম খুলুন')
+    }</button>}
     {failure!==0 ? <div role="alert">
       {failure===403 || failure===401 ? t('Admissions staff access and MFA are required.','ভর্তি কর্মীর অনুমতি ও MFA প্রয়োজন।')
         : <button onClick={()=>refresh(n=>n+1)}>{t('Retry catalogue','আবার চেষ্টা করুন')}</button>}

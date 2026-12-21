@@ -11,6 +11,7 @@ import JobMonitor from './jobs'
 import { CoverageMatrix, SourceRegistry } from './sources'
 import Reconciliation from './reconciliation'
 import CountryExpansion from './expansion'
+import DataQuality from './quality'
 import { NotificationBell } from '../notifications'
 
 const sections: Record<string,string[]> = {
@@ -22,6 +23,7 @@ const sections: Record<string,string[]> = {
   sources:['Source rights','উৎসের অনুমতি'], coverage:['Coverage matrix','কভারেজ তালিকা'],
   reconciliation:['Data reconciliation','তথ্য সমন্বয়'],
   expansion:['Country expansion','দেশ সম্প্রসারণ'],
+  quality:['Data quality','তথ্যের মান'],
   directory:['Directory catalogue','ডিরেক্টরি ক্যাটালগ'], admissions:['Programme editor','প্রোগ্রাম সম্পাদক']
 }
 const empty = '00000000-0000-0000-0000-000000000000'
@@ -68,7 +70,7 @@ export default function Workspace({section, country}: {section:string; country?:
   }
   const links = data?.sections.filter(key=>[name(key),key].join(' ').toLowerCase().includes(command.trim().toLowerCase())) ?? []
   const cards = ['users','sessions','invitations'] as const
-  const paged = !['dashboard','settings','flags','permissions','jobs','sources','coverage','expansion','reconciliation'].includes(section)
+  const paged = !['dashboard','settings','flags','permissions','jobs','sources','coverage','expansion','reconciliation','quality'].includes(section)
   return <div className="desk">
     <title>{name(section) + ' | LogicMaple'}</title>
     <aside>
@@ -106,6 +108,7 @@ export default function Workspace({section, country}: {section:string; country?:
         {section==='coverage' && <CoverageMatrix bn={bn} />}
         {section==='reconciliation' && <Reconciliation bn={bn} country={country} />}
         {section==='expansion' && <CountryExpansion bn={bn} />}
+        {section==='quality' && <DataQuality bn={bn} />}
         {section==='flags' && <button disabled={busy} onClick={()=>apply('banner',empty,data.showNotice?'off':'on')}>
           {data.showNotice?t('Disable public banner','সাইটের বার্তা বন্ধ করুন'):t('Enable public banner','সাইটের বার্তা চালু করুন')}</button>}
         {section==='settings' && <form onSubmit={e=>{e.preventDefault(); void apply('notice',empty,String(new FormData(e.currentTarget).get('notice')) )}}>

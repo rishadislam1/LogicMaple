@@ -39,6 +39,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/data-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ErrorReportInput"];
+                };
+            };
+            responses: {
+                /** @description Accepted */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Outcome"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/admin/inbox": {
         parameters: {
             query?: never;
@@ -1487,6 +1526,163 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/data-quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                    source?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QualityPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data-quality/{source}/{category}/{cycle}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    source: string;
+                    category: string;
+                    cycle: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QualityRelease"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data-quality/reports/{id}/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QualityResolution"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/data-quality/bulk-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BulkReviewInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BulkReviewResult"][];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/notifications": {
         parameters: {
             query?: never;
@@ -2722,6 +2918,25 @@ export interface components {
             more: boolean;
             upload: boolean;
         };
+        BulkReviewInput: {
+            items: components["schemas"]["BulkReviewItem"][];
+            note: string;
+        };
+        BulkReviewItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            version: number | string;
+            /** Format: int32 */
+            targetVersion: null | number | string;
+        };
+        BulkReviewResult: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            status: number | string;
+            reason?: null | string;
+        };
         Campus: {
             /** Format: uuid */
             id: string;
@@ -2945,6 +3160,27 @@ export interface components {
             /** Format: date */
             checkedOn: string;
             note: string;
+        };
+        ErrorReport: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            programmeId: string;
+            area: string;
+            description: string;
+            /** Format: date-time */
+            at: string;
+            /** Format: date-time */
+            resolvedAt?: null | string;
+            /** Format: uuid */
+            resolvedBy?: null | string;
+            resolution?: null | string;
+        };
+        ErrorReportInput: {
+            /** Format: uuid */
+            programmeId: string;
+            area: string;
+            description: string;
         };
         Evidence: {
             /** Format: uri */
@@ -3334,6 +3570,7 @@ export interface components {
             attribution: string;
             /** Format: int32 */
             sourceRevision: number | string;
+            freshness: string;
         };
         ProgrammePage: {
             items: components["schemas"]["ProgrammeRow"][];
@@ -3366,6 +3603,47 @@ export interface components {
             expectedRevision: number | string;
             action: string;
             draft: components["schemas"]["ProgrammeDraft"];
+        };
+        QualityCheck: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            sourceId: string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            status: string;
+            reason: null | string;
+            /** Format: int32 */
+            records: null | number | string;
+            /** Format: int32 */
+            previousRecords: null | number | string;
+            /** Format: int32 */
+            missing: null | number | string;
+            /** Format: date-time */
+            at: string;
+            /** Format: uuid */
+            run: null | string;
+            /** Format: uuid */
+            actor: null | string;
+            note: null | string;
+        };
+        QualityPage: {
+            sources: components["schemas"]["SourceHealth"][];
+            history: components["schemas"]["QualityCheck"][];
+            reports: components["schemas"]["ErrorReport"][];
+            canReview: boolean;
+            moreSources: boolean;
+            moreHistory: boolean;
+            moreReports: boolean;
+        };
+        QualityRelease: {
+            /** Format: uint32 */
+            version: number | string;
+            note: string;
+        };
+        QualityResolution: {
+            note: string;
         };
         Reauthenticate: {
             password: string;
@@ -3519,6 +3797,29 @@ export interface components {
             fields: components["schemas"]["FieldView"][];
             canSubmit: boolean;
             canReview: boolean;
+        };
+        SourceHealth: {
+            /** Format: uuid */
+            sourceId: string;
+            name: string;
+            country: string;
+            category: string;
+            /** Format: int32 */
+            cycle: number | string;
+            status: string;
+            held: boolean;
+            recoverable: boolean;
+            /** Format: int32 */
+            lastGoodCount: null | number | string;
+            /** Format: int32 */
+            observedCount: null | number | string;
+            /** Format: date-time */
+            lastGoodAt: null | string;
+            /** Format: date-time */
+            nextCheck: string;
+            /** Format: uint32 */
+            version: number | string;
+            scheduled: boolean;
         };
         SourcePage: {
             items: components["schemas"]["SourceRow"][];

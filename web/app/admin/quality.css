@@ -1,0 +1,20 @@
+.desk .data-quality { display: grid; gap: 1rem; overflow-wrap: anywhere; }
+.data-quality > [role="status"]:empty { display: none; }
+.data-quality article {
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid #329DD2;
+  border-radius: .65rem;
+  background: var(--lm-surface);
+  margin-block: .75rem;
+  padding: 1rem;
+}
+.data-quality article[data-held="true"] { border-inline-start-color: #FF4C2B; }
+.data-quality h3 { margin: 0; }
+.data-quality h3 small { display: inline-block; color: var(--lm-muted); font-weight: normal; }
+.data-quality dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .75rem; }
+.data-quality dt { font-weight: 700; }
+.data-quality dd { margin: 0; }
+.data-quality form { display: grid; justify-items: start; gap: .65rem; margin-top: .75rem; }
+.data-quality label { display: grid; width: min(100%, 32rem); gap: .25rem; }
+.data-quality textarea { min-width: 0; }
+.quality-pagination { display: flex; flex-wrap: wrap; gap: .5rem; }

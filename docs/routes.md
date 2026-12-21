@@ -185,3 +185,12 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /admin/data/expansion | MFA source staff. Audit all country rows, filter by country, group or workflow state, and drill into source rights or reconciliation. | GET /v1/country-connectors/coverage |
 | /admin/data/rights?country=XX | Source rights search starts with the selected country code. | GET /v1/sources |
 | /admin/data/reconciliation?country=XX | Inspect and review proposals for one destination. | GET /v1/extraction/reviews?country=XX |
+
+### Step 17 scheduled refresh and data quality
+
+| View | Access and action | API |
+|---|---|---|
+| /admin/data/quality | MFA source staff inspect scheduled checks, record-count trends, open holds, and incident history. Reviewers can release a recovered source and resolve correction reports with a note. | GET /v1/data-quality, POST /v1/data-quality/{source}/{category}/{cycle}/release, POST /v1/data-quality/reports/{id}/resolve |
+| /admin/data/reconciliation | MFA reviewers can batch-approve previously resolved, low-risk records. Conflicts, withdrawals and high-impact fields require individual review. | POST /v1/data-quality/bulk-review |
+| /programmes/[id]/evidence | Guests see stale or held evidence and can submit a bounded correction report. | GET /v1/admissions/programmes/{id}/evidence, POST /v1/data-reports |
+| /admin/admissions/programmes?id={id} | MFA catalogue staff can open the programme named in an error report and use the existing editor and review permissions. | GET and PUT /v1/admissions/admin/programmes/{id} |

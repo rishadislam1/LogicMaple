@@ -8,7 +8,7 @@ import './reconciliation.css'
 type Schema = components['schemas']
 type T = (english: string, bangla: string) => string
 type Submit = (headers: Record<string, string>) => Promise<{ response: Response; error?: unknown }>
-const categories = ['programmes', 'institutions', 'admissions', 'fees', 'scholarships', 'visa', 'deadlines']
+const categories = ['programmes', 'institutions', 'admissions', 'fees', 'scholarships', 'visa', 'deadlines', 'language', 'fx']
 const states: Record<string, [string, string]> = {
   pending: ['Awaiting identity review', 'পরিচয় যাচাইয়ের অপেক্ষায়'],
   resolved: ['Ready for approval', 'অনুমোদনের জন্য প্রস্তুত'],
@@ -27,6 +27,7 @@ const reasons: Record<string, [string, string]> = {
   'schema-unavailable': ['The local schema extraction service is unavailable.', 'লোকাল স্কিমা সেবা পাওয়া যাচ্ছে না।'],
   'no-usable-evidence': ['No mapped values can be approved from this evidence.', 'এই প্রমাণ থেকে কোনো মান অনুমোদন করা যাচ্ছে না।'],
   'independent-reviewer-required': ['Another reviewer must approve this import.', 'অন্য একজন পর্যালোচককে এই আমদানি অনুমোদন করতে হবে।'],
+  'quality-hold': ['Publication is paused. Check source health before approving.', 'প্রকাশ স্থগিত। অনুমোদনের আগে উৎসের অবস্থা দেখুন।'],
 }
 
 function Stage({ t, busy, send, staged }: { t: T; busy: boolean; send: (fn: Submit) => Promise<boolean>; staged: (id: string, replay: boolean) => void }) {
@@ -197,6 +198,7 @@ export default function Reconciliation({ bn, country }: { bn: boolean; country?:
   const [busy, setBusy] = useState(false)
   const [message, say] = useState('')
   const [refresh, setRefresh] = useState(0)
+  const [bulk, setBulk] = useState<{ item: Schema['BulkReviewItem']; name: string }[]>([])
   function reload() { failList(0); failDetail(0); setRefresh(value => value + 1) }
 
   useEffect(() => {
@@ -237,6 +239,21 @@ export default function Reconciliation({ bn, country }: { bn: boolean; country?:
   }
 
   function open(id: string) { setDetail(undefined); failDetail(0); select(id) }
+  async function approveBatch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const note = String(new FormData(event.currentTarget).get('note') ?? '').trim()
+    await send(async headers => {
+      const result = await api.POST('/v1/data-quality/bulk-review', { headers, body: { items: bulk.map(row => row.item), note } })
+      if (result.data) {
+        const passed = new Set(result.data.filter(item => item.status === 204).map(item => item.id))
+        say(t(`${passed.size} approved. ${bulk.length - passed.size} still need individual review.`,
+          `${passed.size}টি অনুমোদিত। ${bulk.length - passed.size}টি আলাদাভাবে পর্যালোচনা করুন।`))
+        setBulk([])
+        reload()
+      }
+      return result
+    })
+  }
   function error(status: number) {
     return <div role="alert">{status === 401 ? <a href="/auth/sign-in">{t('Sign in', 'সাইন ইন')}</a> :
       status === 403 ? t('Access denied or source rights changed.', 'অনুমতি নেই বা উৎসের অনুমতি বদলেছে।') :
@@ -251,6 +268,16 @@ export default function Reconciliation({ bn, country }: { bn: boolean; country?:
         if (replay) say(t('Existing reviews reused.', 'বিদ্যমান পর্যালোচনা পুনরায় ব্যবহার করা হয়েছে।'))
         reload()
       }} />}
+      {queue.canApprove && bulk.length > 0 && <section className="review-panel" aria-labelledby="bulk-title">
+        <h2 id="bulk-title">{t('Batch approval', 'একসঙ্গে অনুমোদন')}</h2>
+        <ul>{bulk.map(row => <li key={row.item.id}>{row.name}{' '}
+          <button type="button" disabled={busy} onClick={() => setBulk(items => items.filter(x => x.item.id !== row.item.id))}>
+            {t('Remove from batch', 'তালিকা থেকে সরান')}</button></li>)}</ul>
+        <form onSubmit={approveBatch}>
+          <label>{t('Batch decision reason', 'সম্মিলিত সিদ্ধান্তের কারণ')}<textarea name="note" required rows={2} maxLength={500} /></label>
+          <div className="review-buttons"><button disabled={busy} className="review-primary">{t('Approve selected records', 'নির্বাচিত রেকর্ড অনুমোদন করুন')}</button></div>
+        </form>
+      </section>}
       <div className="review-layout">
         <section className="review-panel" aria-labelledby="queue-title">
           <h2 id="queue-title">{t('Review queue', 'পর্যালোচনার তালিকা')}</h2>
@@ -266,8 +293,14 @@ export default function Reconciliation({ bn, country }: { bn: boolean; country?:
             {queue.more && <button onClick={() => setPage(page + 1)}>{t('Next page', 'পরের পৃষ্ঠা')}</button>}
           </div>
         </section>
-        {detailError ? error(detailError) : detail?.review.id === selected ?
-          <Detail key={selected + ':' + detail.review.version} detail={detail} t={t} busy={busy} send={send} reload={reload} /> :
+        {detailError ? error(detailError) : detail?.review.id === selected ? <div>
+          <Detail key={selected + ':' + detail.review.version} detail={detail} t={t} busy={busy} send={send} reload={reload} />
+          {queue.canApprove && detail.review.state === 'resolved' && ['institutions', 'programmes'].includes(detail.review.category) && !detail.withdrawn &&
+            <button type="button" disabled={busy || bulk.length >= 20 || bulk.some(row => row.item.id === selected)} onClick={() => setBulk(items => [...items, {
+              name: detail.review.name,
+              item: { id: detail.review.id, version: detail.review.version, targetVersion: detail.targetVersion ?? null },
+            }])}>{t('Add reviewed record to batch', 'যাচাই করা রেকর্ড তালিকায় যোগ করুন')}</button>}
+        </div> :
           selected && <p>{t('Loading evidence…', 'প্রমাণ লোড হচ্ছে…')}</p>}
       </div>
     </>}

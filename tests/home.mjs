@@ -487,6 +487,61 @@ async function countryExpansion() {
   console.log('Country expansion zero-source rows, filtering, review navigation, retry, denial and axe passed')
 }
 
+async function dataQuality() {
+  for (const [width, theme] of [[360, 'light'], [360, 'dark'], [768, 'light'], [1440, 'light']]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    await page.context().addCookies([{ name: 'lm-theme', value: theme, url: base }])
+    await mockHub(page, 'notifications')
+    const id = 'b0000000-0000-4000-8000-000000000010'
+    const at = '2026-12-20T12:00:00Z'
+    let held = true
+    let resolved = false
+    let denied = false
+    await page.route('**/api/v1/auth/admin/workspace*', route => route.fulfill({ json: {
+      sections: ['dashboard', 'quality', 'reconciliation'], users: 1, sessions: 1, invitations: 0,
+      notice: '', showNotice: false, roles: [], rows: [], more: false,
+    } }))
+    await page.route('**/api/v1/auth/csrf', route => route.fulfill({ json: { token: 'fixture' } }))
+    await page.route('**/api/v1/data-quality*', route => denied ? route.fulfill({ status: 403 }) : route.fulfill({ json: {
+      canReview: true, moreSources: false, moreHistory: false, moreReports: false,
+      sources: [{ sourceId: id, name: 'Quality fixture', country: 'AL', category: 'fees', cycle: 2026,
+        held, recoverable: held, status: held ? 'recoverable' : 'released', lastGoodCount: 10,
+        observedCount: 10, lastGoodAt: at, nextCheck: at, scheduled: true, version: 4 }],
+      history: [{ id, sourceId: id, category: 'fees', cycle: 2026, status: 'held', reason: 'record-drop',
+        records: 2, previousRecords: 10, missing: 8, at }],
+      reports: [{ id, programmeId: id, area: 'fees', description: 'Fee differs from official notice.', at,
+        resolvedAt: resolved ? at : null, resolution: resolved ? 'Checked the official notice.' : null }],
+    } }))
+    await page.route('**/api/v1/data-quality/**/release', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      assert.deepEqual(route.request().postDataJSON(), { note: 'Rechecked coverage.', version: 4 })
+      held = false
+      return route.fulfill({ status: 204 })
+    })
+    await page.route('**/api/v1/data-quality/reports/*/resolve', route => {
+      assert.deepEqual(route.request().postDataJSON(), { note: 'Checked the official notice.' })
+      resolved = true
+      return route.fulfill({ status: 204 })
+    })
+    await page.goto(base + '/admin/data/quality')
+    await page.getByText('Previously verified records remain available while the source is checked.').waitFor()
+    await audit(page)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+    if (process.env.LM_SCREENSHOTS) await page.screenshot({ path: process.env.LM_SCREENSHOTS + '/data-quality-' + width + '-' + theme + '.png', fullPage: true })
+    await page.getByLabel('Recovery decision note').fill('Rechecked coverage.')
+    await page.getByRole('button', { name: 'Lift publication hold' }).click()
+    await page.getByText('Hold lifted', { exact: true }).waitFor()
+    await page.getByLabel('Correction or dismissal reason').fill('Checked the official notice.')
+    await page.getByRole('button', { name: 'Resolve report' }).click()
+    await page.getByText(/Resolved.*Checked the official notice/).waitFor()
+    denied = true
+    await page.reload()
+    await page.getByRole('alert').getByText('Access denied. Check your role and MFA.').waitFor()
+    await page.close()
+  }
+  console.log('Data quality recovery, error triage, denial and axe passed')
+}
+
 async function reconciliation() {
   for (const width of [360, 768, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } })
@@ -836,7 +891,7 @@ try {
         assert.equal(new URL(route.request().url()).searchParams.get('revision'),'1')
         return route.fulfill({json:[{fieldId:id,category:'fees',field:'tuition',value:'EUR 14000',
           url:'https://evidence.example.test/tuition',hash:'a'.repeat(64),pointer:'Tuition table',checkedOn:'2025-12-01',
-          attribution:'Example registry',sourceRevision:2}]})
+          attribution:'Example registry',sourceRevision:2,freshness:'stale'}]})
       }
       if(path.endsWith('/history')) return route.fulfill({json:[1]})
       if(path.endsWith('/programmes')) return route.fulfill({json:{items:[programme,science],next:null}})
@@ -873,6 +928,18 @@ try {
     if(process.env.LM_SCREENSHOTS) await page.screenshot({path:process.env.LM_SCREENSHOTS+'/programme-'+width+'.png',fullPage:true})
     await page.locator('.programme-tabs a').last().click()
     await page.locator('.programme-evidence a[href="https://evidence.example.test/tuition"]').waitFor()
+    await page.getByText(bn ? 'অফিসিয়াল উৎসে যাচাই করুন। এই প্রমাণের পুনর্যাচাইয়ের সময় পেরিয়েছে।' :
+      'Check with the official source. This evidence is overdue for review.').waitFor()
+    await page.route('**/api/v1/data-reports', route => {
+      assert.equal(route.request().headers()['x-csrf'], 'fixture')
+      assert.deepEqual(route.request().postDataJSON(), { programmeId: id, area: 'fees', description: 'Official fee differs from the published amount.' })
+      return route.fulfill({ status: 202, json: { status: 202, reason: '' } })
+    })
+    await page.getByText(bn ? 'ভুল জানান' : 'Report an error', { exact: true }).click()
+    await page.getByLabel(bn ? 'যে তথ্য যাচাই করতে হবে' : 'Information to check').selectOption('fees')
+    await page.getByLabel(bn ? 'সমস্যার বিবরণ' : 'Describe the issue').fill('Official fee differs from the published amount.')
+    await page.getByRole('button', { name: bn ? 'প্রতিবেদন পাঠান' : 'Send report' }).click()
+    await page.getByText(bn ? 'প্রতিবেদন পর্যালোচনার জন্য গৃহীত হয়েছে।' : 'Report received for review.').waitFor()
     await audit(page)
     await page.goto(base+'/admin/admissions/programmes')
     await page.locator('.programme [role=alert]').waitFor()
@@ -890,6 +957,7 @@ try {
     await page.close()
   }
   console.log('Programme scopes, fees, application calls, draft editor and axe passed')
+  await dataQuality()
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()
