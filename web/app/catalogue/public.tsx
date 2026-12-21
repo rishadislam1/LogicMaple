@@ -1,4 +1,5 @@
 'use client'
+import { Favourite } from '../saved/actions'
 
 import { useEffect, useState } from 'react'
 import { createDirectoryClient } from '../api/client'
@@ -63,6 +64,7 @@ export default function Catalogue({ kind, id, q = '', destination, after }: Prop
       <a href={back}>{countries ? text('Browse universities', 'বিশ্ববিদ্যালয় দেখুন') : text('Browse destinations', 'গন্তব্য দেখুন')}</a>
     </nav>
     <h1>{heading}</h1>
+    {id && title && <Favourite kind={kind} id={id}/>}
     {!id && <form action={root} className="cat-search">
       {destination && <input type="hidden" name="destination" value={destination} />}
       <label>{countries ? text('Find a destination', 'গন্তব্য খুঁজুন') : text('Find a university', 'বিশ্ববিদ্যালয় খুঁজুন')}

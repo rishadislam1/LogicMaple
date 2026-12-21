@@ -1,4 +1,5 @@
 'use client'
+import { Favourite } from '../saved/actions'
 
 import { useEffect, useState, type FormEvent } from 'react'
 import { createDirectoryClient } from '../api/client'
@@ -50,6 +51,7 @@ export default function Programmes({id, section = 'overview', q, institution, af
       <a href={institution ? '/universities/' + encodeURIComponent(institution) : '/universities'}>{t('Universities','বিশ্ববিদ্যালয়')}</a>
     </nav>
     <h1>{title}</h1>
+    {id && data && 'programme' in data && <Favourite kind="programmes" id={id}/>}
     {!id && <form action="/programmes" className="cat-search">
       {institution && <input type="hidden" name="institution" value={institution}/>}
       <label>{t('Programme or department','প্রোগ্রাম বা বিভাগ')}<input type="search" name="q" maxLength={120} defaultValue={q}/></label>

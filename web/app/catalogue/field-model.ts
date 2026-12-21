@@ -32,6 +32,7 @@ export const destinationFields: FormSchema = {
   territory: { label: ['Territory name', 'অঞ্চলের নাম'] },
   recognitionAuthority: { label: ['Recognition authority', 'স্বীকৃতি কর্তৃপক্ষ'] },
   region: { label: ['Region', 'ভৌগোলিক অঞ্চল'] },
+  studentWorkRules: { label: ['Student work rules and scope from the cited source', 'উৎস অনুযায়ী শিক্ষার্থীর কাজের নিয়ম ও পরিধি'], optional: true, maxLength: 200 },
   membership: { label: ['Membership periods', 'সদস্যপদের সময়কাল'], many: true, schema: {
     from, until, eu: { label: ['EU member', 'ইইউ সদস্য'], type: 'checkbox' },
     eea: { label: ['EEA member', 'ইইএ সদস্য'], type: 'checkbox' }, evidence: source,

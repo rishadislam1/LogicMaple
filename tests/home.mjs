@@ -1,3 +1,4 @@
+import { shortlists } from './shortlists.mjs'
 import { grades } from './grades.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -811,6 +812,7 @@ async function jobMonitor() {
 }
 
 try {
+  await shortlists(browser, base, audit, noOverflow)
   await grades(browser, base, audit, noOverflow)
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)

@@ -1,0 +1,34 @@
+.shortlist { padding-block: clamp(2rem,5vw,5rem); display: grid; gap: 1rem; overflow-wrap: anywhere; }
+.shortlist > *, .comparison > *, .save-actions > * { min-width: 0; }
+.shortlist h1 { font-size: clamp(2rem,5vw,3.8rem); }
+.shortlist p { max-width: 70ch; }
+.save-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; margin-block:.55rem; }
+.save-query { margin-block: .8rem; }
+.save-query summary { cursor:pointer; font-weight:700; }
+.shortlist a, .save-actions a { color:var(--lm-link); text-decoration:underline; }
+.shortlist :is(input:not([type=checkbox]),textarea,select,button:not(.action)), .save-actions :is(input:not([type=checkbox]),button:not(.action)) {
+  max-width:100%; padding:.55rem .8rem; border:1px solid var(--lm-muted); border-radius:.45rem;
+  color:var(--lm-text); background:var(--lm-surface); font:inherit;
+}
+.shortlist input[type=checkbox] { margin-inline-end:.5rem; width:1.1rem; height:1.1rem; accent-color:var(--lm-blue); }
+.shortlist textarea { display:block; width: min(32rem,100%); }
+.shortlist [aria-pressed=true], .save-actions [aria-pressed=true] { box-shadow:inset 0 -4px var(--lm-blue); }
+.saved-items { margin:0; padding:0; list-style:none; }
+.saved-items li { padding:.65rem 1rem; border-bottom:1px solid var(--line); border-inline-start:4px solid var(--lm-blue); }
+.saved-items li:has(:checked) { border-inline-start-color:var(--orange); }
+.comparison { display:grid; gap:1rem; grid-template-columns:minmax(0,1fr); }
+.compare-scroll { overflow:auto; border:1px solid var(--line); border-radius:.5rem; }
+.compare-scroll table { width:100%; border-spacing:0; text-align:start; }
+.compare-scroll :is(th,td) { text-align:start; padding:.8rem; vertical-align:top; min-width:13rem; border-bottom:1px solid var(--line); }
+.compare-scroll th[scope=row], .compare-scroll th:first-child { min-width:9.5rem; max-width:11rem; position:sticky; left:0; background:var(--lm-surface); }
+@media (max-width: 480px) {
+  .compare-scroll th[scope=row], .compare-scroll th:first-child { font-size:.875rem; padding-inline:.55rem; min-width:8rem; }
+}
+.compare-scroll thead { background:#080F1B; color:white; }
+.compare-scroll thead a { color:white; }
+.compare-scroll thead th:first-child { background:#080F1B; }
+.compare-scroll p + p { margin-top:.8rem; }
+.comparison button { justify-self:start; }
+.geo canvas { width:min(100%,25rem); aspect-ratio:1; border-radius:50%; }
+.shortlist :disabled { opacity:.65; }
+.shortlist [role=status]:empty { display:none; }

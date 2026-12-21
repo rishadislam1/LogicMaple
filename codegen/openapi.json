@@ -2416,6 +2416,35 @@
         }
       }
     },
+    "/v1/admissions/comparisons/read": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadComparison"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicComparison"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admissions/admin/programmes/{id}/simulate": {
       "post": {
         "tags": [
@@ -3218,6 +3247,153 @@
           {
             "name": "version",
             "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/v1/admissions/saved": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShortlistState"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShortlistState"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShortlistState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/saved/merge": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeChoices"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShortlistState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/saved/links": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComparisonLink"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonLink"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/saved/links/{token}": {
+      "delete": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
             "required": true,
             "schema": {
               "type": "string",
@@ -4075,6 +4251,30 @@
           }
         }
       },
+      "ComparisonLink": {
+        "required": [
+          "token",
+          "expires",
+          "targets"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedTarget"
+            }
+          }
+        }
+      },
       "ConnectorPreview": {
         "required": [
           "scope",
@@ -4779,6 +4979,12 @@
           },
           "evidence": {
             "$ref": "#/components/schemas/DirectoryEvidence"
+          },
+          "studentWorkRules": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -6757,6 +6963,20 @@
           }
         }
       },
+      "MergeChoices": {
+        "required": [
+          "targets"
+        ],
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedTarget"
+            }
+          }
+        }
+      },
       "Modality": {
         "type": "integer"
       },
@@ -7313,6 +7533,25 @@
           }
         }
       },
+      "PublicComparison": {
+        "required": [
+          "targets",
+          "expires"
+        ],
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedTarget"
+            }
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "QualityCheck": {
         "required": [
           "id",
@@ -7484,6 +7723,18 @@
         "properties": {
           "note": {
             "type": "string"
+          }
+        }
+      },
+      "ReadComparison": {
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -8024,6 +8275,72 @@
           }
         }
       },
+      "SavedChoice": {
+        "required": [
+          "target",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/SavedTarget"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "SavedFolder": {
+        "required": [
+          "name",
+          "targets"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedTarget"
+            }
+          }
+        }
+      },
+      "SavedQuery": {
+        "required": [
+          "name",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "SavedTarget": {
+        "required": [
+          "kind",
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        }
+      },
       "ScheduleRequest": {
         "required": [
           "version",
@@ -8265,6 +8582,76 @@
           },
           "current": {
             "type": "boolean"
+          }
+        }
+      },
+      "ShareSelection": {
+        "required": [
+          "targets",
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedTarget"
+            }
+          },
+          "days": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "Shortlist": {
+        "required": [
+          "choices",
+          "folders",
+          "searches"
+        ],
+        "type": "object",
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedChoice"
+            }
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedFolder"
+            }
+          },
+          "searches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedQuery"
+            }
+          }
+        }
+      },
+      "ShortlistState": {
+        "required": [
+          "list",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "list": {
+            "$ref": "#/components/schemas/Shortlist"
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },

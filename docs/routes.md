@@ -218,3 +218,13 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /tools/grades | Public calculator linked from eligibility. Search current equivalences, import and correct modules locally, calculate a weighted average and compare mapped credits. | GET /v1/admissions/grades/templates and POST /v1/admissions/grades/calculate |
 | /tools/grades | Authenticated student only. Explicitly save, load, correct or delete the caller's encrypted worksheet. No original document retained. | GET, PUT, DELETE /v1/admissions/grades/transcript |
 | /admin/admissions/equivalences | Staff library linked from programme editor. Reviewers, administrators and owners publish, archive and restore versioned scales. | GET, POST /v1/admissions/admin/equivalences |
+
+## 21 · Shortlists and comparisons
+
+| Page | Access and behavior | API |
+| --- | --- | --- |
+| /countries/[code], /universities/[id], /programmes/[id] | Device favourites store public identifiers only. No automatic sign-in merge. | Existing published catalogue and programme detail endpoints |
+| /search | Students can save a named filter URL without the paging cursor. | GET, PUT /v1/admissions/saved |
+| /me/saved | Device comparison open to guests. Students merge, annotate, group and remove favourites, reopen or delete searches, and create or revoke links. | GET, PUT /v1/admissions/saved, POST /v1/admissions/saved/merge, GET and POST /v1/admissions/saved/links, DELETE /v1/admissions/saved/links/{token} |
+| /compare#token | Public read-only view via fragment. Displays live public records for a fixed selection. Unknown, expired and revoked tokens return the same unavailable state. | POST /v1/admissions/comparisons/read, published details and programme evidence |
+| /admin/directory/countries | Existing directory permissions and review apply to optional scoped student work wording backed by destination evidence. | Existing PUT /v1/catalogue/admin/destinations/{code} |

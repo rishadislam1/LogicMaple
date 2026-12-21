@@ -1,4 +1,5 @@
 'use client'
+import { SaveSearch } from '../saved/actions'
 
 import { useEffect, useId, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -107,6 +108,7 @@ export function SearchWorkspace({ fields, initial, initialBn }: { fields: Search
   return <div className="wrap catalogue-search">
     <h1>{t('Search LogicMaple', 'LogicMaple-এ খুঁজুন')}</h1>
     <SearchBox fields={fields}/>
+    <SaveSearch url={searchUrl({...fields,after:undefined})}/>
     <nav aria-label={t('Result groups', 'ফলাফলের বিভাগ')} className="search-groups">
       <a aria-current={!fields.kind ? 'page' : undefined} href={changeGroup()}>{t('All results', 'সব ফলাফল')}</a>
       {labels.map(([kind, words]) => <a aria-current={fields.kind === kind ? 'page' : undefined} key={kind} href={changeGroup(kind)}>{t(...words)}</a>)}

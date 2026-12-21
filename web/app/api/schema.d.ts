@@ -2526,6 +2526,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/comparisons/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReadComparison"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublicComparison"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/programmes/{id}/simulate": {
         parameters: {
             query?: never;
@@ -3353,6 +3392,196 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/saved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortlistState"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ShortlistState"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortlistState"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/saved/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MergeChoices"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortlistState"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/saved/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ComparisonLink"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ShareSelection"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ComparisonLink"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/saved/links/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -3628,6 +3857,13 @@ export interface components {
             code: string;
             names: components["schemas"]["LocalizedName"][];
         };
+        ComparisonLink: {
+            /** Format: uuid */
+            token: string;
+            /** Format: date-time */
+            expires: string;
+            targets: components["schemas"]["SavedTarget"][];
+        };
         ConnectorPreview: {
             scope: components["schemas"]["ConnectorScope"];
             manifestHash: string;
@@ -3800,6 +4036,7 @@ export interface components {
             applicantCategories: components["schemas"]["ApplicantClassification"][];
             cities: components["schemas"]["City"][];
             evidence: components["schemas"]["DirectoryEvidence"];
+            studentWorkRules?: null | string;
         };
         DestinationPage: {
             items: components["schemas"]["DestinationView"][];
@@ -4276,6 +4513,9 @@ export interface components {
             eea: boolean;
             evidence: components["schemas"]["DirectoryEvidence"];
         };
+        MergeChoices: {
+            targets: components["schemas"]["SavedTarget"][];
+        };
         Modality: number;
         NewRevision: {
             /** Format: uint32 */
@@ -4409,6 +4649,11 @@ export interface components {
             action: string;
             draft: components["schemas"]["ProgrammeDraft"];
         };
+        PublicComparison: {
+            targets: components["schemas"]["SavedTarget"][];
+            /** Format: date-time */
+            expires: string;
+        };
         QualityCheck: {
             /** Format: uuid */
             id: string;
@@ -4449,6 +4694,10 @@ export interface components {
         };
         QualityResolution: {
             note: string;
+        };
+        ReadComparison: {
+            /** Format: uuid */
+            token: string;
         };
         Reauthenticate: {
             password: string;
@@ -4583,6 +4832,22 @@ export interface components {
             /** Format: int32 */
             age?: null | number | string;
         };
+        SavedChoice: {
+            target: components["schemas"]["SavedTarget"];
+            note: null | string;
+        };
+        SavedFolder: {
+            name: string;
+            targets: components["schemas"]["SavedTarget"][];
+        };
+        SavedQuery: {
+            name: string;
+            url: string;
+        };
+        SavedTarget: {
+            kind: string;
+            key: string;
+        };
         ScheduleRequest: {
             /** Format: uint32 */
             version: number | string;
@@ -4637,6 +4902,21 @@ export interface components {
             /** Format: date-time */
             expires: string;
             current: boolean;
+        };
+        ShareSelection: {
+            targets: components["schemas"]["SavedTarget"][];
+            /** Format: int32 */
+            days: number | string;
+        };
+        Shortlist: {
+            choices: components["schemas"]["SavedChoice"][];
+            folders: components["schemas"]["SavedFolder"][];
+            searches: components["schemas"]["SavedQuery"][];
+        };
+        ShortlistState: {
+            list: components["schemas"]["Shortlist"];
+            /** Format: uuid */
+            version: null | string;
         };
         SignedLink: {
             url: string;
