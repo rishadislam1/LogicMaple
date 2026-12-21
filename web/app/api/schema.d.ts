@@ -2767,6 +2767,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/admin/deadlines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CalendarWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/access": {
         parameters: {
             query?: never;
@@ -3758,6 +3797,186 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/deadlines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CalendarList"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/deadlines/export.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    id?: string;
+                    country?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/deadlines/private.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    token: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/deadlines/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query: {
+                    revoke: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Subscription"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/deadlines/{id}/track": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query: {
+                    sequence: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -4091,6 +4310,56 @@ export interface components {
             /** Format: int32 */
             status: number | string;
             reason?: null | string;
+        };
+        CalendarItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            sequence: number | string;
+            details: components["schemas"]["CalendarRound"];
+            /** Format: date-time */
+            instant: null | string;
+            /** Format: date-time */
+            written: string;
+            tracked: boolean;
+            changed: boolean;
+        };
+        CalendarList: {
+            items: components["schemas"]["CalendarItem"][];
+            signedIn: boolean;
+            subscribed: boolean;
+        };
+        CalendarRound: {
+            title: string;
+            country: string;
+            /** Format: int32 */
+            cycle: number | string;
+            round: string;
+            status: string;
+            /** Format: date */
+            opens: null | string;
+            /** Format: date */
+            closes: null | string;
+            /** Format: time */
+            hour: null | string;
+            /** Format: int32 */
+            offsetMinutes: null | number | string;
+            zone: string;
+            wording: string;
+            /** Format: uri */
+            source: string;
+            /** Format: date */
+            checkedOn: string;
+            excerpt: null | string;
+            licence: null | string;
+            action: string;
+        };
+        CalendarWrite: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            sequence: number | string;
+            details: components["schemas"]["CalendarRound"];
         };
         Campus: {
             /** Format: uuid */
@@ -5297,6 +5566,9 @@ export interface components {
         Staged: {
             reviews: string[];
             replay: boolean;
+        };
+        Subscription: {
+            token: null | string;
         };
         TranscriptDraft: {
             /** Format: uuid */

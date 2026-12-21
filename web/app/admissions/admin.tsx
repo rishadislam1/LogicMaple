@@ -172,6 +172,7 @@ export default function ProgrammeAdmin({ reportedId }: { reportedId?: string }) 
     <h1>{heading}</h1>
     <a href="/admin/admissions/equivalences">{bn ? 'গ্রেড সমতা' : 'Grade equivalences'}</a>
     <a href="/admin/admissions/scholarships">{bn ? 'বৃত্তি' : 'Scholarships'}</a>
+    <a href="/admin/admissions/deadlines">{bn ? 'সময়সীমা' : 'Deadlines'}</a>
     {rights && reportedId && <button disabled={busy} onClick={() => void load(reportedId)}>{
       t('Open reported programme', 'প্রতিবেদনে উল্লেখিত প্রোগ্রাম খুলুন')
     }</button>}

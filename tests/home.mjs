@@ -1,3 +1,4 @@
+import { calendar } from './calendar.mjs'
 import { scholarships } from './scholarships.mjs'
 import { shortlists } from './shortlists.mjs'
 import { grades } from './grades.mjs'
@@ -101,7 +102,8 @@ async function view(width) {
     await page.locator('dialog[open]').waitFor()
     await noOverflow(page)
     await audit(page)
-    assert.equal(await page.locator('dialog nav a').count(), 5)
+    assert.deepEqual(await page.locator('dialog nav a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+      ['/search','/countries','/scholarships','/deadlines','/tools/eligibility','/#free-learning'])
     await page.keyboard.press('Escape')
     await page.locator('dialog').waitFor({ state: 'detached' })
     assert.ok(await menu.evaluate(el => el === document.activeElement))
@@ -813,6 +815,7 @@ async function jobMonitor() {
 }
 
 try {
+  await calendar(browser, base, audit, noOverflow)
   await scholarships(browser, base, audit, noOverflow)
   await shortlists(browser, base, audit, noOverflow)
   await grades(browser, base, audit, noOverflow)

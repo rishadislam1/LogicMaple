@@ -2667,6 +2667,36 @@
         }
       }
     },
+    "/v1/admissions/admin/deadlines": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admissions/admin/access": {
       "get": {
         "tags": [
@@ -3577,6 +3607,141 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/admissions/deadlines": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/deadlines/export.ics": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/admissions/deadlines/private.ics": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/admissions/deadlines/subscription": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "revoke",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/deadlines/{id}/track": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "sequence",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -4685,6 +4850,204 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "CalendarItem": {
+        "required": [
+          "id",
+          "sequence",
+          "details",
+          "instant",
+          "written",
+          "tracked",
+          "changed"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "details": {
+            "$ref": "#/components/schemas/CalendarRound"
+          },
+          "instant": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "written": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tracked": {
+            "type": "boolean"
+          },
+          "changed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CalendarList": {
+        "required": [
+          "items",
+          "signedIn",
+          "subscribed"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarItem"
+            }
+          },
+          "signedIn": {
+            "type": "boolean"
+          },
+          "subscribed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CalendarRound": {
+        "required": [
+          "title",
+          "country",
+          "cycle",
+          "round",
+          "status",
+          "opens",
+          "closes",
+          "hour",
+          "offsetMinutes",
+          "zone",
+          "wording",
+          "source",
+          "checkedOn",
+          "excerpt",
+          "licence",
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "cycle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "round": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "opens": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "closes": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "hour": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "time"
+          },
+          "offsetMinutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "wording": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "excerpt": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "licence": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      },
+      "CalendarWrite": {
+        "required": [
+          "id",
+          "sequence",
+          "details"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "sequence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "details": {
+            "$ref": "#/components/schemas/CalendarRound"
           }
         }
       },
@@ -9709,6 +10072,20 @@
           },
           "replay": {
             "type": "boolean"
+          }
+        }
+      },
+      "Subscription": {
+        "required": [
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },

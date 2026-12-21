@@ -1,0 +1,29 @@
+.calendar select {
+  background:var(--lm-surface);color:var(--lm-text);border:1px solid var(--lm-muted);
+  min-height:44px;padding:.6rem;font:inherit;border-radius:5px;max-width:100%;
+}
+.calendar [aria-pressed=false] {color:inherit;background:transparent;border:1px solid var(--lm-muted)}
+.calendar [aria-pressed=true] {box-shadow:inset 0 -4px var(--cat-orange)}
+.calendar article {display:grid;grid-template-columns:minmax(12rem,1fr) 3fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.calendar article>* {min-width:0}
+.calendar article h3 {margin:0;font-size:1.4rem}
+.calendar article p {margin:.5rem 0}
+.calendar .cat-buttons {margin-block:1rem}
+.calendar summary {cursor:pointer;font-weight:bold}
+.round-editor>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.round-editor {margin-block:2rem}
+.month-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:2rem 0}
+.month-grid>div {border:1px solid var(--line);text-align:center;padding:.6rem 0}
+.month-grid a {display:block;font-weight:bold;border-bottom:3px solid var(--cat-orange)}
+@media(max-width:640px){
+  .calendar article {grid-template-columns:1fr}
+  .month-grid small {display:block}
+}
+@media print {
+  body:has(.calendar) :is(header,footer,nav,.controls,.cat-buttons,.month-grid,[role=status],.skip) {display:none!important}
+  body:has(.calendar),.calendar,.calendar a {background:white!important;color:black!important}
+  .calendar {width:100%;padding:0}
+  .calendar article {break-inside:avoid;grid-template-columns:1fr 2fr}
+  .calendar h2 {break-after:avoid}
+  .calendar a[href^=https]::after {content:" " attr(href)}
+}

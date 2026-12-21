@@ -237,3 +237,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /scholarships/[id] | Published award, component coverage and basis, provider, verified source, deadline certainty, programme links and official application. Device bookmarks can be explicitly merged into an account. | GET /v1/admissions/scholarships/{id}, existing programme details and shortlist operations |
 | /me/saved and /compare | Bookmarked scholarship labels, coverage and deadlines follow public award availability. Notes remain private. | Existing shortlist and comparison endpoints plus public award lookup |
 | /admin/admissions/scholarships | Admissions staff list, search, create and edit drafts, link published programmes and inspect reviewed evidence. Reviewer, administrator or owner privileges required to publish, archive and restore. | GET and POST /v1/admissions/admin/scholarships, existing programme and evidence endpoints |
+
+## 23 · Deadlines and calendar packs
+
+| Route | Audience and behavior | API |
+| --- | --- | --- |
+| /deadlines | Public agenda, monthly actions, print or save PDF, filters by tab, country, month and q. Event and country ICS downloads. | GET /v1/admissions/deadlines and /v1/admissions/deadlines/export.ics with id or country |
+| /deadlines?tab=tracked | Signed-in account, track, remove, acknowledge corrections, create, rotate or revoke a subscription. | POST /v1/admissions/deadlines/{id}/track with sequence (zero removes), POST /v1/admissions/deadlines/subscription with revoke, GET /v1/admissions/deadlines/private.ics with bearer token |
+| /admin/admissions/deadlines | Reviewer, administrator or owner. Publish, revise, cancel or reinstate an application round. | GET /v1/admissions/admin/access and POST /v1/admissions/admin/deadlines |
