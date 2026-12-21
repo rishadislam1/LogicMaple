@@ -210,3 +210,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /tools/eligibility | Public. Resume a seven-day draft in the same browser, assess published programmes and inspect sourced reasons. Age is transient. | GET, PUT, DELETE /v1/admissions/eligibility/draft and POST /v1/admissions/eligibility/assess |
 | /me/profile | Verified student. Explicit save, load and delete with ownership and version checks. | GET, PUT, DELETE /v1/admissions/eligibility/profile |
 | /admin/admissions/programmes | MFA-protected programme editor. Simulate a saved revision and inspect publication history. | POST /v1/admissions/admin/programmes/{id}/simulate and GET /v1/admissions/admin/programmes/{id}/publications |
+
+## 20 · Grade and transcript tools
+
+| Page | Access and behavior | API |
+| --- | --- | --- |
+| /tools/grades | Public calculator linked from eligibility. Search current equivalences, import and correct modules locally, calculate a weighted average and compare mapped credits. | GET /v1/admissions/grades/templates and POST /v1/admissions/grades/calculate |
+| /tools/grades | Authenticated student only. Explicitly save, load, correct or delete the caller's encrypted worksheet. No original document retained. | GET, PUT, DELETE /v1/admissions/grades/transcript |
+| /admin/admissions/equivalences | Staff library linked from programme editor. Reviewers, administrators and owners publish, archive and restore versioned scales. | GET, POST /v1/admissions/admin/equivalences |

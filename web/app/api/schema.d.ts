@@ -2606,6 +2606,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/admin/equivalences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GradeTemplate"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GradeWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GradeTemplate"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/access": {
         parameters: {
             query?: never;
@@ -3108,6 +3169,160 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["EligibilityProfileView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    version: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/grades/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GradeTemplate"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/grades/calculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TranscriptDraft"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GradeReport"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/grades/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranscriptRecord"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TranscriptWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TranscriptRecord"];
                     };
                 };
             };
@@ -3875,6 +4090,64 @@ export interface components {
             /** Format: int32 */
             programmeRevision: null | number | string;
         };
+        GradeBoundary: {
+            /** Format: double */
+            threshold: number | string;
+            /** Format: double */
+            points: number | string;
+        };
+        GradeReport: {
+            /** Format: double */
+            average: null | number | string;
+            /** Format: double */
+            converted: null | number | string;
+            /** Format: double */
+            mappedEcts: null | number | string;
+            /** Format: double */
+            shortfall: null | number | string;
+            gradeStatus: string;
+            creditStatus: string;
+            evidence: null | components["schemas"]["GradeTemplate"];
+            /** @default true */
+            informal: boolean;
+        };
+        GradeScale: {
+            name: string;
+            source: string;
+            /** Format: date */
+            checkedOn: string;
+            cycle: string;
+            target: string;
+            /** Format: double */
+            worst: number | string;
+            /** Format: double */
+            pass: number | string;
+            /** Format: double */
+            best: number | string;
+            /** Format: double */
+            targetPass: number | string;
+            /** Format: double */
+            targetBest: number | string;
+            bands: components["schemas"]["GradeBoundary"][];
+            /** Format: double */
+            semesterToEcts: null | number | string;
+        };
+        GradeTemplate: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            scale: components["schemas"]["GradeScale"];
+            archived: boolean;
+        };
+        GradeWrite: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            revision: number | string;
+            scale: components["schemas"]["GradeScale"];
+            archived: boolean;
+        };
         IdentityEvidence: {
             field: string;
             original: string;
@@ -4463,6 +4736,37 @@ export interface components {
         Staged: {
             reviews: string[];
             replay: boolean;
+        };
+        TranscriptDraft: {
+            /** Format: uuid */
+            template: null | string;
+            /** Format: int32 */
+            revision: null | number | string;
+            unit: string;
+            complete: boolean;
+            modules: components["schemas"]["TranscriptLine"][];
+            requirement: null | string;
+            /** Format: double */
+            requiredEcts: null | number | string;
+        };
+        TranscriptLine: {
+            code: string;
+            subject: string;
+            /** Format: double */
+            grade: null | number | string;
+            /** Format: double */
+            credits: null | number | string;
+            prerequisite: null | string;
+        };
+        TranscriptRecord: {
+            draft: null | components["schemas"]["TranscriptDraft"];
+            /** Format: uuid */
+            version: null | string;
+        };
+        TranscriptWrite: {
+            draft: components["schemas"]["TranscriptDraft"];
+            /** Format: uuid */
+            version: null | string;
         };
         Verify: {
             email: string;

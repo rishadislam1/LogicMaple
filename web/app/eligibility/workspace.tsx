@@ -145,6 +145,7 @@ export function EligibilityWorkspace({ selected, account = false }: { selected?:
 
   return <section className="wrap eligibility" aria-labelledby="eligibility-title">
     <h1 id="eligibility-title">{account ? t('My eligibility profile', 'আমার যোগ্যতার প্রোফাইল') : t('Check programme eligibility', 'প্রোগ্রামের যোগ্যতা যাচাই')}</h1>
+    <a href="/tools/grades">{t('Grade and transcript tools','গ্রেড ও ট্রান্সক্রিপ্ট')}</a>
     <p>{t('Compare your details with published entry rules. Verify the result with the institution before applying.',
       'প্রকাশিত ভর্তির নিয়মের সঙ্গে আপনার তথ্য তুলনা করুন। আবেদন করার আগে প্রতিষ্ঠানের কাছে ফল যাচাই করুন।')}</p>
     <p role="status">{busy ? t('Working…', 'কাজ চলছে…') : message || (expired ? t('Your browser draft has expired.', 'ব্রাউজারের খসড়ার মেয়াদ শেষ।') : '')}</p>

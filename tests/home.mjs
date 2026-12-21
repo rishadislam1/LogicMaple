@@ -1,3 +1,4 @@
+import { grades } from './grades.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { chromium } from 'playwright-core'
@@ -810,6 +811,7 @@ async function jobMonitor() {
 }
 
 try {
+  await grades(browser, base, audit, noOverflow)
   await ssr()
   for (const width of [360, 768, 1440]) await view(width)
   await searchAndErrors()

@@ -170,6 +170,7 @@ export default function ProgrammeAdmin({ reportedId }: { reportedId?: string }) 
       <a href="/admin/directory/institutions">{t('University editor','বিশ্ববিদ্যালয় সম্পাদক')}</a>
     </nav>
     <h1>{heading}</h1>
+    <a href="/admin/admissions/equivalences">{bn ? 'গ্রেড সমতা' : 'Grade equivalences'}</a>
     {rights && reportedId && <button disabled={busy} onClick={() => void load(reportedId)}>{
       t('Open reported programme', 'প্রতিবেদনে উল্লেখিত প্রোগ্রাম খুলুন')
     }</button>}
