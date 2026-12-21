@@ -43,12 +43,14 @@ export function Comparison({ targets, bn }: { targets:Target[]; bn:boolean }) {
     [t('Institution or authority','প্রতিষ্ঠান বা কর্তৃপক্ষ'), d => d.programme?.programme.institution?.name ?? d.country?.facts?.recognitionAuthority],
     [t('Ownership','মালিকানা'), d => d.institution?.facts.ownership],
     [t('Region','অঞ্চল'), d => d.country?.facts?.region],
-    [t('Academic year','শিক্ষাবর্ষ'),d => d.programme?.programme.year],
+    [t('Academic year','শিক্ষাবর্ষ'),d => d.award?.cycle ?? d.programme?.programme.year],
+    [t('Award provider','প্রদানকারী'),d => d.award?.provider.name],
     [t('Fees','ফি'), d => d.programme?.draft.fees.map(fee)],
-    [t('Funding','অর্থায়ন'),d => d.awards?.map(a => <p key={a.fieldId}>{a.value} · {a.freshness}<br/>{source(a.url,a.checkedOn)} · {a.attribution}</p>)],
+    [t('Funding','অর্থায়ন'),d => d.award ? d.award.benefits.map((b,i)=><p key={i}>{b.kind} · {b.coverage} {b.amount} {b.currency} · {b.basis}</p>) :
+      d.awards?.map(a => <p key={a.fieldId}>{a.value} · {a.freshness}<br/>{source(a.url,a.checkedOn)} · {a.attribution}</p>)],
     [t('Duration','সময়কাল'),d => d.programme?.draft.durationMonths && d.programme.draft.durationMonths + t(' months',' মাস')],
     [t('Language','ভাষা'), d => d.programme?.draft.language],
-    [t('Prerequisites and exceptions','পূর্বশর্ত ও ব্যতিক্রম'),d => d.programme && [
+    [t('Prerequisites and exceptions','পূর্বশর্ত ও ব্যতিক্রম'),d => d.award ? d.award.conditions.wording : d.programme && [
       ...d.programme.draft.rules,...d.programme.draft.exceptions,...(d.programme.draft.eligibility ?? [])
     ].map((r,i) => <p key={i}>{'category' in r ? r.category : [r.importance,r.scope?.category,
       r.scope?.citizenship && t('Citizenship ','নাগরিকত্ব ') + r.scope.citizenship,
@@ -56,11 +58,11 @@ export function Comparison({ targets, bn }: { targets:Target[]; bn:boolean }) {
       r.scope?.qualificationCountry && t('Qualification ','যোগ্যতা ') + r.scope.qualificationCountry].filter(Boolean).join(' · ')}
       {' · '}{r.wording}<br/>{source(r.source.officialSource,r.source.checkedOn)}</p>)],
     [t('Student work rules','শিক্ষার্থীর কাজের নিয়ম'), d => d.country?.facts?.studentWorkRules],
-    [t('Application paths','আবেদনের পথ'), d => d.programme?.draft.intakes.filter(i => !i.successor).flatMap(i =>
+    [t('Application paths','আবেদনের পথ'), d => d.award ? <a href={d.award.applicationUrl} rel="noreferrer">{d.award.call.certainty} · {d.award.call.wording}</a> : d.programme?.draft.intakes.filter(i => !i.successor).flatMap(i =>
       i.rounds.map(r => <p key={r.id}><a href={r.portal} target="_blank" rel="noreferrer">{i.name} · {r.name}</a>
         <br/>{r.category} · {r.closed ? t('Closed','বন্ধ') : r.deadline.wording}</p>))],
     [t('Evidence','প্রমাণ'),d => {
-      const p = d.programme?.draft.source, u = d.institution?.facts.evidence, c = d.country?.facts?.evidence
+      const p = d.award?.source ?? d.programme?.draft.source, u = d.institution?.facts.evidence, c = d.country?.facts?.evidence
       return (p || u || c) && <>{p && <p>{source(p.officialSource,p.checkedOn)}</p>}{u && <p>{source(u.url,u.checkedOn)}</p>}{c && <p>{source(c.url,c.checkedOn)}</p>}</>
     }],
   ]

@@ -205,7 +205,8 @@ export function Saved() {
           <label><input type="checkbox" checked={checked} disabled={!checked && chosen.length>=6}
             onChange={() => select(checked ? selection.filter(s => s!==id) : [...selection,id])}/>
             {t('Compare','তুলনা')} · {item.kind === 'countries' ? t('Country','দেশ') :
-              item.kind === 'universities' ? t('University','বিশ্ববিদ্যালয়') : t('Programme','প্রোগ্রাম')}</label>
+              item.kind === 'universities' ? t('University','বিশ্ববিদ্যালয়') : item.kind === 'scholarships' ?
+                t('Scholarship','বৃত্তি') : t('Programme','প্রোগ্রাম')}</label>
           <Label item={item} bn={bn}/>
           <button disabled={busy} onClick={() => void run(() => remove(item))}>{t('Remove','সরান')}</button>
         </div>

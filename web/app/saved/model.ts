@@ -13,7 +13,7 @@ const storage = 'logicmaple.favourites.1'
 export function local(): Target[] {
   const entries = JSON.parse(localStorage.getItem(storage) ?? '[]')
   if (!Array.isArray(entries) || entries.length > 60 || !entries.every(t => t && typeof t.key === 'string' &&
-    (t.kind === 'countries' ? /^[A-Z]{2}$/.test(t.key) : ['universities','programmes'].includes(t.kind) &&
+    (t.kind === 'countries' ? /^[A-Z]{2}$/.test(t.key) : ['universities','programmes','scholarships'].includes(t.kind) &&
       /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(t.key)))) throw Error('storage')
   return entries.map(({kind,key}) => ({kind,key}))
 }
@@ -23,7 +23,7 @@ export function store(entries:Target[]) {
   localStorage.setItem(storage, JSON.stringify(entries))
 }
 
-export type Detail = { title:string; country?:Schema['DestinationView']; institution?:Schema['InstitutionView']
+export type Detail = { title:string; award?:Schema['AwardDetails']; country?:Schema['DestinationView']; institution?:Schema['InstitutionView']
   programme?:Schema['ProgrammeView']; awards?:Schema['ProgrammeEvidence'][]; code?:string; failed?:boolean }
 
 export async function detail(item:Target, lang:string, signal:AbortSignal, labelOnly=false): Promise<Detail> {
@@ -35,6 +35,11 @@ export async function detail(item:Target, lang:string, signal:AbortSignal, label
     return {title:country.facts ? pickName(country.facts.names,lang) || country.name : country.name, country, code:id}
   }
   const params = {path:{id}}
+  if (item.kind === 'scholarships') {
+    const { data } = await api.GET('/v1/admissions/scholarships/{id}', {params,signal})
+    if (!data) throw Error()
+    return { title:data.details.title, award:data.details }
+  }
   if (item.kind === 'universities') {
     const { data } = await api.GET('/v1/catalogue/institutions/{id}', {params,signal})
     if (!data) throw Error()

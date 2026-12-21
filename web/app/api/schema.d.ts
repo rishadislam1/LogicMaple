@@ -2706,6 +2706,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/admin/scholarships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AwardPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AwardWrite"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AwardView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/access": {
         parameters: {
             query?: never;
@@ -3582,6 +3643,121 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/scholarships": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    provider?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AwardPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/scholarships/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AwardView"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/scholarships/match": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["FundingRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FundingResults"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -3822,6 +3998,80 @@ export interface components {
             items: components["schemas"]["Item"][];
             more: boolean;
             upload: boolean;
+        };
+        AwardBenefit: {
+            kind: string;
+            coverage: string;
+            /** Format: double */
+            amount: null | number | string;
+            currency: null | string;
+            basis: string;
+        };
+        AwardCall: {
+            /** Format: date */
+            opens: null | string;
+            /** Format: date */
+            deadline: null | string;
+            certainty: string;
+            zone: null | string;
+            wording: string;
+        };
+        AwardConditions: {
+            citizenships: string[];
+            /** Format: int32 */
+            minAge: null | number | string;
+            /** Format: int32 */
+            maxAge: null | number | string;
+            /** Format: double */
+            minimumGrade: null | number | string;
+            gradeScale: null | string;
+            /** Format: int32 */
+            workMonths: null | number | string;
+            wording: string;
+            complete: boolean;
+        };
+        AwardDetails: {
+            title: string;
+            /** Format: int32 */
+            cycle: number | string;
+            provider: components["schemas"]["AwardProvider"];
+            funding: string;
+            benefits: components["schemas"]["AwardBenefit"][];
+            /** Format: int32 */
+            quota: null | number | string;
+            conditions: components["schemas"]["AwardConditions"];
+            call: components["schemas"]["AwardCall"];
+            programmes: string[];
+            applicationUrl: string;
+            source: components["schemas"]["Evidence"];
+        };
+        AwardPage: {
+            items: components["schemas"]["AwardView"][];
+            /** Format: int32 */
+            total: number | string;
+            /** Format: int32 */
+            page: number | string;
+        };
+        AwardProvider: {
+            name: string;
+            website: string;
+            profile: string;
+        };
+        AwardView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            details: components["schemas"]["AwardDetails"];
+        };
+        AwardWrite: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            details: components["schemas"]["AwardDetails"];
         };
         BulkReviewInput: {
             items: components["schemas"]["BulkReviewItem"][];
@@ -4326,6 +4576,37 @@ export interface components {
             programmeId: null | string;
             /** Format: int32 */
             programmeRevision: null | number | string;
+        };
+        FundingAnswers: {
+            citizenship: null | string;
+            /** Format: int32 */
+            age: null | number | string;
+            /** Format: double */
+            grade: null | number | string;
+            gradeScale: null | string;
+            /** Format: int32 */
+            workMonths: null | number | string;
+        };
+        FundingDecision: {
+            status: string;
+            failed: string[];
+            review: string[];
+        };
+        FundingRequest: {
+            answers: components["schemas"]["FundingAnswers"];
+            query: null | string;
+            provider: null | string;
+            /** Format: int32 */
+            page: number | string;
+        };
+        FundingResult: {
+            award: components["schemas"]["AwardView"];
+            decision: components["schemas"]["FundingDecision"];
+        };
+        FundingResults: {
+            items: components["schemas"]["FundingResult"][];
+            /** Format: int32 */
+            total: number | string;
         };
         GradeBoundary: {
             /** Format: double */

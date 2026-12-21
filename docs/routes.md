@@ -228,3 +228,12 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /me/saved | Device comparison open to guests. Students merge, annotate, group and remove favourites, reopen or delete searches, and create or revoke links. | GET, PUT /v1/admissions/saved, POST /v1/admissions/saved/merge, GET and POST /v1/admissions/saved/links, DELETE /v1/admissions/saved/links/{token} |
 | /compare#token | Public read-only view via fragment. Displays live public records for a fixed selection. Unknown, expired and revoked tokens return the same unavailable state. | POST /v1/admissions/comparisons/read, published details and programme evidence |
 | /admin/directory/countries | Existing directory permissions and review apply to optional scoped student work wording backed by destination evidence. | Existing PUT /v1/catalogue/admin/destinations/{code} |
+
+## 22 · Scholarships and funding
+
+| Page | Access and behavior | API |
+| --- | --- | --- |
+| /scholarships | Public award search and provider profiles via the provider filter. Free matching sends optional answers in a request body and displays reasons, review states and source dates. | GET /v1/admissions/scholarships and POST /v1/admissions/scholarships/match |
+| /scholarships/[id] | Published award, component coverage and basis, provider, verified source, deadline certainty, programme links and official application. Device bookmarks can be explicitly merged into an account. | GET /v1/admissions/scholarships/{id}, existing programme details and shortlist operations |
+| /me/saved and /compare | Bookmarked scholarship labels, coverage and deadlines follow public award availability. Notes remain private. | Existing shortlist and comparison endpoints plus public award lookup |
+| /admin/admissions/scholarships | Admissions staff list, search, create and edit drafts, link published programmes and inspect reviewed evidence. Reviewer, administrator or owner privileges required to publish, archive and restore. | GET and POST /v1/admissions/admin/scholarships, existing programme and evidence endpoints |

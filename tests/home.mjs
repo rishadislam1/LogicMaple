@@ -1,3 +1,4 @@
+import { scholarships } from './scholarships.mjs'
 import { shortlists } from './shortlists.mjs'
 import { grades } from './grades.mjs'
 import assert from 'node:assert/strict'
@@ -812,6 +813,7 @@ async function jobMonitor() {
 }
 
 try {
+  await scholarships(browser, base, audit, noOverflow)
   await shortlists(browser, base, audit, noOverflow)
   await grades(browser, base, audit, noOverflow)
   await ssr()
