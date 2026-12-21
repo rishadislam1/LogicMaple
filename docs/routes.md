@@ -245,3 +245,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /deadlines | Public agenda, monthly actions, print or save PDF, filters by tab, country, month and q. Event and country ICS downloads. | GET /v1/admissions/deadlines and /v1/admissions/deadlines/export.ics with id or country |
 | /deadlines?tab=tracked | Signed-in account, track, remove, acknowledge corrections, create, rotate or revoke a subscription. | POST /v1/admissions/deadlines/{id}/track with sequence (zero removes), POST /v1/admissions/deadlines/subscription with revoke, GET /v1/admissions/deadlines/private.ics with bearer token |
 | /admin/admissions/deadlines | Reviewer, administrator or owner. Publish, revise, cancel or reinstate an application round. | GET /v1/admissions/admin/access and POST /v1/admissions/admin/deadlines |
+
+## 24 · Costs and country guides
+
+| Route | Audience and behavior | API |
+| --- | --- | --- |
+| /tools/costs | Free guest or member estimate, one input currency and optional direct or inverse comparison. No saved applicant amounts. | POST /v1/admissions/budget |
+| /countries/[code]/guide | Public English or Bangla guide, available-language fallback, review warning, nationality exceptions and official links. Linked from country details. | GET /v1/admissions/guides?country=code |
+| /admin/admissions/costs | Reviewer, administrator or owner publishes, revises, archives, restores and imports permission-confirmed FX batches. | GET /v1/admissions/admin/access, GET and POST /v1/admissions/admin/guides, POST /v1/admissions/admin/rates |

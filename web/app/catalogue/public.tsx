@@ -109,6 +109,8 @@ function CountryDetails({ item, bn }: { item: Destination; bn: boolean }) {
   const facts = item.facts!
   const t = (en: string, local: string) => bn ? local : en
   return <div className="cat-details">
+    <div className="cat-nav"><a href={'/countries/'+item.code+'/guide'}>{t('Study guide','পড়াশোনার নির্দেশিকা')}</a>
+      <a href="/tools/costs">{t('Budget calculator','বাজেট হিসাব')}</a></div>
     <dl><dt>{t('Territory', 'অঞ্চল')}</dt><dd>{facts.territory} ({item.territoryCode})</dd>
       <dt>{t('Recognition authority', 'স্বীকৃতি কর্তৃপক্ষ')}</dt><dd>{facts.recognitionAuthority}</dd>
       <dt>{t('Region', 'ভৌগোলিক অঞ্চল')}</dt><dd>{facts.region}</dd></dl>

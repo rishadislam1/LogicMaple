@@ -2565,6 +2565,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admissions/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BudgetInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudyBudget"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/guides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    country: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuidePage"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admissions/admin/programmes/{id}/simulate": {
         parameters: {
             query?: never;
@@ -2796,6 +2872,103 @@ export interface paths {
                     };
                     content: {
                         "application/json": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/guides": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["GuidePage"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["GuideRevision"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number | string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/admin/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RateImport"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number | string;
                     };
                 };
             };
@@ -4292,6 +4465,27 @@ export interface components {
             action: string;
             details: components["schemas"]["AwardDetails"];
         };
+        BudgetInput: {
+            /** Format: int32 */
+            months: number | string;
+            currency: string;
+            target: string;
+            lines: components["schemas"]["CostLine"][];
+        };
+        BudgetPeriod: {
+            /** Format: double */
+            expenses: number | string;
+            /** Format: double */
+            scholarship: number | string;
+            /** Format: double */
+            net: number | string;
+            /** Format: double */
+            refundable: number | string;
+            /** Format: double */
+            cashNeeded: number | string;
+            /** Format: double */
+            proof: null | number | string;
+        };
         BulkReviewInput: {
             items: components["schemas"]["BulkReviewItem"][];
             note: string;
@@ -4409,6 +4603,12 @@ export interface components {
             /** Format: date */
             reviewBy: null | string;
             canSchedule: boolean;
+        };
+        CostLine: {
+            kind: string;
+            /** Format: double */
+            amount: number | string;
+            period: string;
         };
         CountryConnector: {
             /** Format: int32 */
@@ -4877,6 +5077,17 @@ export interface components {
             /** Format: int32 */
             total: number | string;
         };
+        FxQuote: {
+            base: string;
+            counter: string;
+            /** Format: double */
+            rate: number | string;
+            /** Format: date-time */
+            observed: string;
+            /** Format: uri */
+            source: string;
+            licence: string;
+        };
         GradeBoundary: {
             /** Format: double */
             threshold: number | string;
@@ -4933,6 +5144,22 @@ export interface components {
             /** Format: int32 */
             revision: number | string;
             scale: components["schemas"]["GradeScale"];
+            archived: boolean;
+        };
+        GuideException: {
+            nationality: string;
+            note: string;
+            /** Format: uri */
+            source: string;
+        };
+        GuidePage: {
+            entry: components["schemas"]["GuideRevision"];
+            outdated: boolean;
+        };
+        GuideRevision: {
+            guide: components["schemas"]["StudyGuide"];
+            /** Format: int32 */
+            revision: number | string;
             archived: boolean;
         };
         IdentityEvidence: {
@@ -5244,6 +5471,10 @@ export interface components {
         };
         QualityResolution: {
             note: string;
+        };
+        RateImport: {
+            quotes: components["schemas"]["FxQuote"][];
+            permitted: boolean;
         };
         ReadComparison: {
             /** Format: uuid */
@@ -5566,6 +5797,38 @@ export interface components {
         Staged: {
             reviews: string[];
             replay: boolean;
+        };
+        StudyBudget: {
+            firstYear: components["schemas"]["BudgetPeriod"];
+            degree: components["schemas"]["BudgetPeriod"];
+            currency: string;
+            fxStatus: string;
+            quote: null | components["schemas"]["FxQuote"];
+            convertedFirst: null | components["schemas"]["BudgetPeriod"];
+            convertedDegree: null | components["schemas"]["BudgetPeriod"];
+        };
+        StudyGuide: {
+            country: string;
+            language: string;
+            /** Format: int32 */
+            cycle: number | string;
+            scope: string;
+            costs: string;
+            documents: string;
+            routes: string;
+            housing: string;
+            work: string;
+            postStudy: string;
+            family: string;
+            /** Format: uri */
+            visa: string;
+            /** Format: uri */
+            source: string;
+            /** Format: date */
+            checkedOn: string;
+            /** Format: date */
+            reviewBy: string;
+            exceptions: components["schemas"]["GuideException"][];
         };
         Subscription: {
             token: null | string;

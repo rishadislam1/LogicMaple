@@ -2445,6 +2445,67 @@
         }
       }
     },
+    "/v1/admissions/budget": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyBudget"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/guides": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidePage"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/admissions/admin/programmes/{id}/simulate": {
       "post": {
         "tags": [
@@ -2690,6 +2751,94 @@
                 "schema": {
                   "type": "string",
                   "format": "uuid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/admin/guides": {
+      "get": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidePage"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuideRevision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admissions/admin/rates": {
+      "post": {
+        "tags": [
+          "Programme catalogue"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RateImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)$",
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "format": "int32"
                 }
               }
             }
@@ -4777,6 +4926,99 @@
           }
         }
       },
+      "BudgetInput": {
+        "required": [
+          "months",
+          "currency",
+          "target",
+          "lines"
+        ],
+        "type": "object",
+        "properties": {
+          "months": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CostLine"
+            }
+          }
+        }
+      },
+      "BudgetPeriod": {
+        "required": [
+          "expenses",
+          "scholarship",
+          "net",
+          "refundable",
+          "cashNeeded",
+          "proof"
+        ],
+        "type": "object",
+        "properties": {
+          "expenses": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "scholarship": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "net": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "refundable": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "cashNeeded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "proof": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
       "BulkReviewInput": {
         "required": [
           "items",
@@ -5240,6 +5482,30 @@
           },
           "canSchedule": {
             "type": "boolean"
+          }
+        }
+      },
+      "CostLine": {
+        "required": [
+          "kind",
+          "amount",
+          "period"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "period": {
+            "type": "string"
           }
         }
       },
@@ -7211,6 +7477,44 @@
           }
         }
       },
+      "FxQuote": {
+        "required": [
+          "base",
+          "counter",
+          "rate",
+          "observed",
+          "source",
+          "licence"
+        ],
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "counter": {
+            "type": "string"
+          },
+          "rate": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "observed": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "licence": {
+            "type": "string"
+          }
+        }
+      },
       "GradeBoundary": {
         "required": [
           "threshold",
@@ -7451,6 +7755,65 @@
           },
           "scale": {
             "$ref": "#/components/schemas/GradeScale"
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GuideException": {
+        "required": [
+          "nationality",
+          "note",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "nationality": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "GuidePage": {
+        "required": [
+          "entry",
+          "outdated"
+        ],
+        "type": "object",
+        "properties": {
+          "entry": {
+            "$ref": "#/components/schemas/GuideRevision"
+          },
+          "outdated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GuideRevision": {
+        "required": [
+          "guide",
+          "revision",
+          "archived"
+        ],
+        "type": "object",
+        "properties": {
+          "guide": {
+            "$ref": "#/components/schemas/StudyGuide"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           },
           "archived": {
             "type": "boolean"
@@ -8731,6 +9094,24 @@
         "properties": {
           "note": {
             "type": "string"
+          }
+        }
+      },
+      "RateImport": {
+        "required": [
+          "quotes",
+          "permitted"
+        ],
+        "type": "object",
+        "properties": {
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FxQuote"
+            }
+          },
+          "permitted": {
+            "type": "boolean"
           }
         }
       },
@@ -10072,6 +10453,145 @@
           },
           "replay": {
             "type": "boolean"
+          }
+        }
+      },
+      "StudyBudget": {
+        "required": [
+          "firstYear",
+          "degree",
+          "currency",
+          "fxStatus",
+          "quote",
+          "convertedFirst",
+          "convertedDegree"
+        ],
+        "type": "object",
+        "properties": {
+          "firstYear": {
+            "$ref": "#/components/schemas/BudgetPeriod"
+          },
+          "degree": {
+            "$ref": "#/components/schemas/BudgetPeriod"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "fxStatus": {
+            "type": "string"
+          },
+          "quote": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/FxQuote"
+              }
+            ]
+          },
+          "convertedFirst": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BudgetPeriod"
+              }
+            ]
+          },
+          "convertedDegree": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/BudgetPeriod"
+              }
+            ]
+          }
+        }
+      },
+      "StudyGuide": {
+        "required": [
+          "country",
+          "language",
+          "cycle",
+          "scope",
+          "costs",
+          "documents",
+          "routes",
+          "housing",
+          "work",
+          "postStudy",
+          "family",
+          "visa",
+          "source",
+          "checkedOn",
+          "reviewBy",
+          "exceptions"
+        ],
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "cycle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "costs": {
+            "type": "string"
+          },
+          "documents": {
+            "type": "string"
+          },
+          "routes": {
+            "type": "string"
+          },
+          "housing": {
+            "type": "string"
+          },
+          "work": {
+            "type": "string"
+          },
+          "postStudy": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "visa": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checkedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "reviewBy": {
+            "type": "string",
+            "format": "date"
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuideException"
+            }
           }
         }
       },
