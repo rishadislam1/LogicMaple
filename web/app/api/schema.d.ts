@@ -4280,6 +4280,101 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/reading": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReadingState"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReadingChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReadingState"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/reading/offline/{page}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    page: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/tutorials": {
         parameters: {
             query?: never;
@@ -6185,6 +6280,50 @@ export interface components {
         ReadComparison: {
             /** Format: uuid */
             token: string;
+        };
+        ReadingChange: {
+            /** Format: uuid */
+            owner: string;
+            /** Format: int32 */
+            expected: number | string;
+            action: string;
+            item: null | components["schemas"]["ReadingItem"];
+            /** Format: int32 */
+            goal: null | number | string;
+        };
+        ReadingItem: {
+            path: string;
+            title: string;
+            /** Format: int32 */
+            percent: number | string;
+            collection: string;
+            marks: components["schemas"]["ReadingMark"][];
+        };
+        ReadingLibrary: {
+            /** Format: int32 */
+            goal: number | string;
+            history: components["schemas"]["ReadingVisit"][];
+        };
+        ReadingMark: {
+            /** Format: uuid */
+            id: string;
+            quote: string;
+            before: string;
+            after: string;
+            colour: string;
+            note: string;
+        };
+        ReadingState: {
+            /** Format: uuid */
+            owner: string;
+            /** Format: int32 */
+            revision: number | string;
+            library: components["schemas"]["ReadingLibrary"];
+        };
+        ReadingVisit: {
+            item: components["schemas"]["ReadingItem"];
+            /** Format: date-time */
+            at: string;
         };
         Reauthenticate: {
             password: string;

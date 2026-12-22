@@ -89,7 +89,7 @@ function PublicShell({ children, home, footerBrand }: { children: ReactNode; hom
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
       {footerBrand && <Brand full />}
-      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /><a href="/tutorials">{bn ? 'টিউটোরিয়াল' : 'Tutorials'}</a><a href="/articles">{bn ? 'প্রবন্ধ' : 'Articles'}</a><a href="/me/saved">{bn ? 'তালিকা' : 'Shortlists'}</a><a href="/me/settings">{bn ? 'অ্যাকাউন্ট' : 'Account'}</a></nav>
+      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /><a href="/tutorials">{bn ? 'টিউটোরিয়াল' : 'Tutorials'}</a><a href="/articles">{bn ? 'প্রবন্ধ' : 'Articles'}</a><a href="/me/reading">{bn ? 'আমার পাঠাগার' : 'My reading'}</a><a href="/me/saved">{bn ? 'তালিকা' : 'Shortlists'}</a><a href="/me/settings">{bn ? 'অ্যাকাউন্ট' : 'Account'}</a></nav>
       {preferences}
     </div></footer>
     {panel && <Panel key={panel} title={titles[panel]} close={close} drawer={panel === 'menu'}>

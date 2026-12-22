@@ -1,5 +1,6 @@
 'use client'
 
+import {forgetReading} from './me/reading/session'
 import { createSlice, type Middleware, type PayloadAction } from '@reduxjs/toolkit'
 import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react'
 import type { HubConnection } from '@microsoft/signalr'
@@ -255,6 +256,7 @@ export const realtimeMiddleware: Middleware = store => {
       close('jobs')
     } else if (live.endpoints.notices.matchRejected(action) && action.payload === 'session') {
       clearHint()
+      forgetReading()
       for (const hub of [...wanted]) close(hub)
     }
     return result

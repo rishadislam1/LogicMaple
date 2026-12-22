@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useState} from 'react'
+import {Notes} from '../me/reading/notes'
 import {Folio} from '../reader/folio'
 import {useSettings} from '../store'
 import {api} from '../eligibility/client'
@@ -79,7 +80,7 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
     {!current?<article><h2>{t('Learning path','শেখার পথ')}</h2>
       {parts.map(p=>p.chapters.map(c=><p key={c.id}>{c.title} · {c.pages.length} {t('pages','পাতা')}</p>))}
       {pages.length>0&&link(pages[0],t('Start reading →','পড়া শুরু →'))}</article>:
-      <article><Folio key={current.id} title={current.title} page={index+1} total={pages.length}
+      <article><Folio personal={base?<Notes title={current.title}/>:null} key={current.id} title={current.title} page={index+1} total={pages.length}
         previous={base&&index>0?{allowed:true,href:base+'/'+pages[index-1].id}:undefined}
         next={base&&pages[index+1]?{allowed:true,href:base+'/'+pages[index+1].id}:undefined}
         end={base?(!pages[index+1]&&finishButton):<>{index>0&&link(pages[index-1],t('← Previous','← আগের'))}

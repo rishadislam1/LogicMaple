@@ -4003,6 +4003,82 @@
         }
       }
     },
+    "/v1/me/reading": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadingState"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadingChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadingState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/reading/offline/{page}": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/tutorials": {
       "get": {
         "tags": [
@@ -10374,6 +10450,183 @@
           "token": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "ReadingChange": {
+        "required": [
+          "owner",
+          "expected",
+          "action",
+          "item",
+          "goal"
+        ],
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          },
+          "item": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ReadingItem"
+              }
+            ]
+          },
+          "goal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ReadingItem": {
+        "required": [
+          "path",
+          "title",
+          "percent",
+          "collection",
+          "marks"
+        ],
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "percent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "collection": {
+            "type": "string"
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadingMark"
+            }
+          }
+        }
+      },
+      "ReadingLibrary": {
+        "required": [
+          "goal",
+          "history"
+        ],
+        "type": "object",
+        "properties": {
+          "goal": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReadingVisit"
+            }
+          }
+        }
+      },
+      "ReadingMark": {
+        "required": [
+          "id",
+          "quote",
+          "before",
+          "after",
+          "colour",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "colour": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "ReadingState": {
+        "required": [
+          "owner",
+          "revision",
+          "library"
+        ],
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "library": {
+            "$ref": "#/components/schemas/ReadingLibrary"
+          }
+        }
+      },
+      "ReadingVisit": {
+        "required": [
+          "item",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/ReadingItem"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },

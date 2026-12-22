@@ -57,7 +57,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S18 | `/me/saved`, `/me/saved/{folders,comparisons,shares,notes,searches,scholarships,alerts}` | folders, comparisons, shared links, notes, saved searches, scholarships and alerts | Owner | saved | list | 21,22,38 | planned |
 | S19 | `/me/applications?view=board`, `/me/applications?view=list`, `/me/applications/[id]/{overview,timeline,tasks,offers,visa,documents,transcript,calendar}` | board, list, detail, timeline, tasks, offers, visa, documents, transcript review and calendar | Owner | applications | tabs | 25 | planned |
 | S20 | `/me/tools`, `/me/tools/{drafts,history,interviews,roadmap,exports}` | drafts, assistant history, exercise interviews, roadmap and exports | Owner and AI consent | assistant | list | 39 | planned |
-| S21 | `/me/reading`, `/me/reading/{saved,progress,bookmarks,highlights,annotations,goals}` | saved content, progress, bookmarks, highlights, annotations and goals | Owner | reading | reader | 29 | planned |
+| S21 | /me/reading | Recent, saved, annotated and completed views, bookmarks, progress, goals and export | Owner | reading | reader | 29 | verified locally |
 | S22 | `/me/videos`, `/me/videos/{subscriptions,playlists,later,reactions,notes,history}` | subscriptions to channels, playlists, watch later, reactions, notes and history | Owner | media | list | 30 | planned |
 | S23 | `/me/learning`, `/me/learning/[course]/{curriculum,lesson/[id],questions,quiz/[id],attempts,assignments,grades,certificate,feedback}` | purchased courses, curriculum, lesson, Q&A, quiz, attempts, assignment, grades, certificate and feedback | Enrolled owner | learning | reader | 35,36,37 | planned |
 | S24 | `/me/orders`, `/me/orders/[id]/{details,invoice,payment,refund}` | order detail, invoice, payment status and refund request | Order owner | orders | list | 34 | planned |
@@ -287,3 +287,11 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /articles/[language]/[slug] | Guest. Same-language published series ordered by release then slug. | GET /v1/articles/read/{language}/{slug} returns nullable position with adjacent slugs. |
 | /countries/[code]/guide?chapter=[key] | Guest. Full guide remains at the URL without a chapter. | GET /v1/admissions/guides |
 | Shared Folio text lesson component | The host supplies authorized HTML and allowed adjacent links. Locked targets have no link or prefetch. | No new lesson route or entitlement service. |
+
+## 29 · Personal reading library
+
+| Interface | Access and operation | API |
+|---|---|---|
+| /me/reading | Owner only. Recent pages, resume, saved collections, annotated and completed filters, cumulative page goal, JSON export, delete and clear. | GET and POST /v1/me/reading |
+| Public tutorial pages, articles and country guide chapters | Reading stays free. Signed-in readers can record progress and attach coloured highlights and private notes to selected text. | POST /v1/me/reading with CSRF, authenticated owner and expected revision |
+| Offline text download for the unchanged original CSV tutorial | Authenticated, public seed text only. No service worker or cached private library. | GET /v1/me/reading/offline/{page} |

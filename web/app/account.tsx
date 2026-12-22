@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
+import {forgetReading} from './me/reading/session'
 import { realtime } from './realtime'
 import { change } from './admin/actions'
 import { ShieldCheck } from 'lucide-react'
@@ -78,7 +79,10 @@ export default function Account({ action }: { action: string }) {
         : await api.POST('/v1/auth/login',{ headers, body:{ email,password,code,recovery:mode === 'recovery' } })
       if (!data) throw Error()
       // Dispose live sockets before leaving; the server also closes them when the session is deleted.
-      if (mode === 'logout') dispatch(realtime.actions.stop())
+      if (mode === 'logout') {
+        forgetReading()
+        dispatch(realtime.actions.stop())
+      }
       if (data.status === 'invalid') {
         say(t('Check your details and try again. Expired codes must be replaced.','তথ্য যাচাই করুন। মেয়াদ শেষ হলে নতুন কোড নিন।'))
       } else if (mode === 'setup') setSetup(data)

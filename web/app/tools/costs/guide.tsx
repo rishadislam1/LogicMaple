@@ -7,6 +7,7 @@ import {useSettings} from '../../store'
 import '../../catalogue/catalogue.css'
 import './costs.css'
 
+import {Notes} from '../../me/reading/notes'
 import {Folio} from '../../reader/folio'
 import {chapters} from './chapters'
 export function Guide({country,initial,chapter}:{country:string;initial?:components['schemas']['GuidePage'][];chapter?:string}){
@@ -42,7 +43,7 @@ export function Guide({country,initial,chapter}:{country:string;initial?:compone
         <div className="cat-nav"><a href={g.source} rel="noreferrer">{t('Official source','সরকারি উৎস')}</a>
           <a href={g.visa} rel="noreferrer">{t('Official visa information','সরকারি ভিসা তথ্য')}</a></div>
         {index<0?<a href={url(0)}>{t('Read chapter by chapter','অধ্যায় ধরে পড়ুন')}</a>:<a href={'/countries/'+country+'/guide'}>{t('Full guide','পুরো নির্দেশিকা')}</a>}
-        {index>=0?<Folio key={chapter} title={entries[index][1][bn?1:0]} page={index+1} total={entries.length}
+        {index>=0?<Folio personal={<Notes title={country+' · '+entries[index][1][bn?1:0]}/>} key={chapter} title={entries[index][1][bn?1:0]} page={index+1} total={entries.length}
           previous={edge(index-1)} next={edge(index+1)}>
           <article><h2>{entries[index][1][bn?1:0]}</h2><p lang={g.language}>{g[entries[index][0] as keyof typeof chapters]}</p></article>
         </Folio>:entries.map(([key,label])=><article key={key}><h2>{label[bn?1:0]}</h2>

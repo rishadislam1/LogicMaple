@@ -5,7 +5,7 @@ import {useSettings} from '../store'
 import './folio.css'
 
 type Edge={allowed:true;href:string}|{allowed:false}
-type Props={title:string;page:number;total:number;previous?:Edge;next?:Edge;children:ReactNode;end?:ReactNode}
+type Props={title:string;page:number;total:number;previous?:Edge;next?:Edge;children:ReactNode;end?:ReactNode;personal?:ReactNode}
 const defaults={theme:'auto',font:'serif',spacing:'normal',motion:true,focus:false}
 const preference='lm-reading-v1'
 const interactive='input,select,textarea,button,a,summary,form,[contenteditable],audio,video,[role="slider"]'
@@ -27,7 +27,7 @@ function permitted(edge?:Edge){
   return edge?.allowed&&/^\/(?!\/)/.test(edge.href)&&!edge.href.includes('\\')?edge.href:undefined
 }
 
-export function Folio({title,page,total,previous,next,children,end}:Props){
+export function Folio({title,page,total,previous,next,children,end,personal}:Props){
   const bn=useSettings().language==='bn'
   const t=(en:string,local:string)=>bn?local:en
   const router=useRouter()
@@ -196,6 +196,7 @@ export function Folio({title,page,total,previous,next,children,end}:Props){
       {prev&&<a data-turn="-1" href={prev}>{t('← Previous','← আগের')}</a>}
       {following?<a data-turn="1" href={following}>{t('Next →','পরবর্তী →')}</a>:next&&!next.allowed?<span>{t('Locked lesson','লক করা পাঠ')}</span>:end}
     </nav>
+    {personal}
     <div className="folio-layer" aria-hidden="true" ref={layer}/>
   </section>
 }

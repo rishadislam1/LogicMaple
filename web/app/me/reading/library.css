@@ -1,0 +1,23 @@
+::highlight(lm-gold),.personal mark[data-colour=gold]{background:#ffda72;color:#080F1B}
+::highlight(lm-blue),.personal mark[data-colour=blue]{background:#80cdf3;color:#080F1B}
+::highlight(lm-coral),.personal mark[data-colour=coral]{background:#ff9c85;color:#080F1B}
+.personal{color:var(--lm-text);overflow-wrap:anywhere;line-height:1.6;min-width:0}
+.shelf{width:min(940px,94%);margin:2rem auto}
+.shelf header{background:#080F1B;border-top:5px solid #FF4C2B;color:white;border-radius:14px;padding:clamp(1rem,4vw,3rem)}
+.shelf header p{color:white}
+.personal.shelf header a{color:#68c7ef}
+.shelf h1{font-size:clamp(2rem,4vw,3.5rem);margin:.5em 0}
+.shelf article,.personal fieldset,.personal footer{margin:1rem 0;padding:1rem;background:var(--lm-surface);border-radius:12px;border:1px solid #329dd285;min-width:0}
+.personal :is(form,nav){display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;margin-block:1rem}
+.personal :is(select,textarea,input,button){color:var(--lm-text);background:var(--lm-surface);font:inherit;border:1px solid #65839b;border-radius:.5rem;padding:.55rem;max-width:100%;min-width:0}
+.personal :is(input,textarea,select){display:block;margin-block:.35rem}
+.personal :is(textarea,input[type=range]){width:100%}
+.personal button{margin:.2rem .3rem .2rem 0;font-weight:700}
+.personal button[aria-pressed=true],.personal button:hover{background:#329DD2;color:#080F1B}
+.personal a{color:var(--lm-link);text-decoration:underline}
+.personal pre{white-space:pre-wrap}
+.personal blockquote{margin:1rem 0;padding-inline-start:.75rem;border-inline-start:3px solid #FF4C2B}
+.personal.notes{margin-block:1.5rem;font:1rem/1.5 var(--body,sans-serif)}
+.personal.notes legend{font-weight:700}
+.personal.notes fieldset{padding:clamp(.45rem,1.5vw,1rem)}
+@media print{.personal.notes{display:none!important}}
