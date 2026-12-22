@@ -6,6 +6,7 @@ import {api,eligibilityHeaders} from '../eligibility/client'
 import {onForget} from '../me/reading/session'
 import type {Schema} from '../articles/model'
 import {Source} from './source'
+import {OwnedPlayer} from '../media/player/player'
 import './hub.css'
 
 type Clip=Schema['HubVideo']
@@ -16,7 +17,8 @@ const path=(type:string,v:string)=>'/videos/'+type+'/'+encodeURIComponent(v)
 const stamp=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 const autoKey='lm-hub-autoplay'
 
-export function Hub({initial,view,value='',query='',playlist='',start=0}:Props){
+export function Hub({initial,view,value='',query='',playlist='',start:offset}:Props){
+  const start=offset??0
   const bn=useSettings().language==='bn'
   const t=(en:string,local:string)=>bn?local:en
   const [catalogue,show]=useState(initial)
@@ -129,7 +131,8 @@ export function Hub({initial,view,value='',query='',playlist='',start=0}:Props){
     <p role="status">{message}</p>
     {failed?<button onClick={()=>location.reload()}>{t('Unavailable. Retry','আবার চেষ্টা করুন')}</button>:!catalogue?<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>:
     view==='watch'?current?<>
-      <Source key={value} video={current} start={Math.min(start,Number(current.seconds)-1)} auto={playNow} play={started} end={ended} position={n=>elapsed.current=n}/>
+      {current.stream?<OwnedPlayer key={value} id={current.stream} hub={{start:offset,
+        auto:playNow,play:started,end:ended,position:n=>elapsed.current=n}}/>:<Source key={value} video={current} start={Math.min(start,Number(current.seconds)-1)} auto={playNow} play={started} end={ended} position={n=>elapsed.current=n}/>}
       <p><a href={path('channel',current.channel)}>{channel?.name}</a> · {current.released} · {stamp(Number(current.seconds))}</p>
       <div className="hub-tools"><button onClick={()=>{
         const url=new URL(location.href);url.searchParams.set('t',String(elapsed.current));share(url.toString())

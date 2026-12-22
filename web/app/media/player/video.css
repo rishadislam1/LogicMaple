@@ -1,0 +1,18 @@
+.lm-video{width:min(1100px,94%);margin:2rem auto;overflow-wrap:anywhere;line-height:1.6;color:var(--lm-text)}
+.lm-video h1{font-size:clamp(2rem,4vw,3rem);margin:1rem 0}
+.lm-video h2{margin:1.5rem 0 .75rem}
+.lm-video .screen{background:#080F1B;border-top:4px solid #FF4C2B;border-radius:14px;overflow:hidden}
+.lm-video video{width:100%;aspect-ratio:16/9;display:block}
+.lm-video video:focus-visible{outline:4px solid #329DD2;outline-offset:-5px}
+.lm-video .video-columns{display:grid;grid-template-columns:1.6fr 1fr;gap:1.5rem}
+.lm-video :is(section,fieldset){min-width:0;background:var(--lm-surface);padding:1rem;border:1px solid #329dd285;border-radius:12px;margin-top:1rem}
+.lm-video label{display:block;margin:.75rem 0}
+.lm-video :is(button,input,select,textarea){font:inherit;color:var(--lm-text);background:var(--lm-surface);border-radius:8px;border:1px solid #6489a0;padding:.65rem;max-width:100%;margin:.25rem}
+.lm-video :is(input:not([type=checkbox]),textarea){display:block;width:96%;min-width:0}
+.lm-video textarea{min-height:6rem}
+.lm-video button{text-align:start;white-space:normal;overflow-wrap:anywhere}
+.lm-video button:is(:hover,[aria-current=true]),.lm-video form button{color:#080F1B;background:#329DD2}
+.lm-video .controls{display:flex;align-items:center;flex-wrap:wrap}
+.lm-video ol{padding:0;list-style:none;max-height:28rem;overflow:auto}
+.lm-video ol button{width:96%}
+@media(max-width:760px){.lm-video .video-columns{grid-template-columns:1fr}}

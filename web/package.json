@@ -16,6 +16,7 @@
     "@microsoft/signalr": "10.0.11",
     "@reduxjs/toolkit": "2.16.0",
     "@tesseract.js-data/eng": "1.0.0",
+    "hls.js": "1.7.5",
     "lucide-react": "1.94.0",
     "next": "^16.0.0",
     "openapi-fetch": "0.17.0",

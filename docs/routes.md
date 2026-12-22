@@ -299,3 +299,12 @@ Guest GET /v1/videos and /v1/videos/{id}/{poster,play} expose published selectio
 | /me/reading | Owner only. Recent pages, resume, saved collections, annotated and completed filters, cumulative page goal, JSON export, delete and clear. | GET and POST /v1/me/reading |
 | Public tutorial pages, articles and country guide chapters | Reading stays free. Signed-in readers can record progress and attach coloured highlights and private notes to selected text. | POST /v1/me/reading with CSRF, authenticated owner and expected revision |
 | Offline text download for the unchanged original CSV tutorial | Authenticated, public seed text only. No service worker or cached private library. | GET /v1/me/reading/offline/{page} |
+
+## 31 · Video pipeline and accessible player
+
+| Route | Scope | API |
+|---|---|---|
+| /admin/media/video | Rights-confirmed public MP4 for editors, administrators and owners. Product managers require the product grant for paid uploads. Only the uploader with current authority may inspect, resume or retry. | POST /v1/media/video, GET or POST /v1/media/video/{id}/upload, POST /v1/media/video/{id}/retry |
+| /media/player/[id] | Ready owned video, chapters, searchable captions, poster and adaptive HLS. Guest for public media. Paid product grant or unexpired entitlement checked per request. | GET /v1/media/video/{id} and /v1/media/video/{id}/files/{file} |
+| Player notes and position | Signed-in member with current viewing permission. Revision checked on save. | GET or POST /v1/media/video/{id}/progress |
+| /admin/media/hub and /videos/watch/[id]?t=seconds | Editors choose a ready public HLS ID, existing MP4 or YouTube ID. Guests can watch rights-cleared selections. A supplied timestamp takes priority over resume. YouTube loads only after consent. | GET /v1/videos, GET or POST /v1/videos/cms and the owned playback endpoints above |

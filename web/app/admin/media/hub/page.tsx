@@ -77,13 +77,15 @@ export default function VideoEditor(){
       {field(t('Seconds','সেকেন্ড'),String(v.seconds),(c,s)=>c.videos[i].seconds=Number(s),'number')}
       {field(t('Release (UTC)','প্রকাশ (UTC)'),v.released,(c,s)=>c.videos[i].released=s,'date')}
       {field(t('Poster ID','ছবির আইডি'),v.poster,(c,s)=>c.videos[i].poster=s)}
-      {field('YouTube ID',v.youtube??'',(c,s)=>{c.videos[i].youtube=s||null;c.videos[i].asset=null})}
-      {field('MP4 ID',v.asset??'',(c,s)=>{c.videos[i].asset=s||null;c.videos[i].youtube=null})}
+      {field('YouTube ID',v.youtube??'',(c,s)=>{c.videos[i].youtube=s||null;c.videos[i].asset=null;c.videos[i].stream=null})}
+      {field('MP4 ID',v.asset??'',(c,s)=>{c.videos[i].asset=s||null;c.videos[i].youtube=null;c.videos[i].stream=null})}
+      {field(t('Public HLS video ID','সর্বজনীন HLS ভিডিও আইডি'),v.stream??'',(c,s)=>{c.videos[i].stream=s||null;c.videos[i].asset=null;c.videos[i].youtube=null})}
+      <a href="/admin/media/video" target="_blank" rel="noopener">{t('Upload owned video','নিজস্ব ভিডিও আপলোড করুন')} ↗</a>
       {flag(v.visible,c=>c.videos[i].visible=!v.visible)}
       {flag(v.rights,c=>c.videos[i].rights=!v.rights,t('Rights confirmed','স্বত্ব নিশ্চিত'))}
       {flag(v.broken,c=>c.videos[i].broken=!v.broken,t('Broken link','অকার্যকর লিংক'))}
       {order(i,c=>c.videos,!playlists.some(p=>p.videos.includes(v.id)))}</details>)}
-    <button disabled={!channels.length} onClick={()=>edit(c=>c.videos.push({id:crypto.randomUUID(),channel:channels[0].id,title:'',category:'',topic:'',seconds:1,released:new Date().toISOString().slice(0,10),poster:'',youtube:null,asset:null,visible:false,rights:false,broken:false}))}>{t('Add video','ভিডিও যোগ করুন')}</button>
+    <button disabled={!channels.length} onClick={()=>edit(c=>c.videos.push({id:crypto.randomUUID(),channel:channels[0].id,title:'',category:'',topic:'',seconds:1,released:new Date().toISOString().slice(0,10),poster:'',youtube:null,asset:null,stream:null,visible:false,rights:false,broken:false}))}>{t('Add video','ভিডিও যোগ করুন')}</button>
     <h2>{t('Playlists','প্লেলিস্ট')}</h2>
     {playlists.map((p,i)=><details key={p.id}><summary>{p.name||name}</summary>
       {field(name,p.name,(c,s)=>c.playlists[i].name=s)}

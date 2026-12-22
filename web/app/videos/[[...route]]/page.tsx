@@ -14,5 +14,5 @@ export default async function Page({params,searchParams}:Props){
   const title=view==='watch'?initial?.videos.find(x=>x.id===value)?.title:undefined
   return <><title>{(title||'Free videos')+' | LogicMaple'}</title>
     <Hub key={JSON.stringify([route,q])} initial={initial} view={view} value={value} query={String(q.q??'').slice(0,140)}
-      playlist={String(q.list??'')} start={Math.max(0,Math.floor(Number(q.t)||0))}/></>
+      playlist={String(q.list??'')} start={q.t===undefined?undefined:Math.max(0,Math.min(86400,Math.floor(Number(q.t)||0)))}/></>
 }
