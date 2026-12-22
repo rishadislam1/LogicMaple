@@ -46,7 +46,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S07 | `/deadlines`, `/deadlines/{calendar,export,packs,reminders}`, `/deadlines/[id]` | countdown list, calendar, date detail, exports, packs and reminders | Guest, owner reminders | deadlines | tabs | 23,38 | planned |
 | S08 | `/articles`, `/articles/{category,tag,author,series}/[slug]`, `/articles/[slug]`, `/articles/[slug]/print` | categories, tags, author, series, reader and print | Guest | articles | reader | 26 | planned |
 | S09 | /tutorials, /tutorials/[bookId], /tutorials/[bookId]/[pageId] | Paths, outline, chapter pages and practice | Guest | tutorials | reader | 27 | verified locally |
-| S10 | `/videos`, `/videos/search`, `/videos/{channel,category,playlist,watch}/[slug]`, `/videos/watch/[slug]/{transcript,share}` | home, search, channel, category, playlist, watch, transcript and share | Guest | videos | reader | 30 | planned |
+| S10 | `/videos`, `/videos/search?q=`, `/videos/{category,topic,channel,playlist}[/key]`, `/videos/watch/[id]?list=&t=`, `/me/videos`, `/admin/media/hub` | free browse, queue, share at time, personal library and editor | Guest / member / editor | videos | reader | 30 | verified locally |
 | S11 | `/courses`, `/courses/{subject,instructor,bundle}/[slug]`, `/courses/[slug]`, `/courses/[slug]/{reviews,preview}`, `/courses/wishlist` | shop, subject, instructor, detail, reviews, preview, bundle and wishlist | Guest, owner wishlist | courses | filters | 32 | planned |
 | S12 | `/cart`, `/checkout`, `/checkout/{sign-in,billing,return,pending,success,failed,cancelled}` | review, authentication, billing, provider return, pending, success, failed and cancelled | Own cart, signed-in buyer at payment | checkout | form | 33,34 | planned |
 | S13 | `/certificates/verify/[code]` | valid, revoked and unknown | Guest verification code only | certificates | form | 36 | planned |
@@ -287,6 +287,10 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /articles/[language]/[slug] | Guest. Same-language published series ordered by release then slug. | GET /v1/articles/read/{language}/{slug} returns nullable position with adjacent slugs. |
 | /countries/[code]/guide?chapter=[key] | Guest. Full guide remains at the URL without a chapter. | GET /v1/admissions/guides |
 | Shared Folio text lesson component | The host supplies authorized HTML and allowed adjacent links. Locked targets have no link or prefetch. | No new lesson route or entitlement service. |
+
+## 30 · Free video hub
+
+Guest GET /v1/videos and /v1/videos/{id}/{poster,play} expose published selections and ready public assets. Channel, playlist and watch keys are UUIDs. Categories and topics use encoded labels. Sharing uses seconds in the watch URL. Members GET/POST /v1/videos/me and POST /v1/videos/me/reports. Editors, administrators and owners GET/POST /v1/videos/cms with revision checks. No public upload. History and autoplay default off.
 
 ## 29 · Personal reading library
 

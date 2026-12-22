@@ -1,0 +1,27 @@
+.hub30{width:min(1160px,94%);margin:2rem auto 5rem;color:var(--lm-text);overflow-wrap:anywhere}
+.hub30 :is(nav,header,form,.hub-tools){display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.hub30 header{justify-content:space-between}
+.hub30 nav{background:#080F1B;padding:1rem;border-radius:14px;gap:1.25rem}
+.hub30 nav a{color:white;text-decoration:none;border-bottom:3px solid transparent;padding:.4rem 0}
+.hub30 nav a:is(:hover,[aria-current]){border-color:#FF4C2B}
+.hub30 :is(button,input:not([type=checkbox]),select){font:inherit;min-height:44px;min-width:0;max-width:100%;color:inherit;background:var(--lm-surface);border:1px solid currentColor;padding:.5rem .8rem;border-radius:9px}
+.hub30 button{cursor:pointer}
+.hub30 button:is(:hover,[aria-pressed=true]),.hub30 header button{background:#329DD2;color:#080F1B}
+.hub30 button:disabled{cursor:wait;opacity:.65}
+.hub30 label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.45rem;max-width:100%}
+.hub30 input[type=checkbox]{width:20px;height:20px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:2rem 1.3rem}
+.hub-grid article{display:grid;align-content:start;gap:.45rem;min-width:0}
+.hub-grid strong{display:block;color:var(--lm-text);font-size:1.2rem;margin-top:.65rem}
+.hub-grid time{font-size:.9rem;color:var(--lm-muted)}
+.hub-thumb{position:relative}
+.hub-thumb span{position:absolute;bottom:8px;right:8px;background:#080F1B;color:white;padding:.2rem .5rem;border-radius:5px;font-variant-numeric:tabular-nums}
+.hub30 :is(img,video,iframe){width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;border-radius:12px;background:#080F1B}
+.hub30 .tube{background:#080F1B;color:white;text-align:center;padding:1rem;border-radius:12px}
+.hub30 .tube a{color:white;display:block;margin:.75rem}
+.hub30 .tube button{background:#329DD2;color:#080F1B}
+.hub30 details{border-block-start:1px solid var(--lm-muted);padding:1rem 0}
+.hub30 summary{cursor:pointer;font-weight:bold}
+.hub30 [role=alert]{border-inline-start:4px solid #FF4C2B;padding:1rem}
+.hub30 form{min-width:0;max-width:100%}
+.hub30 input[readonly]{width:100%}

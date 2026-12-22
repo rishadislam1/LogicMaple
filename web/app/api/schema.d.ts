@@ -4280,6 +4280,232 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/videos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubCatalogue"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/videos/{id}/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    kind: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/videos/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubPersonal"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HubAction"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubPersonal"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/videos/me/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReportVideo"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubReport"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/videos/cms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubWorkspace"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HubEdition"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HubEdition"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/reading": {
         parameters: {
             query?: never;
@@ -5893,6 +6119,85 @@ export interface components {
             revision: number | string;
             archived: boolean;
         };
+        HubAction: {
+            /** Format: int32 */
+            expected: number | string;
+            action: string;
+            /** Format: uuid */
+            target: string;
+        };
+        HubCatalogue: {
+            channels: components["schemas"]["HubChannel"][];
+            videos: components["schemas"]["HubVideo"][];
+            playlists: components["schemas"]["HubPlaylist"][];
+        };
+        HubChannel: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            visible: boolean;
+        };
+        HubEdition: {
+            /** Format: int32 */
+            revision: number | string;
+            catalogue: components["schemas"]["HubCatalogue"];
+        };
+        HubPersonal: {
+            /** Format: int32 */
+            revision: number | string;
+            preferences: components["schemas"]["HubPreferences"];
+        };
+        HubPlaylist: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            visible: boolean;
+            videos: string[];
+        };
+        HubPreferences: {
+            historyEnabled: boolean;
+            history: string[];
+            later: string[];
+            following: string[];
+            reactions: components["schemas"]["HubReaction"][];
+        };
+        HubReaction: {
+            /** Format: uuid */
+            video: string;
+            value: string;
+        };
+        HubReport: {
+            /** Format: uuid */
+            video: string;
+            reason: string;
+            /** Format: date-time */
+            created: string;
+        };
+        HubVideo: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            channel: string;
+            title: string;
+            category: string;
+            topic: string;
+            /** Format: int32 */
+            seconds: number | string;
+            /** Format: date */
+            released: string;
+            /** Format: uuid */
+            poster: string;
+            /** Format: uuid */
+            asset: null | string;
+            youtube: null | string;
+            visible: boolean;
+            rights: boolean;
+            broken: boolean;
+        };
+        HubWorkspace: {
+            edition: components["schemas"]["HubEdition"];
+            reports: components["schemas"]["HubReport"][];
+        };
         IdentityEvidence: {
             field: string;
             original: string;
@@ -6332,6 +6637,11 @@ export interface components {
         Registration: {
             email: string;
             password: string;
+        };
+        ReportVideo: {
+            /** Format: uuid */
+            video: string;
+            reason: string;
         };
         Reset: {
             email: string;

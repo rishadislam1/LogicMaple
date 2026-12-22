@@ -4003,6 +4003,177 @@
         }
       }
     },
+    "/v1/videos": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubCatalogue"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos/{id}/{kind}": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/videos/me": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubPersonal"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HubAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubPersonal"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos/me/reports": {
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportVideo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/videos/cms": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubWorkspace"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HubEdition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HubEdition"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/me/reading": {
       "get": {
         "tags": [
@@ -8873,6 +9044,319 @@
           }
         }
       },
+      "HubAction": {
+        "required": [
+          "expected",
+          "action",
+          "target"
+        ],
+        "type": "object",
+        "properties": {
+          "expected": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HubCatalogue": {
+        "required": [
+          "channels",
+          "videos",
+          "playlists"
+        ],
+        "type": "object",
+        "properties": {
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubChannel"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubVideo"
+            }
+          },
+          "playlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubPlaylist"
+            }
+          }
+        }
+      },
+      "HubChannel": {
+        "required": [
+          "id",
+          "name",
+          "visible"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HubEdition": {
+        "required": [
+          "revision",
+          "catalogue"
+        ],
+        "type": "object",
+        "properties": {
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "catalogue": {
+            "$ref": "#/components/schemas/HubCatalogue"
+          }
+        }
+      },
+      "HubPersonal": {
+        "required": [
+          "revision",
+          "preferences"
+        ],
+        "type": "object",
+        "properties": {
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/HubPreferences"
+          }
+        }
+      },
+      "HubPlaylist": {
+        "required": [
+          "id",
+          "name",
+          "visible",
+          "videos"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "HubPreferences": {
+        "required": [
+          "historyEnabled",
+          "history",
+          "later",
+          "following",
+          "reactions"
+        ],
+        "type": "object",
+        "properties": {
+          "historyEnabled": {
+            "type": "boolean"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "later": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "following": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubReaction"
+            }
+          }
+        }
+      },
+      "HubReaction": {
+        "required": [
+          "video",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "HubReport": {
+        "required": [
+          "video",
+          "reason",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HubVideo": {
+        "required": [
+          "id",
+          "channel",
+          "title",
+          "category",
+          "topic",
+          "seconds",
+          "released",
+          "poster",
+          "asset",
+          "youtube",
+          "visible",
+          "rights",
+          "broken"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channel": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "seconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "released": {
+            "type": "string",
+            "format": "date"
+          },
+          "poster": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "asset": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "youtube": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "rights": {
+            "type": "boolean"
+          },
+          "broken": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HubWorkspace": {
+        "required": [
+          "edition",
+          "reports"
+        ],
+        "type": "object",
+        "properties": {
+          "edition": {
+            "$ref": "#/components/schemas/HubEdition"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubReport"
+            }
+          }
+        }
+      },
       "IdentityEvidence": {
         "required": [
           "field",
@@ -10659,6 +11143,22 @@
             "type": "string"
           },
           "password": {
+            "type": "string"
+          }
+        }
+      },
+      "ReportVideo": {
+        "required": [
+          "video",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
             "type": "string"
           }
         }
