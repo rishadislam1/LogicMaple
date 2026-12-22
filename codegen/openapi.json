@@ -5114,7 +5114,8 @@
       "ArticleReader": {
         "required": [
           "edition",
-          "translations"
+          "translations",
+          "position"
         ],
         "type": "object",
         "properties": {
@@ -5126,6 +5127,16 @@
             "items": {
               "$ref": "#/components/schemas/ArticleSummary"
             }
+          },
+          "position": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SeriesPosition"
+              }
+            ]
           }
         }
       },
@@ -11216,6 +11227,45 @@
           },
           "moiConfirmed": {
             "type": "boolean"
+          }
+        }
+      },
+      "SeriesPosition": {
+        "required": [
+          "previous",
+          "next",
+          "page",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "previous": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "next": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },

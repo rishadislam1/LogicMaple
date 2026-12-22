@@ -7,23 +7,29 @@ import {useSettings} from '../../store'
 import '../../catalogue/catalogue.css'
 import './costs.css'
 
+import {Folio} from '../../reader/folio'
 import {chapters} from './chapters'
-export function Guide({country}:{country:string}){
+export function Guide({country,initial,chapter}:{country:string;initial?:components['schemas']['GuidePage'][];chapter?:string}){
   const bn=useSettings().language==='bn'
   const t=(en:string,local:string)=>bn?local:en
-  const [items,set]=useState<components['schemas']['GuidePage'][]>()
+  const [items,set]=useState<components['schemas']['GuidePage'][]|undefined>(initial)
   const [retry,load]=useState(0)
   const [failed,fail]=useState(false)
   const [nationality,filter]=useState('')
   useEffect(()=>{
+    if(initial)return
     let live=true
     api.GET('/v1/admissions/guides',{params:{query:{country}}}).then(({data})=>{
       if(live){set(data);fail(!data)}
     }).catch(()=>{if(live)fail(true)})
     return ()=>{live=false}
-  },[country,retry])
+  },[country,retry,initial])
   const page=items?.find(x=>x.entry.guide.language===(bn?'bn':'en'))??items?.[0]
   const g=page?.entry.guide
+  const entries=Object.entries(chapters)
+  const index=entries.findIndex(([key])=>key===chapter)
+  const url=(i:number)=>'/countries/'+encodeURIComponent(country)+'/guide?chapter='+entries[i][0]
+  const edge=(i:number)=>entries[i]?{allowed:true as const,href:url(i)}:undefined
   const notes=g?.exceptions.filter(x=>!nationality||x.nationality===nationality)
   return <section className="wrap catalogue costs">
     <a href="/countries">{t('Countries','দেশ')}</a>
@@ -35,7 +41,11 @@ export function Guide({country}:{country:string}){
         <p>{g.cycle} · <span lang={g.language}>{g.scope}</span> · {t('Checked','যাচাই')} {g.checkedOn} · {t('Review by','পর্যালোচনা')} {g.reviewBy}</p>
         <div className="cat-nav"><a href={g.source} rel="noreferrer">{t('Official source','সরকারি উৎস')}</a>
           <a href={g.visa} rel="noreferrer">{t('Official visa information','সরকারি ভিসা তথ্য')}</a></div>
-        {Object.entries(chapters).map(([key,label])=><article key={key}><h2>{label[bn?1:0]}</h2>
+        {index<0?<a href={url(0)}>{t('Read chapter by chapter','অধ্যায় ধরে পড়ুন')}</a>:<a href={'/countries/'+country+'/guide'}>{t('Full guide','পুরো নির্দেশিকা')}</a>}
+        {index>=0?<Folio key={chapter} title={entries[index][1][bn?1:0]} page={index+1} total={entries.length}
+          previous={edge(index-1)} next={edge(index+1)}>
+          <article><h2>{entries[index][1][bn?1:0]}</h2><p lang={g.language}>{g[entries[index][0] as keyof typeof chapters]}</p></article>
+        </Folio>:entries.map(([key,label])=><article key={key}><h2>{label[bn?1:0]}</h2>
           <p lang={g.language}>{g[key as keyof typeof chapters]}</p></article>)}
         <h2>{t('Nationality exceptions','জাতীয়তাভিত্তিক ব্যতিক্রম')}</h2>
         <label>{t('Citizenship code','নাগরিকত্বের কোড')}<input maxLength={2} value={nationality} onChange={e=>filter(e.target.value.toUpperCase())}/></label>

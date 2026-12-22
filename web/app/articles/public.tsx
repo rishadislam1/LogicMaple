@@ -4,6 +4,7 @@ import {useEffect,useState} from 'react'
 import {useSettings} from '../store'
 import {api} from '../eligibility/client'
 import {href,search,type Schema} from './model'
+import {Folio} from '../reader/folio'
 import {Reading} from './reading'
 import '../catalogue/catalogue.css'
 import './articles.css'
@@ -63,6 +64,8 @@ export function Reader({language,slug,initial}:{language:string;slug:string;init
     return ()=>{active=false}
   },[initial,language,slug])
   const a=data?.edition.content
+  const pos=data?.position
+  const edge=(slug?:string|null)=>slug?{allowed:true as const,href:href({language,slug})}:undefined
   return <section className="catalogue wrap articles">
     <title>{a?a.title+' | LogicMaple':'Articles | LogicMaple'}</title>
     {a&&data?<><meta name="description" content={a.summary}/><meta name="author" content={a.author.name}/>
@@ -73,7 +76,9 @@ export function Reader({language,slug,initial}:{language:string;slug:string;init
       {data?.translations.map(a=><a key={a.id} lang={a.language} href={href(a)}>{a.title}</a>)}
       {data&&<button onClick={()=>window.print()}>{t('Print article','প্রিন্ট')}</button>}
     </div>
-    {data?<><p>{data.edition.release?.slice(0,10)}</p><Reading content={data.edition.content}/></>:
+    {data?<><p>{data.edition.release?.slice(0,10)}</p><Folio key={slug} title={a?.series||data.edition.content.title}
+        page={Number(pos?.page??1)} total={Number(pos?.total??1)} previous={edge(pos?.previous)} next={edge(pos?.next)}>
+        <Reading content={data.edition.content}/></Folio></>:
       !status?<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>:status===404?<p>{t('Article not found','প্রবন্ধ পাওয়া যায়নি')}</p>:
       <button onClick={()=>location.reload()}>{t('Unavailable. Retry','আবার চেষ্টা করুন')}</button>}
   </section>

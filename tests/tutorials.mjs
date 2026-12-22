@@ -50,7 +50,7 @@ try{
     await page.locator('article nav a').first().click();await title(0)
     assert.equal(page.url(),bookmark)
     await text('Session 5').click();await title(5)
-    await page.locator('article input').fill('30')
+    await page.locator('article form input').fill('30')
     await page.locator('article form button').click()
     await text(bn?'সঠিক':'Correct').waitFor()
     await page.locator('article nav button').click()

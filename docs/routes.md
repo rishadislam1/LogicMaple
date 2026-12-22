@@ -278,3 +278,12 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /tutorials/[bookId] | Public outline, prerequisites, level and estimated time. | GET /v1/tutorials/{id} |
 | /tutorials/[bookId]/[pageId] | Stable public page, section, TOC search, example, glossary, exercise, worksheet, checkpoint, previous/next and final completion. | Released snapshot only. No progress account required. |
 | /admin/content/tutorials | MFA editor and publishing roles can edit, duplicate, reorder, preview and save. Reviewer, administrator or owner can publish, archive or republish. | GET /v1/tutorials/cms and /v1/tutorials/cms/{id}, POST /v1/tutorials/cms with CSRF and expected revision. |
+
+## 28 · Book reader and page turns
+
+| Route | Access and navigation | Data |
+|---|---|---|
+| /tutorials/[bookId]/[pageId] | Guest, released pages only. TOC, arrows within reader, native links, swipe and reading settings. | GET /v1/tutorials/{id} |
+| /articles/[language]/[slug] | Guest. Same-language published series ordered by release then slug. | GET /v1/articles/read/{language}/{slug} returns nullable position with adjacent slugs. |
+| /countries/[code]/guide?chapter=[key] | Guest. Full guide remains at the URL without a chapter. | GET /v1/admissions/guides |
+| Shared Folio text lesson component | The host supplies authorized HTML and allowed adjacent links. Locked targets have no link or prefetch. | No new lesson route or entitlement service. |

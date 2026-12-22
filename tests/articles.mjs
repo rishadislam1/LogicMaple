@@ -46,7 +46,7 @@ export async function articles(browser,base,audit,noOverflow){
     assert.equal(await page.locator('.reading code').textContent(),content.blocks[5].text)
     await audit(page);await noOverflow(page)
     await page.emulateMedia({media:'print'})
-    assert.equal(await page.locator('.articles button').isVisible(),false)
+    assert.equal(await page.locator('.articles button:visible').count(),0)
     await page.emulateMedia({media:'screen'})
     await page.goto(base+'/admin/content/articles')
     await page.getByText(t('Editorial access required','সম্পাদনার অনুমতি প্রয়োজন')).waitFor()

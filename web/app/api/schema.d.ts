@@ -4910,6 +4910,7 @@ export interface components {
         ArticleReader: {
             edition: components["schemas"]["Edition"];
             translations: components["schemas"]["ArticleSummary"][];
+            position: null | components["schemas"]["SeriesPosition"];
         };
         ArticleSummary: {
             /** Format: uuid */
@@ -6387,6 +6388,14 @@ export interface components {
             open: boolean;
             funded: boolean;
             moiConfirmed: boolean;
+        };
+        SeriesPosition: {
+            previous: null | string;
+            next: null | string;
+            /** Format: int32 */
+            page: number | string;
+            /** Format: int32 */
+            total: number | string;
         };
         SessionInfo: {
             /** Format: uuid */

@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useState} from 'react'
+import {Folio} from '../reader/folio'
 import {useSettings} from '../store'
 import {api} from '../eligibility/client'
 import type {Schema} from '../articles/model'
@@ -62,6 +63,7 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
   const link=(x:Schema['Lesson'],label=x.title)=>base?<a aria-current={current===x?'page':undefined} href={base+'/'+x.id}>{label}</a>:
     <button type="button" onClick={()=>{choose(x.id);finish(false);enter('');say('')}}>{label}</button>
   const matches=(x:Schema['Lesson'])=>[x.title,x.text,x.example,x.glossary,x.section,x.exercise,x.checkpoint].join(' ').toLowerCase().includes(term.trim().toLowerCase())
+  const finishButton=complete?<strong role="status">{t('Tutorial complete','পাঠ শেষ')}</strong>:<button onClick={()=>finish(true)}>{t('Finish tutorial','পাঠ শেষ করুন')}</button>
   return <section className="booklet">
     <header>{base&&<a href="/tutorials">{t('All tutorials','সব টিউটোরিয়াল')}</a>}
       <p>{book.path} / {book.stage} · {book.difficulty} · {book.minutes} {t('min','মিনিট')}</p>
@@ -77,7 +79,12 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
     {!current?<article><h2>{t('Learning path','শেখার পথ')}</h2>
       {parts.map(p=>p.chapters.map(c=><p key={c.id}>{c.title} · {c.pages.length} {t('pages','পাতা')}</p>))}
       {pages.length>0&&link(pages[0],t('Start reading →','পড়া শুরু →'))}</article>:
-      <article><small>{index+1} / {pages.length} · {current.section}</small><h2 lang={book.language}>{current.title}</h2>
+      <article><Folio key={current.id} title={current.title} page={index+1} total={pages.length}
+        previous={base&&index>0?{allowed:true,href:base+'/'+pages[index-1].id}:undefined}
+        next={base&&pages[index+1]?{allowed:true,href:base+'/'+pages[index+1].id}:undefined}
+        end={base?(!pages[index+1]&&finishButton):<>{index>0&&link(pages[index-1],t('← Previous','← আগের'))}
+          {pages[index+1]?link(pages[index+1],t('Next →','পরবর্তী →')):finishButton}</>}>
+        <small>{current.section}</small><h2 lang={book.language}>{current.title}</h2>
         <progress value={index+1} max={pages.length} aria-label={t('Position','অবস্থান')}/>
         <p lang={book.language}>{current.text}</p>
         <h3>{t('Example','উদাহরণ')}</h3><pre>{current.example}</pre>
@@ -88,7 +95,6 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
         <form onSubmit={e=>{e.preventDefault();say(answer.trim().toLowerCase()===current.answer.trim().toLowerCase()?t('Correct','সঠিক'):t('Try again','আবার চেষ্টা করুন'))}}>
           <label>{current.checkpoint}<input required value={answer} onChange={e=>enter(e.target.value)}/></label><button>{t('Check','যাচাই করুন')}</button></form>
         <p role="status">{feedback}</p>
-        <nav>{index>0&&link(pages[index-1],t('← Previous','← আগের'))}
-          {pages[index+1]?link(pages[index+1],t('Next →','পরবর্তী →')):complete?<strong role="status">{t('Tutorial complete','পাঠ শেষ')}</strong>:<button onClick={()=>finish(true)}>{t('Finish tutorial','পাঠ শেষ করুন')}</button>}</nav>
+        </Folio>
       </article>}</div></section>
 }
