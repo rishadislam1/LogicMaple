@@ -4003,6 +4003,173 @@
         }
       }
     },
+    "/v1/tutorials": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tutorials/{id}": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookEdition"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tutorials/cms": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveBook"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookEdition"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tutorials/cms/{id}": {
+      "get": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookEdition"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/articles": {
       "get": {
         "tags": [
@@ -5520,6 +5687,126 @@
           }
         }
       },
+      "BookEdition": {
+        "required": [
+          "id",
+          "revision",
+          "book"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "book": {
+            "$ref": "#/components/schemas/Tutorial"
+          }
+        }
+      },
+      "BookLink": {
+        "required": [
+          "id",
+          "title",
+          "path",
+          "stage",
+          "difficulty",
+          "minutes",
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "stage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      },
+      "BookList": {
+        "required": [
+          "items",
+          "more",
+          "canPublish"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookLink"
+            }
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "canPublish": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BookPart": {
+        "required": [
+          "id",
+          "title",
+          "visible",
+          "chapters"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Chapter"
+            }
+          }
+        }
+      },
       "BudgetInput": {
         "required": [
           "months",
@@ -5926,6 +6213,33 @@
           },
           "publish": {
             "type": "boolean"
+          }
+        }
+      },
+      "Chapter": {
+        "required": [
+          "id",
+          "title",
+          "visible",
+          "pages"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            }
           }
         }
       },
@@ -8889,6 +9203,58 @@
           }
         }
       },
+      "Lesson": {
+        "required": [
+          "id",
+          "title",
+          "visible",
+          "section",
+          "text",
+          "example",
+          "glossary",
+          "exercise",
+          "checkpoint",
+          "answer",
+          "download"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          },
+          "glossary": {
+            "type": "string"
+          },
+          "exercise": {
+            "type": "string"
+          },
+          "checkpoint": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "download": {
+            "type": "string"
+          }
+        }
+      },
       "LocalizedName": {
         "required": [
           "language",
@@ -10537,6 +10903,38 @@
           }
         }
       },
+      "SaveBook": {
+        "required": [
+          "id",
+          "expected",
+          "action",
+          "book"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "expected": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "action": {
+            "type": "string"
+          },
+          "book": {
+            "$ref": "#/components/schemas/Tutorial"
+          }
+        }
+      },
       "SavedChoice": {
         "required": [
           "target",
@@ -11623,6 +12021,58 @@
               "string"
             ],
             "format": "uuid"
+          }
+        }
+      },
+      "Tutorial": {
+        "required": [
+          "title",
+          "difficulty",
+          "prerequisites",
+          "minutes",
+          "path",
+          "stage",
+          "language",
+          "parts"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "string"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "path": {
+            "type": "string"
+          },
+          "stage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "language": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookPart"
+            }
           }
         }
       },

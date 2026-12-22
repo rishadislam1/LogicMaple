@@ -4280,6 +4280,179 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/tutorials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BookList"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tutorials/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BookEdition"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tutorials/cms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BookList"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveBook"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BookEdition"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/tutorials/cms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BookEdition"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/articles": {
         parameters: {
             query?: never;
@@ -4872,6 +5045,37 @@ export interface components {
             action: string;
             details: components["schemas"]["AwardDetails"];
         };
+        BookEdition: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            book: components["schemas"]["Tutorial"];
+        };
+        BookLink: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            path: string;
+            /** Format: int32 */
+            stage: number | string;
+            difficulty: string;
+            /** Format: int32 */
+            minutes: number | string;
+            language: string;
+        };
+        BookList: {
+            items: components["schemas"]["BookLink"][];
+            more: boolean;
+            canPublish: boolean;
+        };
+        BookPart: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            visible: boolean;
+            chapters: components["schemas"]["Chapter"][];
+        };
         BudgetInput: {
             /** Format: int32 */
             months: number | string;
@@ -4972,6 +5176,13 @@ export interface components {
         CataloguePermissions: {
             edit: boolean;
             publish: boolean;
+        };
+        Chapter: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            visible: boolean;
+            pages: components["schemas"]["Lesson"][];
         };
         City: {
             code: string;
@@ -5687,6 +5898,20 @@ export interface components {
             failed: number | string;
             recent: components["schemas"]["JobRow"][];
         };
+        Lesson: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            visible: boolean;
+            section: string;
+            text: string;
+            example: string;
+            glossary: string;
+            exercise: string;
+            checkpoint: string;
+            answer: string;
+            download: string;
+        };
         LocalizedName: {
             language: string;
             name: string;
@@ -6093,6 +6318,14 @@ export interface components {
             /** Format: int32 */
             age?: null | number | string;
         };
+        SaveBook: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            expected: number | string;
+            action: string;
+            book: components["schemas"]["Tutorial"];
+        };
         SavedChoice: {
             target: components["schemas"]["SavedTarget"];
             note: null | string;
@@ -6343,6 +6576,18 @@ export interface components {
             draft: components["schemas"]["TranscriptDraft"];
             /** Format: uuid */
             version: null | string;
+        };
+        Tutorial: {
+            title: string;
+            difficulty: string;
+            prerequisites: string;
+            /** Format: int32 */
+            minutes: number | string;
+            path: string;
+            /** Format: int32 */
+            stage: number | string;
+            language: string;
+            parts: components["schemas"]["BookPart"][];
         };
         VaultFile: {
             /** Format: uuid */

@@ -45,7 +45,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S06 | `/scholarships`, `/scholarships/[slug]`, `/scholarships/match/{questions,results}` | browse, award, matching questionnaire and results | Guest or owner for saved results | scholarships | filters | 22 | planned |
 | S07 | `/deadlines`, `/deadlines/{calendar,export,packs,reminders}`, `/deadlines/[id]` | countdown list, calendar, date detail, exports, packs and reminders | Guest, owner reminders | deadlines | tabs | 23,38 | planned |
 | S08 | `/articles`, `/articles/{category,tag,author,series}/[slug]`, `/articles/[slug]`, `/articles/[slug]/print` | categories, tags, author, series, reader and print | Guest | articles | reader | 26 | planned |
-| S09 | `/tutorials`, `/tutorials/path/[slug]`, `/tutorials/[slug]`, `/tutorials/[slug]/{chapters/[chapter]/[page],glossary,exercise,checkpoint,complete}` | library, path, outline, chapter/page reader, glossary, exercise, checkpoint and completion | Guest, owner progress | tutorials | reader | 27,28,29 | planned |
+| S09 | /tutorials, /tutorials/[bookId], /tutorials/[bookId]/[pageId] | Paths, outline, chapter pages and practice | Guest | tutorials | reader | 27 | verified locally |
 | S10 | `/videos`, `/videos/search`, `/videos/{channel,category,playlist,watch}/[slug]`, `/videos/watch/[slug]/{transcript,share}` | home, search, channel, category, playlist, watch, transcript and share | Guest | videos | reader | 30 | planned |
 | S11 | `/courses`, `/courses/{subject,instructor,bundle}/[slug]`, `/courses/[slug]`, `/courses/[slug]/{reviews,preview}`, `/courses/wishlist` | shop, subject, instructor, detail, reviews, preview, bundle and wishlist | Guest, owner wishlist | courses | filters | 32 | planned |
 | S12 | `/cart`, `/checkout`, `/checkout/{sign-in,billing,return,pending,success,failed,cancelled}` | review, authentication, billing, provider return, pending, success, failed and cancelled | Own cart, signed-in buyer at payment | checkout | form | 33,34 | planned |
@@ -269,3 +269,12 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | /articles/[language]/[slug] | Public article with author profile, translation links, semantic blocks, citations, print, SEO and redirects from previously released paths. | GET /v1/articles/read/{language}/{slug} |
 | /articles/rss.xml | Public RSS of the newest 20 live editions, server API origin required. | GET /v1/articles |
 | /admin/content/articles | MFA author sees own drafts. Editors work across authors. Reviewers, administrators and owners can publish reviewed revisions, schedule or withdraw. Preview, autosave, conflict recovery, translations and rollback to a new draft. | GET /v1/articles/cms/access, GET and POST /v1/articles/cms, GET /v1/articles/cms/{id}?revision= |
+
+## 27 · Chapter-based tutorials
+
+| Route | Access and workflow | API |
+|---|---|---|
+| /tutorials?q=…&page=0 | Free title and path search, ordered by learning path and stage. | GET /v1/tutorials |
+| /tutorials/[bookId] | Public outline, prerequisites, level and estimated time. | GET /v1/tutorials/{id} |
+| /tutorials/[bookId]/[pageId] | Stable public page, section, TOC search, example, glossary, exercise, worksheet, checkpoint, previous/next and final completion. | Released snapshot only. No progress account required. |
+| /admin/content/tutorials | MFA editor and publishing roles can edit, duplicate, reorder, preview and save. Reviewer, administrator or owner can publish, archive or republish. | GET /v1/tutorials/cms and /v1/tutorials/cms/{id}, POST /v1/tutorials/cms with CSRF and expected revision. |
