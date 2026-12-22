@@ -86,6 +86,7 @@ export default function Workspace({section, country}: {section:string; country?:
           {!links.length && t('No commands','কমান্ড নেই')}</nav>
       </>}
       {data && !error && <p><a href="/admin/media/assets">{t('Media library','মিডিয়া লাইব্রেরি')} ↗</a></p>}
+      {data && !error && <p><a href="/admin/content/articles">{t('Article editor','প্রবন্ধ সম্পাদনা')} ↗</a></p>}
       <a href="/me/settings">{t('My account','আমার অ্যাকাউন্ট')} ↗</a>
       <NotificationBell />
     </aside>

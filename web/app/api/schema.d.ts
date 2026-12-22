@@ -4280,6 +4280,218 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    language?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ArticlePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/read/{language}/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    language: string;
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ArticleReader"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/cms/access": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["EditorialAccess"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/cms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ArticlePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ArticleCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Edition"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/articles/cms/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    revision?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Edition"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/search": {
         parameters: {
             query?: never;
@@ -4479,6 +4691,71 @@ export interface components {
             category?: null | string;
             /** Format: uuid */
             specialization?: null | string;
+        };
+        ArticleAuthor: {
+            name: string;
+            bio: string;
+        };
+        ArticleBlock: {
+            kind: string;
+            text: string;
+            label: null | string;
+            /** Format: uri */
+            url: null | string;
+        };
+        ArticleCommand: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            expected: number | string;
+            action: string;
+            content: null | components["schemas"]["ArticleContent"];
+            /** Format: date-time */
+            release: null | string;
+            /** Format: int32 */
+            restore: null | number | string;
+            /** Format: uuid */
+            translationOf: null | string;
+        };
+        ArticleContent: {
+            language: string;
+            slug: string;
+            title: string;
+            summary: string;
+            author: components["schemas"]["ArticleAuthor"];
+            topic: string;
+            tags: string;
+            series: string;
+            blocks: components["schemas"]["ArticleBlock"][];
+            /** Format: int32 */
+            readMinutes?: number | string;
+        };
+        ArticlePage: {
+            items: components["schemas"]["ArticleSummary"][];
+            more: boolean;
+        };
+        ArticleReader: {
+            edition: components["schemas"]["Edition"];
+            translations: components["schemas"]["ArticleSummary"][];
+        };
+        ArticleSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            language: string;
+            slug: string;
+            title: string;
+            summary: string;
+            author: string;
+            topic: string;
+            tags: string;
+            series: string;
+            /** Format: int32 */
+            minutes: number | string;
+            /** Format: date-time */
+            release: null | string;
+            action: string;
         };
         AssessmentDraft: {
             applicant: components["schemas"]["ApplicantDetails"];
@@ -4922,6 +5199,23 @@ export interface components {
             /** Format: date */
             checkedOn: string;
             note: string;
+        };
+        Edition: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            /** Format: date-time */
+            written: string;
+            /** Format: date-time */
+            release: null | string;
+            content: components["schemas"]["ArticleContent"];
+            /** Format: uuid */
+            family: string;
+        };
+        EditorialAccess: {
+            publish: boolean;
         };
         EligibilityExplanation: {
             metric: string;

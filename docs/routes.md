@@ -260,3 +260,12 @@ Operator entry point is the API executable with --acquire verify, start, resume,
 | --- | --- | --- |
 | /me/applications | Free CV, motivation, MOI request and sponsor templates. Authenticated students see only their own intake board, list, history, reminders and printable roadmap. Custom HTTPS targets or published programme rounds. | GET and POST /v1/admissions/applications, DELETE /v1/admissions/applications/{id}?version=n and public programme search/detail |
 | /me/files | Existing private document vault reused across plans. Only ready, unexpired documents owned by the student are selectable. | GET /v1/admissions/applications/vault plus existing media endpoints |
+
+## 26 · Publishing and free articles
+
+| Route | Audience and behavior | API |
+| --- | --- | --- |
+| /articles | Free index with language, full-text substring search across content and metadata, author, tag, topic and series links and pagination. | GET /v1/articles?q=&language=&page=0 |
+| /articles/[language]/[slug] | Public article with author profile, translation links, semantic blocks, citations, print, SEO and redirects from previously released paths. | GET /v1/articles/read/{language}/{slug} |
+| /articles/rss.xml | Public RSS of the newest 20 live editions, server API origin required. | GET /v1/articles |
+| /admin/content/articles | MFA author sees own drafts. Editors work across authors. Reviewers, administrators and owners can publish reviewed revisions, schedule or withdraw. Preview, autosave, conflict recovery, translations and rollback to a new draft. | GET /v1/articles/cms/access, GET and POST /v1/articles/cms, GET /v1/articles/cms/{id}?revision= |
