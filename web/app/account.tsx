@@ -83,12 +83,14 @@ export default function Account({ action }: { action: string }) {
         forgetReading()
         dispatch(realtime.actions.stop())
       }
+      const checkout = new URLSearchParams(location.search).get('next') === '/checkout'
       if (data.status === 'invalid') {
         say(t('Check your details and try again. Expired codes must be replaced.','তথ্য যাচাই করুন। মেয়াদ শেষ হলে নতুন কোড নিন।'))
       } else if (mode === 'setup') setSetup(data)
-      else if (data.status === 'mfa') location.assign('/auth/mfa')
+      else if (data.status === 'mfa') location.assign(checkout ? '/auth/mfa?next=/checkout' : '/auth/mfa')
       else if (mode === 'recover') location.assign('/auth/reset')
       else if (data.status === 'sent') location.assign('/auth/verify')
+      else if (checkout && ['sign-in','mfa','recovery'].includes(mode)) location.assign('/checkout')
       else location.assign(['logout','verify','reset'].includes(mode) ? '/auth/sign-in' : '/me/settings')
     } catch {
       say(t('Request failed. Refresh or try again later.','অনুরোধ ব্যর্থ হয়েছে। পরে চেষ্টা করুন।'))

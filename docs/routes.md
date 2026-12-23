@@ -48,7 +48,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S09 | /tutorials, /tutorials/[bookId], /tutorials/[bookId]/[pageId] | Paths, outline, chapter pages and practice | Guest | tutorials | reader | 27 | verified locally |
 | S10 | `/videos`, `/videos/search?q=`, `/videos/{category,topic,channel,playlist}[/key]`, `/videos/watch/[id]?list=&t=`, `/me/videos`, `/admin/media/hub` | free browse, queue, share at time, personal library and editor | Guest / member / editor | videos | reader | 30 | verified locally |
 | S11 | `/courses`, `/courses/{subject,instructor,bundle}/[slug]`, `/courses/[slug]`, `/courses/[slug]/{reviews,preview}`, `/courses/wishlist` | shop, subject, instructor, detail, reviews, preview, bundle and wishlist | Guest, owner wishlist | courses | filters | 32 | partial |
-| S12 | `/cart`, `/checkout`, `/checkout/{sign-in,billing,return,pending,success,failed,cancelled}` | review, authentication, billing, provider return, pending, success, failed and cancelled | Own cart, signed-in buyer at payment | checkout | form | 33,34 | planned |
+| S12 | `/cart`, `/checkout`, `/checkout/{sign-in,billing,return,pending,success,failed,cancelled}` | review, authentication, billing, provider return, pending, success, failed and cancelled | Own cart, signed-in buyer at payment | checkout | form | 33,34 | partial |
 | S13 | `/certificates/verify/[code]` | valid, revoked and unknown | Guest verification code only | certificates | form | 36 | planned |
 | S14 | `/about`, `/stories`, `/faq`, `/help`, `/contact`, `/report`, `/policies/{consent,privacy,refunds,terms,accessibility,community}` | support, corrections, consent, privacy, refunds, terms, accessibility and community rules | Guest, own consent | support | reader | 26,37,40,51 | planned |
 | S15 | `/auth/{register,verify,sign-in,recover,reset,resend,mfa,recovery,expired}` | register, verify, sign in, recover, reset, MFA challenge, recovery and expired link | Guest or pending identity challenge | identity | form | 06 | verified locally |
@@ -60,7 +60,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S21 | /me/reading | Recent, saved, annotated and completed views, bookmarks, progress, goals and export | Owner | reading | reader | 29 | verified locally |
 | S22 | `/me/videos`, `/me/videos/{subscriptions,playlists,later,reactions,notes,history}` | subscriptions to channels, playlists, watch later, reactions, notes and history | Owner | media | list | 30 | planned |
 | S23 | `/me/learning`, `/me/learning/[course]/{curriculum,lesson/[id],questions,quiz/[id],attempts,assignments,grades,certificate,feedback}` | purchased courses, curriculum, lesson, Q&A, quiz, attempts, assignment, grades, certificate and feedback | Enrolled owner | learning | reader | 35,36,37 | planned |
-| S24 | `/me/orders`, `/me/orders/[id]/{details,invoice,payment,refund}` | order detail, invoice, payment status and refund request | Order owner | orders | list | 34 | planned |
+| S24 | `/me/orders`, `/me/orders/[id]/{details,invoice,payment,refund}` | order detail, invoice, payment status and refund request | Order owner | orders | list | 33,34 | partial |
 | S25 | `/me/settings`, `/me/settings/{security,mfa,sessions,email,notifications,privacy,export,remove}` | security, MFA, sessions, email, notifications, privacy, export and account removal | Owner, reauthenticate for sensitive actions | settings | form | 06,38,51 | partial |
 | S26 | `/me/inbox`, `/me/inbox/[id]/reply`, `/me/support`, `/me/support/[id]/{ticket,appeal}` | updates, replies, tickets and appeal tracking | Own thread or ticket | inbox | list | 37,38 | planned |
 | S27 | `/studio`, `/studio/courses`, `/studio/courses/[id]/{builder,curriculum,preview,media,questions,grading,qa,learners,completion,analytics}` | instructor dashboard, course list, builder, curriculum, previews, media, questions, grading, Q&A, learners, completion and course analytics | Assigned instructor | instructor | tabs | 32,35,36,37 | partial |
@@ -72,7 +72,7 @@ The API column names the intended service area. No endpoints are implied before 
 | S33 | `/admin/content/{menu,home,pages,guides,articles,paths,books,chapters,authors,tags,topics,templates,revisions,schedule,redirects,seo}` | menu, home sections, static pages, guides, articles, paths, books, chapters, authors, topics, templates, revision review, scheduled releases, redirects and SEO | Editor, publisher for releases | publishing | admin | 26,27 | planned |
 | S34 | `/admin/media/{assets,uploads,channels,embeds,playlists,videos,captions,rights,transcodes,recovery}` | assets, uploads, channels, external embeds, playlists, video editor, captions, rights, transcodes and error recovery | Media editor, rights reviewer | media | admin | 08,30,31 | partial |
 | S35 | `/admin/learning/{instructors,courses,bundles,curriculum,lessons,enrolments,progress,questions,quizzes,assignments,certificates,reviews}` | instructors, courses, bundles, curriculum, lessons, enrolments, progress, question banks, quizzes, assignments, certificates and reviews | Learning administrator | learning | admin | 32,35,36,37 | partial |
-| S36 | `/admin/commerce/{prices,discounts,orders,transactions,webhooks,invoices,entitlements,refunds,disputes,reconciliation,reports}` | prices, discounts, orders, transactions, webhook events, invoices, entitlements, refunds, disputes, reconciliation and finance reports | Finance, scoped refund approver | commerce | admin | 33,34,49 | planned |
+| S36 | `/admin/commerce/{prices,discounts,orders,transactions,webhooks,invoices,entitlements,refunds,disputes,reconciliation,reports}` | prices, discounts, orders, transactions, webhook events, invoices, entitlements, refunds, disputes, reconciliation and finance reports | Finance, scoped refund approver | commerce | admin | 33,34,49 | partial |
 | S37 | `/admin/community/{reports,comments,appeals,qa,testimonials,tickets,knowledge}` | reports, comments, appeals, Q&A, testimonials, support tickets and knowledge base | Moderator or assigned support agent | community | admin | 37,49 | planned |
 | S38 | `/admin/notifications/{templates,broadcasts,preview,consent,delivery,bounces,opt-outs}` | templates, broadcasts with preview and consent filters, delivery, bounces and opt-outs | Notification operator with consent scope | notifications | admin | 38 | planned |
 | S39 | `/admin/ai/{providers,usage,budgets,prompts,evaluation,consent,kill-switch}` | providers, redacted usage, budgets, prompts, evaluation, consent policy and kill switch | AI administrator, redacted auditor | ai | admin | 39 | planned |
@@ -320,3 +320,14 @@ Guest GET /v1/videos and /v1/videos/{id}/{poster,play} expose published selectio
 | /admin/learning | MFA owner or administrator. Instructor profiles, approvals and returns, scheduling, ranking, bundles and archive. Restore by submitting and approving a new edition. | Studio APIs plus POST /v1/courses/studio/instructors |
 
 No payment activation, review submission by customers, or assessment workflows in this step.
+
+## 33 · Retail checkout
+
+| Route | Who and what | API |
+|---|---|---|
+| /cart | Guest or signed-in buyer. Per-tab product references only. Academy course and bundle buttons lead here. | GET /v1/courses |
+| /checkout | Sign-in handoff, invoice details, currency, coupon, ten-minute server quote and unpaid order review. | POST /v1/retail/quotes and /v1/retail/orders |
+| /me/orders and /me/orders/[id] with optional /details or /invoice | Signed-in buyer only. Search, history and printable unpaid order receipt. | GET /v1/retail/orders?page=0&q= and /v1/retail/orders/{id} |
+| /admin/commerce | MFA finance, administrator or owner. Invoice, order and coupon search, grant snapshots, price history by product UUID, coupon scheduling and caps. | GET /v1/retail/admin/orders and /orders/{id}, GET /v1/retail/admin/prices/{id}, GET and POST /v1/retail/admin/coupons |
+
+Order creation records the proposed grants and never activates access or calls a payment provider. Studio contracts do not enter retail orders.

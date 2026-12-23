@@ -4553,6 +4553,313 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/retail/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CartInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RetailQuote"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    page: number | string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderSummary"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ConfirmOrder"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderReceipt"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderReceipt"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/admin/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    page: number | string;
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderSummary"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/admin/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrderReceipt"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/admin/prices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PriceEntry"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/retail/admin/coupons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CouponUsage"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CouponPlan"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CouponUsage"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses": {
         parameters: {
             query?: never;
@@ -6072,6 +6379,11 @@ export interface components {
             cityCode: string;
             names: components["schemas"]["LocalizedName"][];
         };
+        CartInput: {
+            products: components["schemas"]["ProductRef"][];
+            currency: string;
+            code: null | string;
+        };
         CataloguePermissions: {
             edit: boolean;
             publish: boolean;
@@ -6093,6 +6405,14 @@ export interface components {
             /** Format: date-time */
             expires: string;
             targets: components["schemas"]["SavedTarget"][];
+        };
+        ConfirmOrder: {
+            /** Format: uuid */
+            quote: string;
+            /** Format: double */
+            total: number | string;
+            currency: string;
+            billing: components["schemas"]["InvoiceDetails"];
         };
         ConnectorPreview: {
             scope: components["schemas"]["ConnectorScope"];
@@ -6175,6 +6495,25 @@ export interface components {
             revision: number | string;
             /** Format: date-time */
             updatedUtc: string;
+        };
+        CouponPlan: {
+            code: string;
+            /** Format: int32 */
+            percent: number | string;
+            /** Format: int32 */
+            cap: number | string;
+            /** Format: date-time */
+            start: string;
+            /** Format: date-time */
+            end: string;
+            active: boolean;
+            /** Format: int32 */
+            revision: number | string;
+        };
+        CouponUsage: {
+            plan: components["schemas"]["CouponPlan"];
+            /** Format: int32 */
+            used: number | string;
         };
         CourseAsset: {
             /** Format: uuid */
@@ -6950,6 +7289,12 @@ export interface components {
             /** Format: uuid */
             successor: null | string;
         };
+        InvoiceDetails: {
+            name: string;
+            address: string;
+            country: string;
+            company: null | string;
+        };
         Item: {
             /** Format: uuid */
             id: string;
@@ -6962,6 +7307,12 @@ export interface components {
             managed: boolean;
             /** Format: date-time */
             created: string;
+        };
+        ItemGrant: {
+            product: components["schemas"]["ProductRef"];
+            /** Format: int32 */
+            edition: number | string;
+            right: string;
         };
         JobReplay: {
             key: string;
@@ -7069,6 +7420,27 @@ export interface components {
             created: string;
             read: boolean;
         };
+        OrderReceipt: {
+            /** Format: uuid */
+            id: string;
+            invoice: string;
+            /** Format: date-time */
+            created: string;
+            status: string;
+            billing: components["schemas"]["InvoiceDetails"];
+            totals: components["schemas"]["RetailTotals"];
+        };
+        OrderSummary: {
+            /** Format: uuid */
+            id: string;
+            invoice: string;
+            /** Format: date-time */
+            created: string;
+            currency: string;
+            /** Format: double */
+            total: number | string;
+            coupon: null | string;
+        };
         Outcome: {
             /** Format: int32 */
             status: number | string;
@@ -7151,6 +7523,16 @@ export interface components {
             analytics: boolean;
             ai: boolean;
         };
+        PriceEntry: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: date-time */
+            release: string;
+            prices: components["schemas"]["RetailPrice"][];
+        };
         ProblemDetails: {
             type?: null | string;
             title?: null | string;
@@ -7158,6 +7540,11 @@ export interface components {
             status?: null | number | string;
             detail?: null | string;
             instance?: null | string;
+        };
+        ProductRef: {
+            kind: components["schemas"]["RetailKind"];
+            /** Format: uuid */
+            id: string;
         };
         Profile: {
             /** Format: uuid */
@@ -7353,6 +7740,53 @@ export interface components {
             email: string;
             token: string;
             password: string;
+        };
+        RetailKind: number;
+        RetailLine: {
+            product: components["schemas"]["ProductRef"];
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: double */
+            price: number | string;
+            /** Format: double */
+            discount: number | string;
+            /** Format: double */
+            tax: number | string;
+            /** Format: double */
+            total: number | string;
+            grants: components["schemas"]["ItemGrant"][];
+        };
+        RetailPrice: {
+            currency: string;
+            /** Format: double */
+            amount: number | string;
+        };
+        RetailQuote: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            expires: string;
+            totals: components["schemas"]["RetailTotals"];
+        };
+        RetailTotals: {
+            currency: string;
+            code: null | string;
+            /** Format: int32 */
+            couponRevision: number | string;
+            /** Format: int32 */
+            discountPercent: number | string;
+            /** Format: double */
+            taxPercent: null | number | string;
+            /** Format: double */
+            subtotal: number | string;
+            /** Format: double */
+            discount: number | string;
+            /** Format: double */
+            tax: number | string;
+            /** Format: double */
+            total: number | string;
+            lines: components["schemas"]["RetailLine"][];
         };
         ReviewDecision: {
             /** Format: int32 */

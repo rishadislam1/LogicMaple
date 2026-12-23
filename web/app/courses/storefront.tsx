@@ -7,6 +7,7 @@ import {OwnedPlayer} from '../media/player/player'
 import {download,ticket} from '../media/access'
 import {onForget} from '../me/reading/session'
 import './academy.css'
+import {AddItem} from '../cart/items'
 
 type Offer=Schema['CourseOffer']
 const link=(o:Offer)=>'/courses/'+(o.includes.length?'bundle/':'')+o.id
@@ -65,7 +66,7 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
   const price=(o:Offer)=>o.prices.map(p=>p.currency+' '+Number(p.amount).toLocaleString(bn?'bn-BD':'en')).join(' · ')
   const lesson=content?.sections.flatMap(s=>s.lessons).find(l=>l.id===active)
   return <section className="academy">
-    <nav><a href="/courses">LogicMaple Academy</a><a href="/courses/wishlist">{t('Wishlist','পছন্দের তালিকা')}</a>
+    <nav><a href="/courses">LogicMaple Academy</a><a href="/cart">{t('Cart','কার্ট')}</a><a href="/courses/wishlist">{t('Wishlist','পছন্দের তালিকা')}</a>
       <a href="/studio">{t('Instructor studio','প্রশিক্ষক স্টুডিও')}</a></nav>
     <header className="academy-hero"><strong>{t('ACADEMY / Practical skills','একাডেমি / ব্যবহারিক দক্ষতা')}</strong>
       <h1>{selected?.title||(wish?t('Wishlist','পছন্দের তালিকা'):second||t('Courses and bundles','কোর্স ও বান্ডেল'))}</h1>
@@ -74,7 +75,7 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
     </header>
     <p role="status">{message}</p>
     {error?<button onClick={()=>location.reload()}>{t('Unavailable. Retry','আবার চেষ্টা করুন')}</button>:!offers||wish&&!checked?<p>{t('Loading…','লোড হচ্ছে…')}</p>:
-      detail?<>{selected?<><div className="academy-bar"><strong>{price(selected)}</strong>{heart(selected)}
+      detail?<>{selected?<><div className="academy-bar"><strong>{price(selected)}</strong>{heart(selected)}<AddItem offer={selected}/>
         {selected.preview&&<button className="primary" onClick={()=>play(!playing)}>{playing?t('Close preview','বন্ধ করুন'):t('Free preview','ফ্রি প্রিভিউ')}</button>}</div>
         <p>{selected.language.toUpperCase()} · {selected.level} · {selected.minutes} {t('minutes','মিনিট')} · {t('Edition','সংস্করণ')} {selected.edition}</p>
         {selected.preview&&playing&&<OwnedPlayer id={selected.preview}/>}
@@ -99,7 +100,7 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
         <div className="academy-grid">{items.slice(0,limit).map(o=><article key={o.id}>
           <small>{o.includes.length?t('Bundle','বান্ডেল'):o.subject} · {o.language.toUpperCase()}</small>
           <h2><a href={link(o)}>{o.title}</a></h2><p>{o.teacher} · {o.minutes} {t('min','মিনিট')}</p>
-          <p>{o.summary.slice(0,160)}</p><div className="academy-bar"><strong>{price(o)}</strong>{heart(o)}</div>
+          <p>{o.summary.slice(0,160)}</p><div className="academy-bar"><strong>{price(o)}</strong>{heart(o)}<AddItem offer={o}/></div>
         </article>)}</div>{items.length>limit&&<button onClick={()=>more(limit+12)}>{t('Show more','আরও দেখুন')}</button>}</>}
   </section>
 }
