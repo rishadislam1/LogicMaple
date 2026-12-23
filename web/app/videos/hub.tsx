@@ -8,6 +8,7 @@ import {onForget} from '../me/reading/session'
 import type {Schema} from '../articles/model'
 import {Source} from './source'
 import {OwnedPlayer} from '../media/player/player'
+import {ShareWhatsApp} from '../updates/share'
 import './hub.css'
 
 type Clip=Schema['HubVideo']
@@ -138,7 +139,7 @@ export function Hub({initial,view,value='',query='',playlist='',start:offset}:Pr
       <div className="hub-tools"><button onClick={()=>{
         const url=new URL(location.href);url.searchParams.set('t',String(elapsed.current));share(url.toString())
         navigator.clipboard?.writeText(url.toString()).catch(()=>{})
-      }}>{t('Share at current time','সময়সহ শেয়ার')}</button>
+      }}>{t('Share at current time','সময়সহ শেয়ার')}</button><ShareWhatsApp path={path('watch',value)} title={current.title}/>
       {member?<>{<button disabled={busy} aria-pressed={prefs?.following.includes(current.channel)??false} onClick={()=>act('follow',current.channel)}>
     {prefs?.following.includes(current.channel)?t('Unfollow','অনুসরণ বন্ধ'):t('Follow','অনুসরণ')}</button>}
         <button disabled={busy} aria-pressed={prefs?.later.includes(value)} onClick={()=>act('later',value)}>{labels[0]}</button>

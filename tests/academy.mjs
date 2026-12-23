@@ -81,6 +81,7 @@ try{
     await page.getByText('Wind design',{exact:true}).waitFor()
     await page.getByText('Solar design',{exact:true}).click()
     await page.getByText(t('Free preview','ফ্রি প্রিভিউ'),{exact:true}).click()
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     await page.locator('video').evaluate(v=>{v.muted=true;return v.play()})
     await page.waitForFunction(()=>document.querySelector('video').currentTime>.2)
     await page.locator('video').evaluate(v=>v.pause())

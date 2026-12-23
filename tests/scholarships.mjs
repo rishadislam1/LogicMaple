@@ -63,6 +63,7 @@ export async function scholarships(browser,base,audit,noOverflow) {
     await page.getByRole('link',{name:'Science grant'}).click()
     await page.getByRole('link',{name:'Linked programme'}).waitFor()
     await page.locator('[data-certainty=estimated]').waitFor()
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     assert.equal(await page.locator('.award-apply').getAttribute('href'),award.details.applicationUrl)
     const details=await page.locator('.award-summary').innerText()
     for (const value of ['Half tuition','EUR 500','Single ticket','Shared room',t('Partial funding','আংশিক অর্থায়ন')]) assert.ok(details.includes(value))

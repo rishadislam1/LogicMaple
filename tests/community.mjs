@@ -52,7 +52,7 @@ try{
       assert.deepEqual(await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])),[])
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     }
-    const section=page.locator('.community')
+    let section=page.locator('.community').last()
     const button=(a,b)=>section.getByRole('button',{name:t(a,b),exact:true})
     await page.goto(base+'/stories')
     await section.locator('select').selectOption('language')
@@ -65,6 +65,7 @@ try{
     await button('Withdraw','প্রত্যাহার').click()
     await section.locator('[name=consent]').waitFor()
     await page.goto(base+'/report')
+    section=page.locator('.community')
     await section.locator('textarea').fill('Check the spelling on the about page.')
     await button('Submit','জমা দিন').click()
     await button('Withdraw','প্রত্যাহার').waitFor()

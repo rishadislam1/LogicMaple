@@ -7,6 +7,7 @@ import {useSettings} from '../store'
 import {api,eligibilityHeaders} from '../eligibility/client'
 import {Exam} from '../assessments/exam'
 import type {Schema} from '../articles/model'
+import {ShareWhatsApp} from '../updates/share'
 import './tutorial.css'
 
 type Book=Schema['Tutorial']
@@ -71,7 +72,7 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
   return <section className="booklet">
     <header>{base&&<a href="/tutorials">{t('All tutorials','সব টিউটোরিয়াল')}</a>}
       <p>{book.path} / {book.stage} · {book.difficulty} · {book.minutes} {t('min','মিনিট')}</p>
-      <h1 lang={book.language}>{book.title}</h1>{t('Prerequisites','পূর্বশর্ত')} · {book.prerequisites}</header>
+      <h1 lang={book.language}>{book.title}</h1>{t('Prerequisites','পূর্বশর্ত')} · {book.prerequisites}{base&&<><br/><ShareWhatsApp path={base+(current?'/'+current.id:'')} title={current?.title??book.title}/></>}</header>
     <div className="spread"><aside>
       <h2>{t('Contents','সূচিপত্র')}</h2>
       <input type="search" aria-label={t('Search this book','বইতে খুঁজুন')} placeholder={t('Search this book','বইতে খুঁজুন')} value={term} onChange={e=>search(e.target.value)}/>

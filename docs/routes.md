@@ -373,3 +373,28 @@ The course detail content endpoint uses the same edition and omits locked lesson
 | /report | Signed-in private correction requests | correction thread, zero UUID |
 | /policies/community | Public rules and reporting links | Static |
 | /admin/community | MFA moderator, administrator or owner. Search, states, history, reports, appeals, block and unblock, resolution, redaction | GET and POST /v1/community/queue |
+
+## 38 · Event reminders and communication
+
+| Route | Audience and behaviour | API |
+| --- | --- | --- |
+| /me/inbox | Signed-in member. Topic and unread filters, older pages, mark read, live refresh and reconnect recovery | GET /v1/notifications, POST /v1/notifications/{id}/read and /read-all |
+| /me/settings/notifications | Signed-in member. Inbox and email choices per topic, language, time zone, quiet hours, digests, resume after a bounce, own delivery history. Linked from /me/settings | GET and PUT /v1/notifications/preferences, POST /v1/notifications/resume, GET /v1/notifications/deliveries |
+| /unsubscribe | Anyone holding an email link. The token stays in the URL fragment and nothing changes until the button is pressed | POST /v1/notifications/unsubscribe |
+| /admin/notifications | MFA administrator or owner. Delivery log, bounce and opt-out totals, templates in both languages, news preview and send to members who chose news | GET /v1/notifications/admin/log, /templates, /templates/{kind} and /news, POST /v1/notifications/admin/news/preview and /news |
+| /articles/{language}/{slug}, /tutorials/{id}/{lesson}, /videos/watch/{id}, /courses/{id}, /courses/bundle/{id}, /programmes/{id}, /scholarships/{id} | Public. User-initiated WhatsApp link with the page title and public path only | None |
+| /api/mail/unsubscribe/{token} | Mail provider one-click POST, no cookie. GET returns 405 | /mail/unsubscribe/{token} |
+| /api/mail/events | Signed bounce and complaint webhook. 404 until a secret is configured | /mail/events |
+
+## 39 · AI search and student tools
+
+- Public `/tools` and `/search` offer optional natural-language suggestions via POST `/v1/admissions/tools/filters`. Edit or remove filters before opening the regular programme search. Only the selected search filters enter the URL.
+- `/programmes/{id}` links to `/me/tools?programme={id}`. Signed-in members use POST `/v1/admissions/tools/run` and GET or DELETE `/v1/admissions/tools/history`. Save is opt-in. The viewer shows up to 30 recent entries. Delete removes all entries for that member. Exports are local text files.
+- `/admin/ai` uses GET and POST `/v1/admissions/tools/admin` and POST `/v1/admissions/tools/admin/evaluate` for administrator or owner with MFA. Loading an old version requires an explicit save to publish. Disabling tools leaves history deletion and regular search available.
+
+## 40 · Student home and navigation
+
+- Public `/about`, `/faq`, `/help`, `/contact`, `/policies` and `/policies/{privacy,terms,refunds,accessibility,community}`. Help searches the local bilingual knowledge base. Contact directs students to private tickets and the existing correction form at `/report`. No booking, lead form or sales referral.
+- Public `/stories` displays approved original stories via `/v1/community/story/{empty-guid}`. Signed-in authors explicitly opt in and may withdraw. Separate anonymous experience counts retain their original consent. Existing moderation runs at `/admin/community`.
+- Member `/me` assembles existing member-specific admissions, learning, library, videos and notification APIs. `/me/support` lists, creates, replies and reopens via GET/POST `/v1/me/support`. Other members cannot read or write the thread.
+- Administrator or owner with MFA uses `/admin/support` and GET/POST `/v1/admin/support` to filter, reply and resolve. The same screen edits the menu and footer via POST `/v1/navigation`. GET is public. Only implemented destinations are selectable.

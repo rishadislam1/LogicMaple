@@ -122,6 +122,7 @@ export default function Account({ action }: { action: string }) {
       <pre>{setup.recoveryCodes.join('\n')}</pre>{link('sign-in')}
     </> : <>
       <p>{me.email}</p>
+      <p><a href="/me/inbox">{t('Inbox','ইনবক্স')}</a> · <a href="/me/settings/notifications">{t('Notification settings','বিজ্ঞপ্তি সেটিংস')}</a></p>
       <p><a href="/me/files">{t('My files','আমার ফাইল')}</a></p>
       <p><a href="/me/applications">{t('Application planner','আবেদন পরিকল্পনা')}</a></p>
       {me.roles.some(role => !['student','buyer','client'].includes(role)) &&

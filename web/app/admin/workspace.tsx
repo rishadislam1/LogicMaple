@@ -87,6 +87,9 @@ export default function Workspace({section, country}: {section:string; country?:
       </>}
       {data && !error && <p><a href="/admin/media/video">{t('Owned video','নিজস্ব ভিডিও')} ↗</a> · <a href="/admin/media/assets">{t('Media library','মিডিয়া লাইব্রেরি')} ↗</a></p>}
       {data && !error && <p><a href="/admin/commerce">{t('Orders and discounts','অর্ডার ও ছাড়')} ↗</a></p>}
+      {data && !error && <p><a href="/admin/notifications">{t('Notification delivery','বিজ্ঞপ্তি বিতরণ')} ↗</a></p>}
+      {data && !error && <p><a href="/admin/support">{t('Support and navigation','সহায়তা ও নেভিগেশন')}</a></p>}
+      {data && !error && <p><a href="/admin/ai">{t('Student tool settings','শিক্ষার্থী টুল সেটিংস')}</a></p>}
       {data && !error && <p><a href="/admin/community">{t('Community moderation','আলোচনা পর্যালোচনা')} ↗</a></p>}
       {data && !error && <p><a href="/admin/learning">{t('Academy management','একাডেমি পরিচালনা')} ↗</a></p>}
       {data && !error && <p><a href="/admin/media/hub">{t('Video editor','ভিডিও সম্পাদনা')} ↗</a></p>}

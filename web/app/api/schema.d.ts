@@ -78,6 +78,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/notifications/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UnsubscribeRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/admin/inbox": {
         parameters: {
             query?: never;
@@ -1967,7 +2004,10 @@ export interface paths {
             parameters: {
                 query?: {
                     after?: number | string;
+                    before?: number | string;
                     limit?: number | string;
+                    topic?: string;
+                    unread?: boolean;
                 };
                 header?: never;
                 path?: never;
@@ -2125,6 +2165,343 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactSettings"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveContact"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactSettings"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ContactSettings"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MailRecordPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/admin/log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    state?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MailLog"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/admin/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MailTemplate"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/admin/templates/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    language?: string;
+                };
+                header?: never;
+                path: {
+                    kind: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MailPreview"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/admin/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NewsEntry"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NewsDraft"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/notifications/admin/news/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["NewsDraft"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["NewsPreview"];
+                    };
                 };
             };
         };
@@ -2678,6 +3055,237 @@ export interface paths {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/tools/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": string;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            [key: string]: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/tools/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ToolInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolResult"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/tools/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolRecord"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": number | string;
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/tools/admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolAdmin"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ToolSettings"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolAdmin"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admissions/tools/admin/evaluate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": string;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolEvaluation"][];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -5799,6 +6407,186 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/navigation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SiteMenu"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SiteMenu"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SiteMenu"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/support": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                    resolved?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SupportTicket"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TicketChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SupportTicket"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/support": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number | string;
+                    resolved?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SupportTicket"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TicketChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SupportTicket"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/videos": {
         parameters: {
             query?: never;
@@ -7169,6 +7957,26 @@ export interface components {
             reviewBy: null | string;
             canSchedule: boolean;
         };
+        ContactChoices: {
+            language: string;
+            zone: string;
+            /** Format: time */
+            quietFrom: null | string;
+            /** Format: time */
+            quietTo: null | string;
+            cadence: string;
+            /** Format: int32 */
+            digestHour: number | string;
+            inboxOff: string[];
+            email: string[];
+        };
+        ContactSettings: {
+            /** Format: int32 */
+            revision: number | string;
+            choices: components["schemas"]["ContactChoices"];
+            emailAvailable: boolean;
+            suppressed: null | string;
+        };
         CostLine: {
             kind: string;
             /** Format: double */
@@ -8173,6 +8981,51 @@ export interface components {
             /** @default false */
             recovery: boolean;
         };
+        MailLog: {
+            items: components["schemas"]["MailLogEntry"][];
+            more: boolean;
+            totals: {
+                [key: string]: number | string;
+            };
+            /** Format: int32 */
+            optedIn: number | string;
+            /** Format: int32 */
+            suppressed: number | string;
+            /** Format: int32 */
+            optOuts: number | string;
+        };
+        MailLogEntry: {
+            mail: components["schemas"]["MailRecord"];
+            /** Format: uuid */
+            member: string;
+        };
+        MailPreview: {
+            subject: string;
+            text: string;
+            html: string;
+        };
+        MailRecord: {
+            /** Format: uuid */
+            id: string;
+            state: string;
+            /** Format: int32 */
+            notices: number | string;
+            /** Format: int32 */
+            attempts: number | string;
+            /** Format: date-time */
+            created: string;
+            /** Format: date-time */
+            finished: null | string;
+            reason: null | string;
+        };
+        MailRecordPage: {
+            items: components["schemas"]["MailRecord"][];
+            more: boolean;
+        };
+        MailTemplate: {
+            kind: string;
+            topic: string;
+        };
         MarkExam: {
             target: components["schemas"]["ExamTarget"];
             /** Format: uuid */
@@ -8216,6 +9069,24 @@ export interface components {
             version: number | string;
             terms: components["schemas"]["SourceTerms"];
         };
+        NewsDraft: {
+            /** Format: uuid */
+            id: string;
+            english: string;
+            bangla: string;
+            path: string;
+        };
+        NewsEntry: {
+            /** Format: uuid */
+            id: string;
+            english: string;
+            path: string;
+            state: string;
+            /** Format: int32 */
+            reached: number | string;
+            /** Format: date-time */
+            created: string;
+        };
         NewSource: {
             code: string;
             name: string;
@@ -8225,12 +9096,22 @@ export interface components {
             institutionId: null | string;
             terms: components["schemas"]["SourceTerms"];
         };
+        NewsPreview: {
+            /** Format: int32 */
+            audience: number | string;
+            /** Format: int32 */
+            emailAudience: number | string;
+            english: components["schemas"]["MailPreview"];
+            bangla: components["schemas"]["MailPreview"];
+        };
         NoticePage: {
             items: components["schemas"]["NoticeView"][];
             /** Format: int64 */
             latest: number | string;
             /** Format: int32 */
             unread: number | string;
+            /** @default false */
+            more: boolean;
         };
         NoticeView: {
             /** Format: uuid */
@@ -8242,6 +9123,10 @@ export interface components {
             /** Format: date-time */
             created: string;
             read: boolean;
+            /** @default  */
+            title: string;
+            /** @default  */
+            changes: string;
         };
         OrderReceipt: {
             /** Format: uuid */
@@ -8812,6 +9697,11 @@ export interface components {
             action: string;
             book: components["schemas"]["Tutorial"];
         };
+        SaveContact: {
+            /** Format: int32 */
+            revision: number | string;
+            choices: components["schemas"]["ContactChoices"];
+        };
         SavedChoice: {
             target: components["schemas"]["SavedTarget"];
             note: null | string;
@@ -8908,6 +9798,12 @@ export interface components {
         };
         SignedLink: {
             url: string;
+        };
+        SiteMenu: {
+            /** Format: int32 */
+            version: number | string;
+            header: string[];
+            footer: string[];
         };
         SiteNotice: {
             message: string;
@@ -9081,6 +9977,21 @@ export interface components {
         Subscription: {
             token: null | string;
         };
+        SupportMessage: {
+            staff: boolean;
+            text: string;
+            /** Format: date-time */
+            time: string;
+        };
+        SupportTicket: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            version: number | string;
+            subject: string;
+            status: string;
+            messages: components["schemas"]["SupportMessage"][];
+        };
         TeacherProfile: {
             /** Format: uuid */
             id: string;
@@ -9116,6 +10027,80 @@ export interface components {
             canPost: boolean;
             entries: components["schemas"]["ThreadEntry"][];
             summary: components["schemas"]["ExperienceCount"][];
+        };
+        TicketChange: {
+            /** Format: uuid */
+            id: null | string;
+            /** Format: int32 */
+            version: number | string;
+            subject: string;
+            message: string;
+            resolve: boolean;
+        };
+        ToolAdmin: {
+            current: components["schemas"]["ToolSettings"];
+            versions: components["schemas"]["ToolSettings"][];
+            /** Format: int32 */
+            requests: number | string;
+            /** Format: int32 */
+            units: number | string;
+            provider: boolean;
+            available: string[];
+        };
+        ToolEvaluation: {
+            test: string;
+            passed: boolean;
+        };
+        ToolInput: {
+            feature: string;
+            text: string;
+            /** Format: uuid */
+            programme: null | string;
+            external: boolean;
+            consent: boolean;
+            save: boolean;
+        };
+        ToolRecord: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            created: string;
+            feature: string;
+            text: string;
+            output: string;
+        };
+        ToolResult: {
+            feature: string;
+            output: string;
+            sources: components["schemas"]["ToolSource"][];
+            mode: string;
+            /** Format: int32 */
+            version: number | string;
+        };
+        ToolSettings: {
+            /** Format: int32 */
+            version: number | string;
+            enabled: boolean;
+            external: boolean;
+            /** Format: int32 */
+            daily: number | string;
+            /** Format: int32 */
+            budget: number | string;
+            prompt: string;
+            features: string[];
+        };
+        ToolSource: {
+            /** Format: uuid */
+            id: string;
+            field: string;
+            value: string;
+            url: string;
+            /** Format: date */
+            checked: string;
+            attribution: string;
+            /** Format: int32 */
+            cycle: number | string;
+            status: string;
         };
         TranscriptDraft: {
             /** Format: uuid */
@@ -9159,6 +10144,9 @@ export interface components {
             stage: number | string;
             language: string;
             parts: components["schemas"]["BookPart"][];
+        };
+        UnsubscribeRequest: {
+            token: string;
         };
         VaultFile: {
             /** Format: uuid */

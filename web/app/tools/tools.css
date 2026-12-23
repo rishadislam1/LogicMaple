@@ -1,0 +1,14 @@
+.lm-tools{margin-block:1.5rem;line-height:1.65;overflow-wrap:anywhere}
+.lm-tools :is(summary,button){cursor:pointer;font-weight:700}
+.lm-tools :is(input,textarea,select,button){font:inherit;max-width:100%;padding:.6rem;border-radius:.5rem;border:1px solid currentColor;color:inherit;background:var(--lm-bg,Canvas);box-sizing:border-box}
+.lm-tools :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin:.3rem 0 1rem}
+.lm-tools button{background:#080F1B;color:white;padding-inline:1rem}
+.lm-tools button:hover,.lm-tools summary:hover{text-decoration:underline;text-decoration-color:#FF4C2B;text-decoration-thickness:3px}
+.lm-tools button:disabled{opacity:.7;cursor:wait}
+.lm-tools label{display:block;margin-block:.6rem}
+.tool-chips,.tool-chips span{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.tool-chips span{border:1px solid #329DD2;padding:.5rem;border-radius:1rem;margin-block:.6rem}
+.tool-chips label{max-width:12rem}
+.lm-tools article{border-block-start:3px solid #329DD2;padding-block:1rem;margin-top:1rem}
+.lm-tools article p{white-space:pre-wrap}
+.lm-tools form{max-width:46rem}

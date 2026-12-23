@@ -1057,6 +1057,7 @@ try {
     await page.goto(base+'/programmes')
     await page.getByRole('link',{name:programme.title}).click()
     await page.getByRole('heading',{name:programme.title}).waitFor()
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     await page.locator('.programme-tabs a').nth(1).click()
     await page.getByText('Engineering rule').waitFor()
     await page.locator('.programme-tabs a').nth(2).click()

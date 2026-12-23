@@ -8,6 +8,7 @@ import { createDirectoryClient } from '../api/client'
 import { useSettings } from '../store'
 import { Panel } from '../ui'
 import { apiQuery, names, readSearch, searchUrl, type Initial, type SearchFields, type SearchResult, type SearchResults } from './model'
+import { Natural } from '../tools/natural'
 import { SearchBox } from './search-box'
 
 const api = createDirectoryClient()
@@ -108,6 +109,7 @@ export function SearchWorkspace({ fields, initial, initialBn }: { fields: Search
   return <div className="wrap catalogue-search">
     <h1>{t('Search LogicMaple', 'LogicMaple-এ খুঁজুন')}</h1>
     <SearchBox fields={fields}/>
+    <Natural/>
     <SaveSearch url={searchUrl({...fields,after:undefined})}/>
     <nav aria-label={t('Result groups', 'ফলাফলের বিভাগ')} className="search-groups">
       <a aria-current={!fields.kind ? 'page' : undefined} href={changeGroup()}>{t('All results', 'সব ফলাফল')}</a>

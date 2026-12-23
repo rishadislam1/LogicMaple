@@ -7,6 +7,7 @@ import type { components } from '../api/schema'
 import { useSettings } from '../store'
 import { levels, modalities, ruleKinds, tabs } from './labels'
 import '../catalogue/catalogue.css'
+import { ShareWhatsApp } from '../updates/share'
 import './programme.css'
 
 type Schema = components['schemas']
@@ -51,7 +52,7 @@ export default function Programmes({id, section = 'overview', q, institution, af
       <a href={institution ? '/universities/' + encodeURIComponent(institution) : '/universities'}>{t('Universities','বিশ্ববিদ্যালয়')}</a>
     </nav>
     <h1>{title}</h1>
-    {id && data && 'programme' in data && <Favourite kind="programmes" id={id}/>}
+    {id && data && 'programme' in data && <><Favourite kind="programmes" id={id}/><ShareWhatsApp path={'/programmes/'+id} title={title}/></>}
     {!id && <form action="/programmes" className="cat-search">
       {institution && <input type="hidden" name="institution" value={institution}/>}
       <label>{t('Programme or department','প্রোগ্রাম বা বিভাগ')}<input type="search" name="q" maxLength={120} defaultValue={q}/></label>
@@ -107,6 +108,7 @@ function ProgrammeDetail({data,section,bn}: {data:Schema['ProgrammeView']; secti
   return <>
     <p className="programme-byline">{programme.institution && <a href={'/universities/'+programme.institution.id}>{programme.institution.name}</a>}
       {' · '}{programme.department.name}{' · '}{year}–{year+1}</p>
+    <a className="cat-source" href={`/me/tools?programme=${programme.id}`}>{t('Ask about this programme','প্রোগ্রাম সম্পর্কে জিজ্ঞাসা করুন')}</a>
     <a className="cat-source" href={`/tools/eligibility?programme=${programme.id}`}>{t('Check eligibility', 'যোগ্যতা যাচাই করুন')}</a>
     <nav className="programme-tabs" aria-label={t('Programme sections','প্রোগ্রামের বিভাগ')}>
       {tabs.map(([key,en,local])=><a key={key} href={'/programmes/'+programme.id+'/'+key}

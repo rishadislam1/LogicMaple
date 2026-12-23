@@ -56,6 +56,7 @@ try{
     await page.waitForFunction(()=>document.querySelector('video')?.currentTime>0.2)
     await video.evaluate(v=>v.pause())
     assert.equal(await page.locator('.hub-tools input[type=checkbox]').isChecked(),false)
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     await audit()
     await go('/videos/watch/'+embed)
     await page.locator('.tube button').waitFor()

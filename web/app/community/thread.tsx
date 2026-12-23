@@ -24,7 +24,7 @@ function Thread({kind,topic}:{kind:string;topic:string}){
   const story=kind==='experience',privateRequest=kind==='correction',review=kind==='review'
   const categories:Record<string,string>={planning:t('Planning','পরিকল্পনা'),language:t('Language preparation','ভাষার প্রস্তুতি'),
     funding:t('Funding research','অর্থায়ন'),coursework:t('Coursework','পাঠ্যক্রম'),adjustment:t('Settling in','মানিয়ে নেওয়া')}
-  const title=story?t('Student experiences','শিক্ষার্থীর অভিজ্ঞতা'):privateRequest?t('Request a correction','সংশোধনের অনুরোধ'):
+  const title=kind==='story'?t('Original student stories','শিক্ষার্থীদের নিজস্ব গল্প'):story?t('Student experiences','শিক্ষার্থীর অভিজ্ঞতা'):privateRequest?t('Request a correction','সংশোধনের অনুরোধ'):
     review?t('Verified course reviews','যাচাইকৃত পর্যালোচনা'):kind==='qa'?t('Course Q&A','কোর্স প্রশ্নোত্তর'):t('Discussion','আলোচনা')
   useEffect(()=>{
     const controller=new AbortController()
@@ -65,6 +65,7 @@ function Thread({kind,topic}:{kind:string;topic:string}){
       {category?<><label>{t('What did you work on?','কোন বিষয়ে কাজ করেছেন?')}<select name="text">{Object.entries(categories).map(([v,k])=><option value={v} key={v}>{k}</option>)}</select></label>
         <label><input type="checkbox" name="consent" required/> {t('Include my experience in anonymous counts until I withdraw.','প্রত্যাহার করা পর্যন্ত বেনামে গণনায় সম্মতি দিচ্ছি।')}</label></>:
         <label>{label}<textarea required minLength={2} maxLength={1000} name="text" rows={3} defaultValue={action==='edit'?row?.text:''}/></label>}
+      {kind==='story'&&action==='post'&&<label><input type="checkbox" name="consent" required/> {t('I wrote this story and consent to public display after review until I withdraw it. Leave out personal details.','এই গল্প আমার লেখা। প্রত্যাহার করা পর্যন্ত পর্যালোচনার পর প্রকাশে সম্মত। ব্যক্তিগত তথ্য বাদ দিন।')}</label>}
       <button disabled={busy}>{t('Submit','জমা দিন')}</button>
     </form>
   }
@@ -80,9 +81,9 @@ function Thread({kind,topic}:{kind:string;topic:string}){
       {interact&&!row.mine&&<>
         <button disabled={busy} aria-pressed={row.liked} onClick={()=>act('like',row)}>{row.liked?t('Unlike','সরান'):t('Like','পছন্দ')}</button>
         {!row.reported&&<details><summary>{t('Report','রিপোর্ট')}</summary>{compose(t('Reason','কারণ'),'report',row)}</details>}</>}
-      {interact&&data?.canPost&&depth<5&&<details><summary>{t('Reply','উত্তর')}</summary>{compose(t('Your reply','আপনার উত্তর'),'post',row)}</details>}
+      {kind!=='story'&&interact&&data?.canPost&&depth<5&&<details><summary>{t('Reply','উত্তর')}</summary>{compose(t('Your reply','আপনার উত্তর'),'post',row)}</details>}
       {row.mine&&row.state!=='withdrawn'&&<>
-        {!story&&!data?.blocked&&['pending','approved'].includes(row.state)&&<details><summary>{t('Edit','সম্পাদনা')}</summary>{compose(t('Revised text','সংশোধিত লেখা'),'edit',row)}</details>}
+        {kind!=='story'&&!story&&!data?.blocked&&['pending','approved'].includes(row.state)&&<details><summary>{t('Edit','সম্পাদনা')}</summary>{compose(t('Revised text','সংশোধিত লেখা'),'edit',row)}</details>}
         {row.state==='rejected'&&<details><summary>{t('Appeal','আপিল')}</summary>{compose(t('Why reconsider?','পুনর্বিবেচনার কারণ'),'appeal',row)}</details>}
         <button disabled={busy} onClick={()=>act('withdraw',row)}>{t('Withdraw','প্রত্যাহার')}</button></>}
       {rows.some(x=>x.parent===row.id)&&<ul>{rows.filter(x=>x.parent===row.id).reverse().map(x=>entry(x,depth+1))}</ul>}

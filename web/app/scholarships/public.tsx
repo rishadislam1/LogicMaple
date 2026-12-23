@@ -6,6 +6,7 @@ import { api, eligibilityHeaders } from '../eligibility/client'
 import { Favourite } from '../saved/actions'
 import { coverage, certainty, kinds, type Schema, type T } from './model'
 import '../catalogue/catalogue.css'
+import { ShareWhatsApp } from '../updates/share'
 import './awards.css'
 
 function useTranslation():T {
@@ -79,7 +80,7 @@ export function AwardDetail({id}:{id:string}) {
       <button onClick={()=>location.reload()}>{t('Retry','আবার চেষ্টা করুন')}</button>}</p> : <>
       <h1>{a.title}</h1>
       <a href={providerLink(a)}>{a.provider.name}</a> · {a.cycle}
-      <Favourite kind="scholarships" id={id}/>
+      <Favourite kind="scholarships" id={id}/><ShareWhatsApp path={'/scholarships/'+id} title={a.title}/>
       <h2>{t('What this award covers','বৃত্তির সুবিধা')}</h2>
       <Coverage a={a}/>
       <p>{t('Places','আসন')} · {a.quota ?? unknown}</p>

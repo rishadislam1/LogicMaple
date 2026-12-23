@@ -40,6 +40,7 @@ try{
     const title=n=>page.locator('article h2').filter({hasText:'Session '+n}).waitFor()
     await title(0)
     const bookmark=page.url()
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     await audit()
     if(process.env.LM_SCREENSHOTS)await page.screenshot({path:process.env.LM_SCREENSHOTS+'/tutorial-'+width+'.png',fullPage:true})
     await page.locator('aside input').fill('Session 5')

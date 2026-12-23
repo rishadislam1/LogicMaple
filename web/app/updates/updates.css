@@ -1,0 +1,45 @@
+/* Scoped to the notification screens. Palette values follow the approved brand tokens. */
+.updates{
+  --lm-ink:#0A1A3C;--lm-midnight:#03122D;--lm-blue:#015CFE;--lm-surface:#FFFFFF;--lm-text:#0A1A3C;--lm-muted:#475569;--lm-link:#0049CF;
+  --lm-action:#015CFE;--lm-on-action:#FFFFFF;--lm-action-hover:#0049CF;--lm-focus:#015CFE;--line:#DCE8FF;
+  width:min(100%,54rem);margin:2rem auto;padding:clamp(1rem,4vw,2.25rem);background:var(--lm-surface);color:var(--lm-text);
+  border:1px solid var(--line);border-radius:16px;line-height:1.6;overflow-wrap:anywhere}
+[data-theme=dark] .updates{
+  --lm-surface:#102449;--lm-text:#FFFFFF;--lm-muted:#DCE8FF;--lm-link:#00D9FB;--lm-action:#00D9FB;--lm-on-action:#03122D;
+  --lm-action-hover:#DCE8FF;--lm-focus:#00D9FB;--line:#3A5080}
+.updates .wordmark{color:var(--lm-text)}
+.updates .wordmark span{color:var(--lm-link)}
+.updates form>button{margin-top:1rem}
+.updates h1{font-size:clamp(1.7rem,5vw,2.3rem);margin-block:.5rem 1rem}
+.updates h2{font-size:1.25rem;margin-block:2rem .75rem}
+.updates h3{font-size:1rem;letter-spacing:0;line-height:1.4}
+.updates p{color:var(--lm-muted);margin-block:.4rem}
+.updates a{color:var(--lm-link);text-decoration:underline;text-underline-offset:3px}
+.updates nav,.updates .row{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.updates nav a,.updates .row>a{display:inline-flex;align-items:center;min-height:44px}
+.updates button{min-height:44px;padding:.5rem 1rem;border-radius:9px;font-weight:650;background:var(--lm-action);color:var(--lm-on-action)}
+.updates button:hover{background:var(--lm-action-hover)}
+.updates button.quiet{background:transparent;color:var(--lm-link);border:1px solid currentColor}
+.updates button:disabled{opacity:.6;cursor:default}
+.updates :is(select,input:not([type=checkbox]),textarea){display:block;width:100%;min-height:44px;margin-top:.35rem;padding:.5rem .65rem;
+  color:var(--lm-text);background:var(--lm-surface);border:1px solid var(--lm-muted);border-radius:9px;font:inherit}
+.updates label{font-weight:600;min-width:0}
+.updates input[type=checkbox]{width:22px;height:22px;accent-color:var(--lm-action)}
+.updates .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;align-items:start}
+.updates fieldset{border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1.25rem 0;min-width:0}
+.updates legend{font-weight:700;padding-inline:.4rem}
+.updates .topic{display:grid;grid-template-columns:1fr auto auto;gap:.25rem 1rem;align-items:center;padding:.4rem 0;border-top:1px solid var(--line)}
+.updates .topic label{display:flex;gap:.45rem;align-items:center;min-height:44px;font-weight:500}
+.updates .list{list-style:none;padding:0;margin:1rem 0}
+.updates .list li{padding:1rem 0;border-top:1px solid var(--line)}
+.updates .list li[data-read=false]{border-inline-start:4px solid var(--lm-action);padding-inline-start:.9rem}
+.updates .list time,.updates .meta{font-size:.9rem;color:var(--lm-muted)}
+.updates .notice{border:1px solid var(--lm-action);border-radius:12px;padding:.75rem 1rem;margin-block:1rem}
+.updates pre{white-space:pre-wrap;font:inherit;margin:0;padding:1rem;border:1px solid var(--line);border-radius:12px}
+.updates iframe{width:100%;height:28rem;border:1px solid var(--line);border-radius:12px;background:#FFFFFF}
+.updates .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem;margin:1rem 0;padding:0}
+.updates .totals div{border:1px solid var(--line);border-radius:12px;padding:.75rem}
+.updates .totals dt{color:var(--lm-muted);font-size:.9rem}
+.updates .totals dd{margin:0;font-size:1.5rem;font-weight:700}
+.updates :focus-visible{outline:3px solid var(--lm-focus);outline-offset:3px}
+@media(max-width:30rem){.updates .topic{grid-template-columns:1fr 1fr}.updates .topic strong{grid-column:1/-1}}

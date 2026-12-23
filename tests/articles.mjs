@@ -42,6 +42,7 @@ export async function articles(browser,base,audit,noOverflow){
     await audit(page);await noOverflow(page)
     await page.locator('.story h2 a').click()
     await page.locator('.reading table').waitFor()
+    assert.equal(new URL(await page.locator('a.share-public').getAttribute('href')).searchParams.get('text').split('\n')[1],new URL(page.url()).origin+new URL(page.url()).pathname)
     assert.equal(await page.locator('.reading script').count(),0)
     assert.equal(await page.locator('.reading code').textContent(),content.blocks[5].text)
     await audit(page);await noOverflow(page)

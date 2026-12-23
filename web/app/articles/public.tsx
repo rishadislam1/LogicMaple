@@ -9,6 +9,7 @@ import {Notes} from '../me/reading/notes'
 import {Folio} from '../reader/folio'
 import {Reading} from './reading'
 import '../catalogue/catalogue.css'
+import {ShareWhatsApp} from '../updates/share'
 import './articles.css'
 
 function useText(){
@@ -77,6 +78,7 @@ export function Reader({language,slug,initial}:{language:string;slug:string;init
     <div className="cat-buttons"><a href="/articles">{t('All articles','সব প্রবন্ধ')}</a>
       {data?.translations.map(a=><a key={a.id} lang={a.language} href={href(a)}>{a.title}</a>)}
       {data&&<button onClick={()=>window.print()}>{t('Print article','প্রিন্ট')}</button>}
+      {a&&<ShareWhatsApp path={href(a)} title={a.title}/>}
     </div>
     {data?<><p>{data.edition.release?.slice(0,10)}</p><Folio personal={<Notes title={data.edition.content.title}/>} key={slug} title={a?.series||data.edition.content.title}
         page={Number(pos?.page??1)} total={Number(pos?.total??1)} previous={edge(pos?.previous)} next={edge(pos?.next)}>

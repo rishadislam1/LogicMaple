@@ -7,6 +7,7 @@ import {useSettings} from '../store'
 import {OwnedPlayer} from '../media/player/player'
 import {download,ticket} from '../media/access'
 import {onForget} from '../me/reading/session'
+import {ShareWhatsApp} from '../updates/share'
 import './academy.css'
 import {AddItem} from '../cart/items'
 
@@ -76,7 +77,7 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
     </header>
     <p role="status">{message}</p>
     {error?<button onClick={()=>location.reload()}>{t('Unavailable. Retry','আবার চেষ্টা করুন')}</button>:!offers||wish&&!checked?<p>{t('Loading…','লোড হচ্ছে…')}</p>:
-      detail?<>{selected?<><div className="academy-bar"><strong>{price(selected)}</strong>{heart(selected)}<AddItem offer={selected}/>
+      detail?<>{selected?<><div className="academy-bar"><strong>{price(selected)}</strong>{heart(selected)}<AddItem offer={selected}/><ShareWhatsApp path={link(selected)} title={selected.title}/>
         {selected.preview&&<button className="primary" onClick={()=>play(!playing)}>{playing?t('Close preview','বন্ধ করুন'):t('Free preview','ফ্রি প্রিভিউ')}</button>}</div>
         <p>{selected.language.toUpperCase()} · {selected.level} · {selected.minutes} {t('minutes','মিনিট')} · {t('Edition','সংস্করণ')} {selected.edition}</p>
         {selected.preview&&playing&&<OwnedPlayer id={selected.preview}/>}

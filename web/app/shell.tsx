@@ -5,7 +5,9 @@ import { ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useDispatch } from 'react-redux'
 import { NotificationBell } from './notifications'
-import { realtime } from './realtime'
+import { labels, defaults } from './site/links'
+import type { Schema } from './articles/model'
+import { realtime, useRealtime } from './realtime'
 import { createDirectoryClient } from './api/client'
 import { Brand } from './brand'
 import { currencies } from './preferences'
@@ -13,14 +15,12 @@ import { usePreferences, useSettings } from './store'
 import { SearchBox } from './search/search-box'
 import { Panel, Toast } from './ui'
 
-function Links({ close }: { close?: () => void }) {
-  const i = useSettings().language === 'bn' ? 1 : 0
-  const links = [
-    ['/search', 'Explore', 'অনুসন্ধান'], ['/countries', 'Countries', 'দেশ'],
-    ['/scholarships', 'Scholarships', 'বৃত্তি'], ['/deadlines', 'Deadlines', 'সময়সীমা'], ['/tools/eligibility', 'Eligibility', 'যোগ্যতা'],
-    ['/#free-learning', 'Free learning', 'বিনামূল্যের শেখা'],
-  ]
-  return links.map(([href, en, bn]) => <a key={href} href={href} onClick={close}>{i ? bn : en}</a>)
+function Links({items,close}:{items:string[];close?:()=>void}){
+  const bn=useSettings().language==='bn'
+  const {session}=useRealtime()
+  return items.map(key=>labels[key]&&(
+    key==='me'&&session==='visitor'?<a key={key} href="/auth/sign-in" onClick={close}>{bn?'সাইন ইন':'Sign in'}</a>:
+    <a key={key} href={'/'+key} onClick={close}>{labels[key][bn?1:0]}</a>))
 }
 
 type Section = 'menu' | 'search' | 'preferences'
@@ -41,6 +41,14 @@ function PublicShell({ children, home, footerBrand }: { children: ReactNode; hom
   const save = usePreferences()
   const bn = language === 'bn'
   const [panel, setPanel] = useState<Section>()
+  const [menu,changeMenu]=useState<Schema['SiteMenu']>(defaults)
+  useEffect(()=>{
+    const controller=new AbortController()
+    createDirectoryClient().GET('/v1/navigation',{signal:controller.signal}).then(({data})=>{
+      if(data?.header?.length&&data.footer?.length)changeMenu(data)
+    }).catch(()=>changeMenu(defaults))
+    return ()=>controller.abort()
+  },[])
   const [announcement, announce] = useState('')
   useEffect(() => {
     createDirectoryClient().GET('/v1/site').then(({data}) => announce(data?.message ?? ''))
@@ -71,7 +79,7 @@ function PublicShell({ children, home, footerBrand }: { children: ReactNode; hom
     <a className="skip" href="#main">{bn ? 'মূল বিষয়বস্তুতে যান' : 'Skip to content'}</a>
     <header><div className={'wrap top' + (home ? ' top-home' : '')}>
       <div className="header-brand"><Brand /></div>
-      <nav aria-label={bn ? 'প্রধান' : 'Primary'}><Links /></nav>
+      <nav aria-label={bn ? 'প্রধান' : 'Primary'}><Links items={menu.header}/></nav>
       <div className="utilities">
         <NotificationBell />
         <button className="icon" aria-label={titles.search} aria-keyshortcuts="/" aria-haspopup="dialog"
@@ -89,11 +97,11 @@ function PublicShell({ children, home, footerBrand }: { children: ReactNode; hom
     <main id="main" tabIndex={-1}>{children}</main>
     <footer><div className="wrap foot">
       {footerBrand && <Brand full />}
-      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links /><a href="/cart">{bn?'কার্ট':'Cart'}</a><a href="/me/learning">{bn?'আমার কোর্স':'My courses'}</a><a href="/stories">{bn?'অভিজ্ঞতা':'Experiences'}</a><a href="/report">{bn?'সংশোধন':'Corrections'}</a><a href="/me/orders">{bn?'অর্ডার':'Orders'}</a><a href="/courses">{bn?'একাডেমি':'Academy'}</a><a href="/videos">{bn?'ভিডিও':'Videos'}</a><a href="/tutorials">{bn ? 'টিউটোরিয়াল' : 'Tutorials'}</a><a href="/articles">{bn ? 'প্রবন্ধ' : 'Articles'}</a><a href="/me/reading">{bn ? 'আমার পাঠাগার' : 'My reading'}</a><a href="/me/saved">{bn ? 'তালিকা' : 'Shortlists'}</a><a href="/me/settings">{bn ? 'অ্যাকাউন্ট' : 'Account'}</a></nav>
+      <nav aria-label={bn ? 'ফুটার' : 'Footer'}><Links items={menu.footer}/></nav>
       {preferences}
     </div></footer>
     {panel && <Panel key={panel} title={titles[panel]} close={close} drawer={panel === 'menu'}>
-      {panel === 'menu' && <><Brand /><nav aria-label={titles.menu}><Links close={close} /></nav>{preferences}</>}
+      {panel === 'menu' && <><Brand /><nav aria-label={titles.menu}><Links items={[...new Set([...menu.header,'help','me'])]} close={close} /></nav>{preferences}</>}
       {panel === 'search' && <SearchBox/>}
       {panel === 'preferences' && <form className="settings" onSubmit={event => {
         event.preventDefault()
