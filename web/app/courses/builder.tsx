@@ -7,6 +7,32 @@ import {onForget} from '../me/reading/session'
 import {OwnedPlayer} from '../media/player/player'
 import './academy.css'
 
+function Reports({bn}:{bn:boolean}){
+  const [rows,set]=useState<Schema['ClassReport'][]>()
+  const [error,fail]=useState(false)
+  const request=useRef<AbortController|null>(null)
+  useEffect(()=>{
+    const clear=onForget(()=>{request.current?.abort();set(undefined)})
+    return ()=>{clear();request.current?.abort()}
+  },[])
+  async function load(){
+    request.current?.abort()
+    const controller=new AbortController()
+    request.current=controller
+    const {signal}=controller
+    fail(false)
+    try{
+      const r=await api.GET('/v1/courses/studio/progress',{signal,cache:'no-store'})
+      if(!signal.aborted){set(r.data);fail(!r.data)}
+    }catch{if(!signal.aborted)fail(true)}
+  }
+  return <section><button onClick={load}>{bn?'অগ্রগতি প্রতিবেদন':'View completion report'}</button>
+    {error&&<p role="alert">{bn?'আবার চেষ্টা করুন':'Unable to load. Try again.'}</p>}
+    {rows?.length===0&&<p>{bn?'এখনও কেউ শুরু করেননি':'No recorded starts yet.'}</p>}
+    {rows?.map(r=><details key={r.product+r.edition}><summary>{r.title} · #{r.edition} · {r.finished}/{r.learners} {bn?'সম্পন্ন':'completed'} · {r.average}% {bn?'গড় অগ্রগতি':'mean progress'}</summary>
+      <p>{bn?'শিক্ষার্থী অগ্রগতি':'Individual progress (anonymous)'} · {r.progress.join('%, ')}%</p></details>)}</section>
+}
+
 type Draft=Schema['CourseDraft']
 type Version=Schema['CourseVersion']
 const studio='/v1/courses/studio'
@@ -101,7 +127,7 @@ export function Builder({admin=false}:{admin?:boolean}){
     <select value={value??''} onChange={e=>edit(d=>fn(d,e.target.value||null))}><option value="">—</option>
       {assets.filter(f=>f.kind===kind).map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
   return <section className="academy"><title>{title}</title><nav><a href="/courses">LogicMaple Academy</a>{space.admin&&<a href="/admin/learning">{t('Administration','প্রশাসন')}</a>}</nav>
-    <h1>{title}</h1><p role="status" className="academy-status">{message}</p>
+    <h1>{title}</h1><Reports bn={bn}/><p role="status" className="academy-status">{message}</p>
     <fieldset disabled={busy}>
     {admin&&<details><summary>{t('Manage instructors','প্রশিক্ষক পরিচালনা')}</summary>
       {teachers.map(p=><button key={p.id} onClick={()=>teacher(p)}>{p.name} {p.active?'':'· inactive'}</button>)}
@@ -162,6 +188,7 @@ export function Builder({admin=false}:{admin?:boolean}){
           {s.lessons.map((l,j)=><details key={l.id}><summary>{j+1} · {l.title||t('New lesson','নতুন পাঠ')}</summary>
             {field(t('Lesson title','পাঠের নাম'),l.title,(d,v)=>d.sections[i].lessons[j].title=v)}
             {field(t('Minutes','মিনিট'),l.minutes,(d,v)=>d.sections[i].lessons[j].minutes=Number(v),'number')}
+            {field(t('Tutorial book ID (optional)','বই আইডি'),l.book??'',(d,v)=>d.sections[i].lessons[j].book=v.trim()||null)}
             {field(t('Lesson text','পাঠ'),l.body,(d,v)=>d.sections[i].lessons[j].body=v,'long')}
             {video('lesson',l.video,(d,v)=>d.sections[i].lessons[j].video=v)}
             {assets.filter(f=>f.kind==='resource').map(f=><label key={f.id}><input type="checkbox" checked={l.resources.includes(f.id)} onChange={e=>edit(d=>d.sections[i].lessons[j].resources=e.target.checked?[...l.resources,f.id]:l.resources.filter(id=>id!==f.id))}/>{f.label}</label>)}

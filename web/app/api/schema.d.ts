@@ -5019,6 +5019,140 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/courses/learning": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudyCard"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/learning/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    lesson?: string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudyView"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["StudyCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudyView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ClassReport"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses/{id}/content": {
         parameters: {
             query?: never;
@@ -6523,6 +6657,20 @@ export interface components {
             code: string;
             names: components["schemas"]["LocalizedName"][];
         };
+        ClassReport: {
+            /** Format: uuid */
+            product: string;
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: int32 */
+            learners: number | string;
+            /** Format: int32 */
+            finished: number | string;
+            /** Format: double */
+            average: number | string;
+            progress: (number | string)[];
+        };
         ComparisonLink: {
             /** Format: uuid */
             token: string;
@@ -6689,6 +6837,8 @@ export interface components {
             /** Format: uuid */
             video: null | string;
             resources: string[];
+            /** Format: uuid */
+            book?: null | string;
         };
         CourseOffer: {
             /** Format: uuid */
@@ -8271,6 +8421,39 @@ export interface components {
             convertedFirst: null | components["schemas"]["BudgetPeriod"];
             convertedDegree: null | components["schemas"]["BudgetPeriod"];
         };
+        StudyCard: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: int32 */
+            latest: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: int32 */
+            completed: number | string;
+            /** Format: int32 */
+            total: number | string;
+            /** Format: uuid */
+            resume: string;
+            /** Format: date-time */
+            due: null | string;
+            zone: string;
+        };
+        StudyCommand: {
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: int32 */
+            edition: number | string;
+            action: string;
+            /** Format: uuid */
+            lesson: null | string;
+            note: null | string;
+            /** Format: date-time */
+            due: null | string;
+            zone: null | string;
+        };
         StudyGuide: {
             country: string;
             language: string;
@@ -8293,6 +8476,14 @@ export interface components {
             /** Format: date */
             reviewBy: string;
             exceptions: components["schemas"]["GuideException"][];
+        };
+        StudyView: {
+            card: components["schemas"]["StudyCard"];
+            course: components["schemas"]["CourseDraft"];
+            finished: string[];
+            notes: {
+                [key: string]: string;
+            };
         };
         Subscription: {
             token: null | string;

@@ -82,7 +82,7 @@ export function Payment({order,admin,changed}:{order:Receipt;admin:boolean;chang
         {button('reconcile',t('Reconcile payment','পেমেন্ট যাচাই'))}
       </>}
       {paid&&!admin&&order.totals.lines.flatMap(l=>l.grants).map(g=><p key={g.product.id}>
-        <a href={'/courses/'+g.product.id}>{t('Open course','কোর্স খুলুন')} · #{g.edition}</a></p>)}
+        <a href={'/me/learning/'+g.product.id}>{t('Open course','কোর্স খুলুন')} · #{g.edition}</a></p>)}
       {data.pendingRefund?<><p>{t('Refund awaiting provider confirmation','ফেরত যাচাই চলছে')}</p>{admin&&button('reconcile',t('Check refund','ফেরত যাচাই'))}</>:paid&&<>
         {request&&<p>{t('Refund requested','ফেরত চাওয়া হয়েছে')}</p>}
         {!admin&&!request&&Number(order.totals.total)>0&&button('request',t('Request refund','ফেরত চাই'))}

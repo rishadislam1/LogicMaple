@@ -88,9 +88,11 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
         {selected.outline.map((s,i)=><details key={i}><summary>{s.title}</summary><ol>{s.lessons.map((x,j)=><li key={j}>{x}</li>)}</ol></details>)}
         {selected.faq.map((f,i)=><details key={i}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</>:<p>{t('Unavailable in the catalogue.','তালিকায় নেই।')}</p>}
         {!selected?.includes.length&&<button disabled={busy} onClick={open}>{t('Open enrolled course','ভর্তি হওয়া কোর্স খুলুন')}</button>}
-        {content&&<section><h2>{content.title}</h2>{content.sections.map((s,i)=><div key={i}><h3>{s.title}</h3>
-          {s.lessons.map(l=><button key={l.id} onClick={()=>select(l.id)}>{l.title} · {l.minutes} min</button>)}</div>)}
+        {content&&<section><h2>{content.title}</h2>
+          <a href={'/me/learning/'+content.id}>{t('Continue learning','পড়া চালিয়ে যান')} →</a>{content.sections.map((s,i)=><div key={i}><h3>{s.title}</h3>
+          {s.lessons.map(l=><button key={l.id} disabled={!l.body&&!l.video&&!l.book} onClick={()=>select(l.id)}>{l.title} · {l.minutes} min</button>)}</div>)}
           {lesson&&<article><h3>{lesson.title}</h3><p style={{whiteSpace:'pre-wrap'}}>{lesson.body}</p>
+            {lesson.book&&<a href={'/tutorials/'+lesson.book}>{t('Read book','বই পড়ুন')}</a>}
             {lesson.video&&<OwnedPlayer key={lesson.video} id={lesson.video}/>}
             {lesson.resources.map((r,i)=><button key={r} onClick={()=>ticket(r,'original').then(download).catch(()=>say(login))}>{t('Resource','উপকরণ')} {i+1} ↓</button>)}</article>}
         </section>}</>:wish&&!saved?sign:<>

@@ -340,3 +340,14 @@ Order creation records the proposed grants and never activates access or calls a
 | /admin/commerce | Finance with MFA, order lookup, reconciliation, review, line or balance refunds and disputes | GET and POST /v1/retail/admin/orders/{id}/payment |
 | /api/payments/ssl/return/{id} | Public GET or POST, redirects to private receipt without settling | /payments/ssl/return/{id} |
 | /api/payments/ssl/ipn/{id} | Public form POST, server validation before settlement | /payments/ssl/ipn/{id} |
+
+## 35 · Enrolled learning
+
+| Route | Audience and behaviour | API |
+| --- | --- | --- |
+| /me/learning | My courses and resume links from current course and bundle grants | GET /v1/courses/learning |
+| /me/learning/{id} | Enrolled learner overview, prerequisites, edition upgrade and next study session | GET and POST /v1/courses/learning/{id} |
+| /me/learning/{id}/{lesson} | Enrolled learner with prior lessons complete. Private notes, transcript, owned player, resources, tutorial reader link and completion | GET /v1/courses/learning/{id}?lesson={lesson}, POST /v1/courses/learning/{id} |
+| /studio and /admin/learning | Active instructor for own editions or administrator. Anonymous progress, mean percentage and completion counts | GET /v1/courses/studio/progress |
+
+The course detail content endpoint uses the same edition and omits locked lesson payloads. Study reminders open the course overview.

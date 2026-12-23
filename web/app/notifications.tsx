@@ -7,6 +7,10 @@ import { Panel } from './ui'
 import { linkText, useMarkReadMutation, useNoticesQuery, useRealtime, type Notice } from './realtime'
 
 function describe(notice: Notice, bn: boolean) {
+  if (notice.kind === 'study-reminder') return {
+    text: bn ? 'পড়ার সময় হয়েছে।' : 'Your study session is due.',
+    href: '/me/learning/'+encodeURIComponent(notice.detail), action: bn ? 'পড়ুন' : 'Continue learning',
+  }
   if (notice.kind === 'order-receipt') return {
     text: bn ? 'অর্ডারের রসিদ হালনাগাদ হয়েছে।' : 'Your order receipt has been updated.',
     href: '/me/orders/'+encodeURIComponent(notice.detail)+'/invoice', action: bn ? 'রসিদ দেখুন' : 'View receipt',

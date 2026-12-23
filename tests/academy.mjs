@@ -50,6 +50,7 @@ try{
       }
       if(member&&p.endsWith('/wishlist'))return json(req.method()==='POST'?[course]:[])
       if(member&&p.endsWith('/content'))return json(draft)
+      if(admin&&p.endsWith('/studio/progress'))return json([{product:course,title:offer.title,edition:3,learners:2,finished:1,average:75,progress:[50,100]}])
       if(admin&&p.endsWith('/studio')){
         const version={id:course,title:offer.title,revision:3,state:'draft',written:'2026-01-01',feedback:''}
         if(req.method()==='POST'){submitted=req.postDataJSON();return json({...version,revision:4})}
@@ -90,6 +91,9 @@ try{
     await page.getByText(/Access denied/).waitFor()
     admin=true
     await page.goto(base+'/admin/learning')
+    await page.getByText(t('View completion report','অগ্রগতি প্রতিবেদন')).click()
+    await page.getByText(/1\/2 .*75%/).click()
+    await page.getByText(/50%, 100%/).waitFor()
     await page.getByText(/Solar design · draft/).click()
     await page.getByText(t('Add section','অংশ যোগ করুন'),{exact:true}).click()
     await page.getByLabel(t('Section title','অংশের নাম'),{exact:true}).last().fill('New section')
