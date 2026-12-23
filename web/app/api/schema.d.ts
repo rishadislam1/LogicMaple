@@ -4553,6 +4553,310 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseOffer"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    edition?: number | string;
+                };
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseDraft"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/wishlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string[];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["WishlistChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": string[];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseWorkspace"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CourseChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseVersion"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/{id}/{revision}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    revision: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseDraft"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/{id}/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CourseAsset"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/instructors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TeacherProfile"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TeacherProfile"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/videos": {
         parameters: {
             query?: never;
@@ -5871,6 +6175,113 @@ export interface components {
             revision: number | string;
             /** Format: date-time */
             updatedUtc: string;
+        };
+        CourseAsset: {
+            /** Format: uuid */
+            id: string;
+            label: string;
+            kind: string;
+        };
+        CourseChange: {
+            /** Format: int32 */
+            expected: number | string;
+            action: string;
+            draft: components["schemas"]["CourseDraft"];
+            /** Format: date-time */
+            release: null | string;
+            feedback: string;
+        };
+        CourseDraft: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            instructor: string;
+            title: string;
+            summary: string;
+            subject: string;
+            language: string;
+            level: string;
+            outcomes: string[];
+            prerequisites: string[];
+            faq: components["schemas"]["CourseFaq"][];
+            prices: components["schemas"]["CoursePrice"][];
+            /** Format: uuid */
+            preview: null | string;
+            sections: components["schemas"]["CourseSection"][];
+            includes: string[];
+            /** Format: int32 */
+            rank: number | string;
+        };
+        CourseFaq: {
+            question: string;
+            answer: string;
+        };
+        CourseLesson: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: int32 */
+            minutes: number | string;
+            body: string;
+            /** Format: uuid */
+            video: null | string;
+            resources: string[];
+        };
+        CourseOffer: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            edition: number | string;
+            teacher: string;
+            bio: string;
+            title: string;
+            summary: string;
+            subject: string;
+            language: string;
+            level: string;
+            outcomes: string[];
+            prerequisites: string[];
+            faq: components["schemas"]["CourseFaq"][];
+            prices: components["schemas"]["CoursePrice"][];
+            /** Format: uuid */
+            preview: null | string;
+            outline: components["schemas"]["CourseOutline"][];
+            includes: string[];
+            /** Format: int32 */
+            minutes: number | string;
+            /** Format: int32 */
+            rank: number | string;
+        };
+        CourseOutline: {
+            title: string;
+            lessons: string[];
+        };
+        CoursePrice: {
+            currency: string;
+            /** Format: double */
+            amount: number | string;
+        };
+        CourseSection: {
+            title: string;
+            lessons: components["schemas"]["CourseLesson"][];
+        };
+        CourseVersion: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: int32 */
+            revision: number | string;
+            state: string;
+            /** Format: date-time */
+            written: string;
+            /** Format: date-time */
+            release: null | string;
+            feedback: string;
+        };
+        CourseWorkspace: {
+            admin: boolean;
+            teachers: components["schemas"]["TeacherProfile"][];
+            versions: components["schemas"]["CourseVersion"][];
         };
         CoverageCell: {
             destination: string;
@@ -7299,6 +7710,15 @@ export interface components {
         Subscription: {
             token: null | string;
         };
+        TeacherProfile: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            bio: string;
+            active: boolean;
+            /** Format: int32 */
+            revision: number | string;
+        };
         TranscriptDraft: {
             /** Format: uuid */
             template: null | string;
@@ -7384,6 +7804,11 @@ export interface components {
             /** Format: double */
             seconds: number | string;
             notes: components["schemas"]["VideoNote"][];
+        };
+        WishlistChange: {
+            /** Format: uuid */
+            id: string;
+            save: boolean;
         };
         Workspace: {
             sections: string[];

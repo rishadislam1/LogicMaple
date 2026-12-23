@@ -1,0 +1,26 @@
+.academy{width:min(1120px,92%);margin:2rem auto 5rem;color:var(--lm-text);line-height:1.6;overflow-wrap:anywhere}
+.academy nav,.academy-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin:1rem 0}
+.academy nav a:first-child{margin-inline-end:auto;font-weight:750}
+.academy-hero{padding:clamp(1.3rem,5vw,4.4rem);border-radius:1rem;background:#080F1B;color:white;border-inline-start:7px solid #FF4C2B}
+.academy-hero strong{color:#329DD2;letter-spacing:.06em}
+.academy-hero h1{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.03em;line-height:1.15;color:white;margin:.6em 0}
+.academy-hero :is(a,p){max-width:65ch;color:white}
+.academy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.5rem}
+.academy-grid article{border-top:4px solid #329DD2;padding:1rem 0;display:flex;flex-direction:column}
+.academy-grid article:nth-child(3n+2){border-color:#FF4C2B}
+.academy-grid article .academy-bar{margin-top:auto;justify-content:space-between}
+.academy-grid h2{margin:.5rem 0}
+.academy small{font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.academy :is(button,input:not([type=checkbox]),select,textarea){max-width:100%;min-width:0;min-height:44px;font:inherit;padding:.55rem .8rem;border-radius:.6rem;background:var(--lm-surface);border:1px solid currentColor;color:var(--lm-text);box-sizing:border-box}
+.academy button{cursor:pointer;margin:.25rem .2rem .25rem 0;white-space:normal}
+.academy button:is(.primary,:hover,[aria-pressed=true]){background:#329DD2;color:#080F1B}
+.academy button:disabled{opacity:.65;cursor:default}
+.academy details{padding:1rem 0;border-block-start:1px solid #8291a3}
+.academy summary{cursor:pointer;font-weight:700}
+.academy fieldset{min-width:0;margin:1rem 0;padding:clamp(.6rem,2vw,1.5rem);border:1px solid #8291a3;border-radius:12px}
+.academy>fieldset{padding:0;border:none}
+.academy fieldset label{display:block;margin:1rem 0;font-weight:600}
+.academy fieldset :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;font-weight:400;margin-top:.3rem}
+.academy [type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:.5rem}
+.academy-status:not(:empty){position:sticky;top:5rem;z-index:2;padding:.75rem 1rem;color:white;background:#080F1B;border-left:5px solid #FF4C2B}
+.academy code{white-space:normal;word-break:break-all}
