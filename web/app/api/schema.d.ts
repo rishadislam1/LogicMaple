@@ -5673,6 +5673,132 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/community/{kind}/{topic}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: string;
+                    topic: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ThreadPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    kind: string;
+                    topic: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PostChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/community/queue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    state?: string;
+                    search?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QueuePage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ModerationChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/videos": {
         parameters: {
             query?: never;
@@ -7595,6 +7721,11 @@ export interface components {
             countries: components["schemas"]["ExpansionCountry"][];
             groups: string[];
         };
+        ExperienceCount: {
+            category: string;
+            /** Format: int32 */
+            count: number | string;
+        };
         ExternalIdentifier: {
             registry: string;
             value: string;
@@ -7816,6 +7947,12 @@ export interface components {
             /** Format: int32 */
             revision: number | string;
             archived: boolean;
+        };
+        HistoryItem: {
+            action: string;
+            reason: string;
+            /** Format: date-time */
+            created: string;
         };
         HubAction: {
             /** Format: int32 */
@@ -8065,6 +8202,15 @@ export interface components {
             targets: components["schemas"]["SavedTarget"][];
         };
         Modality: number;
+        ModerationChange: {
+            /** Format: uuid */
+            post: string;
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            reason: string;
+            remove: string;
+        };
         NewRevision: {
             /** Format: uint32 */
             version: number | string;
@@ -8224,6 +8370,17 @@ export interface components {
             version: number | string;
             details: components["schemas"]["PlanDetails"];
         };
+        PostChange: {
+            action: string;
+            /** Format: uuid */
+            post: null | string;
+            /** Format: int32 */
+            revision: number | string;
+            text: string;
+            /** Format: int32 */
+            rating: number | string;
+            consent: boolean;
+        };
         Preferences: {
             displayName: string;
             analytics: boolean;
@@ -8380,6 +8537,26 @@ export interface components {
         };
         QualityResolution: {
             note: string;
+        };
+        QueueEntry: {
+            /** Format: uuid */
+            id: string;
+            kind: string;
+            /** Format: uuid */
+            topic: string;
+            text: string;
+            /** Format: int32 */
+            rating: number | string;
+            state: string;
+            /** Format: int32 */
+            revision: number | string;
+            blocked: boolean;
+            reports: string[];
+            history: components["schemas"]["HistoryItem"][];
+        };
+        QueuePage: {
+            items: components["schemas"]["QueueEntry"][];
+            more: boolean;
         };
         RateImport: {
             quotes: components["schemas"]["FxQuote"][];
@@ -8912,6 +9089,33 @@ export interface components {
             active: boolean;
             /** Format: int32 */
             revision: number | string;
+        };
+        ThreadEntry: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            parent: null | string;
+            text: string;
+            state: string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: int32 */
+            rating: number | string;
+            instructor: boolean;
+            mine: boolean;
+            /** Format: int32 */
+            likes: number | string;
+            liked: boolean;
+            reported: boolean;
+            /** Format: date-time */
+            created: string;
+        };
+        ThreadPage: {
+            signedIn: boolean;
+            blocked: boolean;
+            canPost: boolean;
+            entries: components["schemas"]["ThreadEntry"][];
+            summary: components["schemas"]["ExperienceCount"][];
         };
         TranscriptDraft: {
             /** Format: uuid */

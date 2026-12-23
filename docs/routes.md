@@ -361,3 +361,15 @@ The course detail content endpoint uses the same edition and omits locked lesson
 | /studio and /admin/learning | Scoped instructor or admin banks, reuse and review. Admin certificate issue and revocation | GET and POST /v1/courses/studio/exams, POST /v1/courses/studio/mark and /v1/courses/certificates |
 | /me/learning/{id} | Learner print, share and hide after completion and issue | POST /v1/courses/certificates |
 | /certificates/verify/{token} | Public status for opaque links with opt-in disclosure | GET /v1/courses/verify/{token} |
+
+## 37 · Discussion and trust
+
+| Route | Audience | API |
+| --- | --- | --- |
+| /articles/{language}/{slug}, /tutorials/{id}/{lesson}, /videos/watch/{id} | Public approved comments on published articles, tutorial books and hub videos. Signed-in replies, reports, likes and own edits | GET and POST /v1/community/{kind}/{topic} for article, tutorial and video |
+| /courses/{id} | Public approved reviews. Active purchasers can rate and review | review thread |
+| /me/learning/{id}, /studio | Active purchasers and assigned instructors with MFA | qa thread |
+| /stories | Anonymous topic totals. Signed-in opt-in and withdrawal | experience thread, zero UUID |
+| /report | Signed-in private correction requests | correction thread, zero UUID |
+| /policies/community | Public rules and reporting links | Static |
+| /admin/community | MFA moderator, administrator or owner. Search, states, history, reports, appeals, block and unblock, resolution, redaction | GET and POST /v1/community/queue |

@@ -1,4 +1,5 @@
 'use client'
+import {Discussion} from '../community/thread'
 import {useEffect,useState,useRef} from 'react'
 import {api,eligibilityHeaders} from '../eligibility/client'
 import type {Schema} from '../articles/model'
@@ -87,6 +88,7 @@ export function Storefront({initial,first,second}:{initial?:Offer[];first:string
         {selected.includes.map(k=><p key={k}><a href={'/courses/'+k}>{offers.find(o=>o.id===k)?.title}</a></p>)}
         {selected.outline.map((s,i)=><details key={i}><summary>{s.title}</summary><ol>{s.lessons.map((x,j)=><li key={j}>{x}</li>)}</ol></details>)}
         {selected.faq.map((f,i)=><details key={i}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</>:<p>{t('Unavailable in the catalogue.','তালিকায় নেই।')}</p>}
+        {selected&&!selected.includes.length&&<Discussion kind="review" topic={selected.id}/>}
         {!selected?.includes.length&&<button disabled={busy} onClick={open}>{t('Open enrolled course','ভর্তি হওয়া কোর্স খুলুন')}</button>}
         {content&&<section><h2>{content.title}</h2>
           <a href={'/me/learning/'+content.id}>{t('Continue learning','পড়া চালিয়ে যান')} →</a>{content.sections.map((s,i)=><div key={i}><h3>{s.title}</h3>

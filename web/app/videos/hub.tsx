@@ -1,4 +1,5 @@
 'use client'
+import {Discussion} from '../community/thread'
 import Image from 'next/image'
 import {useEffect,useRef,useState} from 'react'
 import {useSettings} from '../store'
@@ -147,6 +148,7 @@ export function Hub({initial,view,value='',query='',playlist='',start:offset}:Pr
           <button disabled={busy}>{t('Report','জানান')}</button></form></>:checked&&login}</div>
       {link&&<input readOnly aria-label={t('Share link','শেয়ার লিংক')} value={link} onFocus={e=>e.target.select()}/>}
       {history}
+      <Discussion kind="video" topic={value}/>
       <h2>{fromList?.name||t('Related videos','সম্পর্কিত ভিডিও')}</h2>
       {next&&<div className="hub-tools"><a href={watch(next,fromList?.id)}>{t('Next','পরবর্তী')} · {next.title} →</a>
         <label><input type="checkbox" checked={auto} onChange={e=>autoplay(e.target.checked)}/>{t('Autoplay next','পরবর্তীটি নিজে চালান')}</label></div>}

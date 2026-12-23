@@ -1,4 +1,5 @@
 'use client'
+import {Discussion} from '../../community/thread'
 import {useEffect,useRef,useState} from 'react'
 import type {Schema} from '../../articles/model'
 import {api,eligibilityHeaders} from '../../eligibility/client'
@@ -122,5 +123,5 @@ export function Learning({id,lesson}:{id?:string;lesson?:string}){
             <label>{t('Next session · local time','পরবর্তী পাঠ · স্থানীয় সময়')}<input name="date" type="datetime-local" required/></label>
             <button disabled={busy}>{t('Set inbox reminder','রিমাইন্ডার দিন')}</button></form></>}
       </article>}
-    </div></section>
+    </div><Discussion kind="qa" topic={card.id}/></section>
 }

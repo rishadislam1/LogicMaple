@@ -1,4 +1,5 @@
 'use client'
+import {Discussion} from '../community/thread'
 import {useEffect,useState} from 'react'
 import {Notes} from '../me/reading/notes'
 import {Folio} from '../reader/folio'
@@ -106,6 +107,7 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
           <label>{current.checkpoint}<input required value={answer} onChange={e=>enter(e.target.value)}/></label><button>{t('Check','যাচাই করুন')}</button></form>
         <p role="status">{feedback}</p>
         </Folio>
+        {id&&<Discussion kind="tutorial" topic={id}/>}
         {id&&<Exam key={current.id} product={id} edition={0} lesson={current.id}/>}
       </article>}</div></section>
 }

@@ -1,4 +1,5 @@
 'use client'
+import {Discussion} from '../community/thread'
 import {useEffect,useState,useRef} from 'react'
 import type {Schema} from '../articles/model'
 import {api,eligibilityHeaders} from '../eligibility/client'
@@ -129,6 +130,7 @@ export function Builder({admin=false}:{admin?:boolean}){
       {assets.filter(f=>f.kind===kind).map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
   return <section className="academy"><title>{title}</title><nav><a href="/courses">LogicMaple Academy</a>{space.admin&&<a href="/admin/learning">{t('Administration','প্রশাসন')}</a>}</nav>
     <h1>{title}</h1><Reports bn={bn}/><ExamDesk/><p role="status" className="academy-status">{message}</p>
+    {draft&&!draft.includes.length&&history.some(v=>v.state==='approved')&&<Discussion kind="qa" topic={draft.id}/>}
     <fieldset disabled={busy}>
     {admin&&<details><summary>{t('Manage instructors','প্রশিক্ষক পরিচালনা')}</summary>
       {teachers.map(p=><button key={p.id} onClick={()=>teacher(p)}>{p.name} {p.active?'':'· inactive'}</button>)}
