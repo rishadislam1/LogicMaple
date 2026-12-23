@@ -331,3 +331,12 @@ No payment activation, review submission by customers, or assessment workflows i
 | /admin/commerce | MFA finance, administrator or owner. Invoice, order and coupon search, grant snapshots, price history by product UUID, coupon scheduling and caps. | GET /v1/retail/admin/orders and /orders/{id}, GET /v1/retail/admin/prices/{id}, GET and POST /v1/retail/admin/coupons |
 
 Order creation records the proposed grants and never activates access or calls a payment provider. Studio contracts do not enter retail orders.
+
+## 34 · Payments and access
+
+| Route | Access and actions | API |
+| --- | --- | --- |
+| /me/orders/{id}/invoice, /me/orders/{id}/payment, /me/orders/{id}/refund | Buyer receipt, hosted checkout or simulator, reconciliation, refund request and course links | GET and POST /v1/retail/orders/{id}/payment |
+| /admin/commerce | Finance with MFA, order lookup, reconciliation, review, line or balance refunds and disputes | GET and POST /v1/retail/admin/orders/{id}/payment |
+| /api/payments/ssl/return/{id} | Public GET or POST, redirects to private receipt without settling | /payments/ssl/return/{id} |
+| /api/payments/ssl/ipn/{id} | Public form POST, server validation before settlement | /payments/ssl/ipn/{id} |

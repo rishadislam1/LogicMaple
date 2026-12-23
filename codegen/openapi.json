@@ -4389,6 +4389,142 @@
         }
       }
     },
+    "/v1/retail/orders/{id}/payment": {
+      "get": {
+        "tags": [
+          "Retail"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Retail"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/retail/admin/orders/{id}/payment": {
+      "get": {
+        "tags": [
+          "Retail"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Retail"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentCommand"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/retail/admin/orders": {
       "get": {
         "tags": [
@@ -11583,7 +11719,9 @@
           "created",
           "currency",
           "total",
-          "coupon"
+          "coupon",
+          "status",
+          "refundRequested"
         ],
         "type": "object",
         "properties": {
@@ -11614,6 +11752,12 @@
               "null",
               "string"
             ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "refundRequested": {
+            "type": "boolean"
           }
         }
       },
@@ -11700,6 +11844,118 @@
           },
           "rightsConfirmed": {
             "type": "boolean"
+          }
+        }
+      },
+      "PaymentCommand": {
+        "required": [
+          "key",
+          "action",
+          "line",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "line": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "PaymentLog": {
+        "required": [
+          "kind",
+          "amount",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PaymentView": {
+        "required": [
+          "gateway",
+          "state",
+          "redirect",
+          "transaction",
+          "refunded",
+          "pendingRefund",
+          "history"
+        ],
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "redirect": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "transaction": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "refunded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pendingRefund": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentLog"
+            }
           }
         }
       },

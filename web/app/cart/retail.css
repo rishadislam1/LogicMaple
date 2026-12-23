@@ -7,8 +7,10 @@
 .retail .bill strong{font-variant-numeric:tabular-nums}
 .retail .retail-next{background:#329dd2;color:#080f1b;padding:.85rem 1rem;border-radius:.6rem;font-weight:700;display:inline-block}
 .retail .receipt{padding:clamp(.8rem,3vw,2rem);border:1px solid #8291a3;border-top:6px solid #329dd2;border-radius:1rem}
-.retail .receipt>strong{display:inline-block;margin-bottom:1rem;background:#080f1b;color:white;padding:.7rem}
+.retail .settlement>strong{display:inline-block;margin-bottom:1rem;background:#080f1b;color:white;padding:.7rem}
 .retail address{white-space:pre-line}
 .retail .order-link{display:block;padding:.9rem 0;border-bottom:1px solid #8291a3}
 .retail [role=status]:not(:empty){border-inline-start:4px solid #ff4c2b;padding:.5rem 1rem}
-@media print{body:has(.receipt) :is(header,footer,nav,button),.retail:has(.receipt)>:not(.receipt){display:none!important}.retail .receipt{color:black;background:white;border:none}}
+.settlement{margin:1rem 0;padding-block:1rem;border-bottom:1px solid #8291a3}
+.settlement fieldset{padding:.75rem}
+@media print{.settlement :is(form,fieldset,a){display:none!important}body:has(.receipt) :is(header,footer,nav,button),.retail:has(.receipt)>:not(.receipt){display:none!important}.retail .receipt{color:black;background:white;border:none}}

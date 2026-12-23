@@ -69,13 +69,13 @@ export function Orders({id,admin=false}:{id?:string;admin?:boolean}){
     <h1>{title}</h1><p role="status">{message}</p>
     {state==='loading'?<p>{t('Loading…','লোড হচ্ছে…')}</p>:state==='denied'?<p>{t('Access denied.','অনুমতি নেই।')} <a href="/auth/sign-in">{t('Sign in','সাইন ইন')}</a></p>:
       state==='error'?<button onClick={()=>location.reload()}>{t('Unavailable. Retry','আবার চেষ্টা করুন')}</button>:<>
-      {receipt&&<Receipt order={receipt}/>}
+      {receipt&&<Receipt order={receipt} admin={admin} changed={v=>list(rows.map(o=>o.id===receipt.id?{...o,status:v.state,refundRequested:v.history.find(e=>['request','decline','refund'].includes(e.kind))?.kind==='request'}:o))}/>}
       {!id&&<><form className="academy-bar" onSubmit={e=>{e.preventDefault();page(0,String(new FormData(e.currentTarget).get('q')??''))}}>
         <input type="search" name="q" defaultValue={query.q} maxLength={64} aria-label={t('Invoice, order ID or coupon','ইনভয়েস, অর্ডার বা কুপন')} placeholder={t('Invoice, order ID or coupon','ইনভয়েস, অর্ডার বা কুপন')}/>
         <button>{t('Search','খুঁজুন')}</button></form>
         {!rows.length&&<p>{t('No orders found.','অর্ডার নেই।')}</p>}
         {rows.map(o=>{
-          const label=o.invoice+' · '+new Date(o.created).toLocaleDateString()+' · '+money(o.currency,o.total)
+          const label=o.invoice+' · '+new Date(o.created).toLocaleDateString()+' · '+money(o.currency,o.total)+' · '+(o.status??'unpaid')+(o.refundRequested?' · '+t('Refund requested','ফেরত চাওয়া হয়েছে'):'')
           return admin?<button key={o.id} disabled={busy} onClick={()=>run(async signal=>{
             const r=await api.GET('/v1/retail/admin/orders/{id}',{params:{path:{id:o.id}},signal,cache:'no-store'})
             if(!r.data||signal.aborted)throw Error()

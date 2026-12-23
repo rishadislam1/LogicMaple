@@ -5,6 +5,7 @@ import '../courses/academy.css'
 import './retail.css'
 
 import {money} from './model'
+import {Payment} from './payment'
 export function Summary({totals:x}:{totals:Schema['RetailTotals']}){
   const bn=useSettings().language==='bn'
   const format=(n:number|string)=>money(x.currency,n)
@@ -17,10 +18,10 @@ export function Summary({totals:x}:{totals:Schema['RetailTotals']}){
     <div><strong>{bn?'মোট':'Total'}</strong><strong>{format(x.total)}</strong></div>
   </section>
 }
-export function Receipt({order:o}:{order:Schema['OrderReceipt']}){
+export function Receipt({order:o,admin,changed}:{order:Schema['OrderReceipt'];admin:boolean;changed:(v:Schema['PaymentView'])=>void}){
   const bn=useSettings().language==='bn'
   return <article className="receipt"><h2>{bn?'অর্ডার রসিদ':'Order receipt'}</h2>
-    <strong>{bn?'অপরিশোধিত · কোনো টাকা নেওয়া হয়নি':'Unpaid · No payment collected'}</strong>
+    <Payment key={o.id} order={o} admin={admin} changed={changed}/>
     <p>{o.invoice}<br/>{new Date(o.created).toLocaleString()}</p>
     <address>{o.billing.name} {o.billing.company}<br/>{o.billing.address} · {o.billing.country}</address>
     <Summary totals={o.totals}/>

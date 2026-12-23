@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useDispatch } from 'react-redux'
 import {forgetReading} from './me/reading/session'
 import { realtime } from './realtime'
@@ -27,6 +27,7 @@ export default function Account({ action }: { action: string }) {
   const [invites, setInvites] = useState<components['schemas']['AdminRow'][]>([])
   const [me, setMe] = useState<Profile>()
   const [notice, say] = useState('')
+  const hydrated = useSyncExternalStore(() => () => {}, () => true, () => false)
   const [busy, wait] = useState(false)
   const [setup, setSetup] = useState<Reply>()
   const dispatch = useDispatch()
@@ -106,14 +107,14 @@ export default function Account({ action }: { action: string }) {
     <title>{title(action) + ' | LogicMaple'}</title>
     <ShieldCheck size={36} aria-hidden />
     <h1>{title(action)}</h1>
-    {!settings && action !== 'expired' && <form onSubmit={e=>{e.preventDefault(); void submit(action,new FormData(e.currentTarget))}}>
+    {!settings && action !== 'expired' && <form method="post" onSubmit={e=>{e.preventDefault(); void submit(action,new FormData(e.currentTarget))}}>
       {['verify','reset'].includes(action) && <p>{t('If eligible, you’ll receive a code by email. It expires in 30 minutes.','প্রযোজ্য হলে ইমেইলে কোড পাবেন। মেয়াদ ৩০ মিনিট।')}</p>}
       {action === 'recovery' && <p>{t('This signs out all devices and removes the old authenticator. Set up a new one in settings.','সব ডিভাইস সাইন আউট হবে। সেটিংসে নতুন অ্যাপ যুক্ত করুন।')}</p>}
       <label>{t('Email','ইমেইল')}<input required type="email" name="email" autoComplete="username"/></label>
       {['verify','reset'].includes(action) && <label>{t('Email code','ইমেইলের কোড')}<input required name="token" autoComplete="one-time-code"/></label>}
       {!['verify','recover','resend'].includes(action) && password}
       {['mfa','recovery'].includes(action) && otp}
-      <button disabled={busy}>{title(action)}</button>
+      <button disabled={!hydrated || busy}>{title(action)}</button>
     </form>}
     {settings && !me && !notice && <p>{t('Loading…','লোড হচ্ছে…')}</p>}
     {me && (setup?.recoveryCodes ? <>

@@ -7,6 +7,10 @@ import { Panel } from './ui'
 import { linkText, useMarkReadMutation, useNoticesQuery, useRealtime, type Notice } from './realtime'
 
 function describe(notice: Notice, bn: boolean) {
+  if (notice.kind === 'order-receipt') return {
+    text: bn ? 'অর্ডারের রসিদ হালনাগাদ হয়েছে।' : 'Your order receipt has been updated.',
+    href: '/me/orders/'+encodeURIComponent(notice.detail)+'/invoice', action: bn ? 'রসিদ দেখুন' : 'View receipt',
+  }
   const role = notice.detail
   if (notice.kind === 'role-invited') return {
     text: bn ? `কর্মীর আমন্ত্রণ: ${role}` : `Staff invitation: ${role}`,
