@@ -1,0 +1,15 @@
+.exam-panel{margin:1.5rem 0;border-block-start:3px solid #329DD2;padding-block:1rem;overflow-wrap:anywhere}
+.exam-panel fieldset{min-inline-size:0;margin:1rem 0;border:1px solid var(--line);border-radius:.6rem;padding:.85rem}
+.exam-panel :is(input:not([type=radio],[type=checkbox]),textarea,select){display:block;width:100%;max-width:100%;box-sizing:border-box}
+.exam-panel label{display:block;margin:.7rem 0}
+.exam-panel legend{font-weight:700;max-width:100%}
+.exam-panel summary{cursor:pointer;padding:.6rem 0}
+.completion-paper{background:white;color:#080F1B;text-align:center;border:2px solid #080F1B;border-block-start:6px solid #329DD2;border-bottom-color:#FF4C2B;padding:clamp(1rem,4vw,3rem);margin:1.5rem auto;width:min(100%,46rem);box-sizing:border-box;overflow-wrap:anywhere}
+.completion-paper :is(h1,h2,h3,p,a){color:#080F1B}
+.completion-paper img{display:block;width:min(100%,18rem);height:auto;margin:auto}
+.completion-paper a{text-decoration:underline}
+@media print{
+ body:has(.completion-paper) :not(:has(.completion-paper),.completion-paper,.completion-paper *){display:none!important}
+ body:has(.completion-paper) :has(.completion-paper){display:block!important;margin:0!important;padding:0!important;width:100%!important}
+ .completion-paper{break-inside:avoid;print-color-adjust:exact}
+}

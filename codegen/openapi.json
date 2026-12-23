@@ -4703,6 +4703,218 @@
         }
       }
     },
+    "/v1/courses/verify/{token}": {
+      "get": {
+        "tags": [
+          "Academy"
+        ],
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verification"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/courses/exams/{product}/{edition}/{lesson}": {
+      "get": {
+        "tags": [
+          "Academy"
+        ],
+        "parameters": [
+          {
+            "name": "product",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "edition",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "lesson",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/courses/exams": {
+      "post": {
+        "tags": [
+          "Academy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/courses/studio/exams": {
+      "get": {
+        "tags": [
+          "Academy"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamDesk"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Academy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishExam"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/courses/studio/mark": {
+      "post": {
+        "tags": [
+          "Academy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkExam"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/courses/certificates": {
+      "post": {
+        "tags": [
+          "Academy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificateAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CertificateView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/courses/learning": {
       "get": {
         "tags": [
@@ -5377,6 +5589,55 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BookEdition"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tutorials/{id}/check/{lesson}": {
+      "post": {
+        "tags": [
+          "Publishing"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lesson",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
                 }
               }
             }
@@ -7009,6 +7270,39 @@
           }
         }
       },
+      "BankQuestion": {
+        "required": [
+          "prompt",
+          "kind",
+          "choices",
+          "key",
+          "explanation"
+        ],
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "key": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      },
       "BookEdition": {
         "required": [
           "id",
@@ -7523,6 +7817,47 @@
           }
         }
       },
+      "Candidate": {
+        "required": [
+          "member",
+          "product",
+          "title",
+          "edition",
+          "certificate"
+        ],
+        "type": "object",
+        "properties": {
+          "member": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "product": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "edition": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "certificate": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CertificateView"
+              }
+            ]
+          }
+        }
+      },
       "CartInput": {
         "required": [
           "products",
@@ -7559,6 +7894,74 @@
             "type": "boolean"
           },
           "publish": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CertificateAction": {
+        "required": [
+          "product",
+          "edition",
+          "member",
+          "action"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "edition": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "member": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          }
+        }
+      },
+      "CertificateView": {
+        "required": [
+          "token",
+          "title",
+          "edition",
+          "issued",
+          "shared",
+          "revoked"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "edition": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "issued": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "revoked": {
             "type": "boolean"
           }
         }
@@ -9679,6 +10082,297 @@
           }
         }
       },
+      "ExamBank": {
+        "required": [
+          "questions",
+          "draw",
+          "pass",
+          "limit",
+          "minutes",
+          "rubric"
+        ],
+        "type": "object",
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BankQuestion"
+            }
+          },
+          "draw": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pass": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "limit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "rubric": {
+            "type": "string"
+          }
+        }
+      },
+      "ExamChange": {
+        "required": [
+          "target",
+          "action",
+          "number",
+          "revision",
+          "answers",
+          "assignment"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ExamTarget"
+          },
+          "action": {
+            "type": "string"
+          },
+          "number": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "assignment": {
+            "type": "string"
+          }
+        }
+      },
+      "ExamDesk": {
+        "required": [
+          "admin",
+          "banks",
+          "reviews",
+          "candidates"
+        ],
+        "type": "object",
+        "properties": {
+          "admin": {
+            "type": "boolean"
+          },
+          "banks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublishExam"
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewItem"
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            }
+          }
+        }
+      },
+      "ExamItem": {
+        "required": [
+          "prompt",
+          "kind",
+          "choices",
+          "explanation"
+        ],
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "explanation": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ExamTarget": {
+        "required": [
+          "product",
+          "edition",
+          "lesson"
+        ],
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "edition": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lesson": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ExamView": {
+        "required": [
+          "limit",
+          "minutes",
+          "pass",
+          "rubric",
+          "number",
+          "revision",
+          "until",
+          "state",
+          "questions",
+          "answers",
+          "assignment",
+          "score",
+          "feedback"
+        ],
+        "type": "object",
+        "properties": {
+          "limit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minutes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pass": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "rubric": {
+            "type": "string"
+          },
+          "number": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "until": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamItem"
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "assignment": {
+            "type": "string"
+          },
+          "score": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "feedback": {
+            "type": "string"
+          }
+        }
+      },
       "ExceptionInput": {
         "required": [
           "category",
@@ -11672,6 +12366,39 @@
           }
         }
       },
+      "MarkExam": {
+        "required": [
+          "target",
+          "member",
+          "number",
+          "accept",
+          "feedback"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ExamTarget"
+          },
+          "member": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "accept": {
+            "type": "boolean"
+          },
+          "feedback": {
+            "type": "string"
+          }
+        }
+      },
       "MatchOption": {
         "required": [
           "id",
@@ -12844,6 +13571,21 @@
           }
         }
       },
+      "PublishExam": {
+        "required": [
+          "target",
+          "bank"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ExamTarget"
+          },
+          "bank": {
+            "$ref": "#/components/schemas/ExamBank"
+          }
+        }
+      },
       "QualityCheck": {
         "required": [
           "id",
@@ -13669,6 +14411,39 @@
             "format": "date-time"
           },
           "note": {
+            "type": "string"
+          }
+        }
+      },
+      "ReviewItem": {
+        "required": [
+          "target",
+          "member",
+          "number",
+          "assignment",
+          "rubric"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "$ref": "#/components/schemas/ExamTarget"
+          },
+          "member": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "assignment": {
+            "type": "string"
+          },
+          "rubric": {
             "type": "string"
           }
         }
@@ -15403,6 +16178,32 @@
           },
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "Verification": {
+        "required": [
+          "status",
+          "title",
+          "issued"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "issued": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },

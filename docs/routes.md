@@ -351,3 +351,13 @@ Order creation records the proposed grants and never activates access or calls a
 | /studio and /admin/learning | Active instructor for own editions or administrator. Anonymous progress, mean percentage and completion counts | GET /v1/courses/studio/progress |
 
 The course detail content endpoint uses the same edition and omits locked lesson payloads. Study reminders open the course overview.
+
+## 36 · Assessments and certificates
+
+| Screen | Access | API |
+| --- | --- | --- |
+| /tutorials/{id}/{lesson} | Free checkpoint, signed-in graded practice with edition 0 | POST /v1/tutorials/{id}/check/{lesson} and course exam routes |
+| /me/learning/{id}/{lesson} | Enrolled learner after prerequisites | GET /v1/courses/exams/{product}/{edition}/{lesson}, POST /v1/courses/exams |
+| /studio and /admin/learning | Scoped instructor or admin banks, reuse and review. Admin certificate issue and revocation | GET and POST /v1/courses/studio/exams, POST /v1/courses/studio/mark and /v1/courses/certificates |
+| /me/learning/{id} | Learner print, share and hide after completion and issue | POST /v1/courses/certificates |
+| /certificates/verify/{token} | Public status for opaque links with opt-in disclosure | GET /v1/courses/verify/{token} |

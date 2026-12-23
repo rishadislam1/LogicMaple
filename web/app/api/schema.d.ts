@@ -5019,6 +5019,257 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/courses/verify/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    token: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Verification"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/exams/{product}/{edition}/{lesson}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    product: string;
+                    edition: number;
+                    lesson: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExamView"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ExamChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExamView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ExamDesk"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PublishExam"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/studio/mark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MarkExam"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/courses/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CertificateAction"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CertificateView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses/learning": {
         parameters: {
             query?: never;
@@ -5818,6 +6069,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/tutorials/{id}/check/{lesson}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    lesson: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": string;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": boolean;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/tutorials/cms": {
         parameters: {
             query?: never;
@@ -6509,6 +6802,13 @@ export interface components {
             action: string;
             details: components["schemas"]["AwardDetails"];
         };
+        BankQuestion: {
+            prompt: string;
+            kind: string;
+            choices: string[];
+            key: string[];
+            explanation: string;
+        };
         BookEdition: {
             /** Format: uuid */
             id: string;
@@ -6637,6 +6937,16 @@ export interface components {
             cityCode: string;
             names: components["schemas"]["LocalizedName"][];
         };
+        Candidate: {
+            /** Format: uuid */
+            member: string;
+            /** Format: uuid */
+            product: string;
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            certificate: null | components["schemas"]["CertificateView"];
+        };
         CartInput: {
             products: components["schemas"]["ProductRef"][];
             currency: string;
@@ -6645,6 +6955,26 @@ export interface components {
         CataloguePermissions: {
             edit: boolean;
             publish: boolean;
+        };
+        CertificateAction: {
+            /** Format: uuid */
+            product: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: uuid */
+            member: string;
+            action: string;
+        };
+        CertificateView: {
+            /** Format: uuid */
+            token: string;
+            title: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: date-time */
+            issued: string;
+            shared: boolean;
+            revoked: boolean;
         };
         Chapter: {
             /** Format: uuid */
@@ -7159,6 +7489,70 @@ export interface components {
             length: number | string;
             digest: string;
         };
+        ExamBank: {
+            questions: components["schemas"]["BankQuestion"][];
+            /** Format: int32 */
+            draw: number | string;
+            /** Format: int32 */
+            pass: number | string;
+            /** Format: int32 */
+            limit: number | string;
+            /** Format: int32 */
+            minutes: number | string;
+            rubric: string;
+        };
+        ExamChange: {
+            target: components["schemas"]["ExamTarget"];
+            action: string;
+            /** Format: int32 */
+            number: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            answers: string[][];
+            assignment: string;
+        };
+        ExamDesk: {
+            admin: boolean;
+            banks: components["schemas"]["PublishExam"][];
+            reviews: components["schemas"]["ReviewItem"][];
+            candidates: components["schemas"]["Candidate"][];
+        };
+        ExamItem: {
+            prompt: string;
+            kind: string;
+            choices: string[];
+            explanation: null | string;
+        };
+        ExamTarget: {
+            /** Format: uuid */
+            product: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: uuid */
+            lesson: string;
+        };
+        ExamView: {
+            /** Format: int32 */
+            limit: number | string;
+            /** Format: int32 */
+            minutes: number | string;
+            /** Format: int32 */
+            pass: number | string;
+            rubric: string;
+            /** Format: int32 */
+            number: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            /** Format: date-time */
+            until: null | string;
+            state: string;
+            questions: components["schemas"]["ExamItem"][];
+            answers: string[][];
+            assignment: string;
+            /** Format: int32 */
+            score: null | number | string;
+            feedback: string;
+        };
         ExceptionInput: {
             category: string;
             /** Format: uuid */
@@ -7642,6 +8036,15 @@ export interface components {
             /** @default false */
             recovery: boolean;
         };
+        MarkExam: {
+            target: components["schemas"]["ExamTarget"];
+            /** Format: uuid */
+            member: string;
+            /** Format: int32 */
+            number: number | string;
+            accept: boolean;
+            feedback: string;
+        };
         MatchOption: {
             /** Format: uuid */
             id: string;
@@ -7933,6 +8336,10 @@ export interface components {
             /** Format: date-time */
             expires: string;
         };
+        PublishExam: {
+            target: components["schemas"]["ExamTarget"];
+            bank: components["schemas"]["ExamBank"];
+        };
         QualityCheck: {
             /** Format: uuid */
             id: string;
@@ -8133,6 +8540,15 @@ export interface components {
             /** Format: date-time */
             at: string;
             note: string;
+        };
+        ReviewItem: {
+            target: components["schemas"]["ExamTarget"];
+            /** Format: uuid */
+            member: string;
+            /** Format: int32 */
+            number: number | string;
+            assignment: string;
+            rubric: string;
         };
         ReviewPage: {
             items: components["schemas"]["ReviewRow"][];
@@ -8544,6 +8960,12 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
+        };
+        Verification: {
+            status: string;
+            title: null | string;
+            /** Format: date-time */
+            issued: null | string;
         };
         Verify: {
             email: string;

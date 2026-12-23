@@ -14,6 +14,7 @@ try{
     let access=false,saved
     await page.route('**/api/v1/**',r=>{
       const req=r.request(),path=new URL(req.url()).pathname
+      if(path.includes('/check/'))return r.fulfill({json:req.postDataJSON()==='30'})
       if(path.endsWith('/auth/csrf'))return r.fulfill({json:{token:'fixture'}})
       if(path.includes('/cms')&&!access)return r.fulfill({status:403})
       if(req.method()==='POST'&&path.endsWith('/cms')){

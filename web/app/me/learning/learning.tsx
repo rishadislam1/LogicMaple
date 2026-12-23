@@ -8,6 +8,8 @@ import {download,ticket} from '../../media/access'
 import {onForget} from '../reading/session'
 import '../../courses/academy.css'
 import './learning.css'
+import {Exam} from '../../assessments/exam'
+import {Award} from '../../assessments/award'
 
 const base='/me/learning'
 const endpoint='/v1/courses/learning/{id}'
@@ -81,7 +83,7 @@ export function Learning({id,lesson}:{id?:string;lesson?:string}){
       if(signal.aborted)return
       if(!r.data){
         if([401,403,404].includes(r.response.status)){set(undefined);code(r.response.status)}
-        else say(r.response.status===409?stale:t('Check your entry and retry.','তথ্য যাচাই করুন।'))
+        else say(r.response.status===400&&action==='complete'?t('Pass the assessment first.','আগে মূল্যায়নে পাস করুন।'):r.response.status===409?stale:t('Check your entry and retry.','তথ্য যাচাই করুন।'))
         return
       }
       set(r.data);say(t('Saved','সংরক্ষিত'))
@@ -105,12 +107,14 @@ export function Learning({id,lesson}:{id?:string;lesson?:string}){
         <form onSubmit={e=>{e.preventDefault();void save('note',String(new FormData(e.currentTarget).get('note')))}}><label>{t('Private notes','ব্যক্তিগত নোট')}
           <textarea name="note" rows={5} maxLength={4000} defaultValue={notes[active.id]??''}/></label>
           <button disabled={busy}>{t('Save notes','নোট সংরক্ষণ')}</button></form>
+        <Exam key={active.id+':'+card.edition} product={card.id} edition={card.edition} lesson={active.id}/>
         {!finished.includes(active.id)?<button className="primary" disabled={busy} onClick={()=>save('complete')}>{t('Mark complete','সম্পন্ন করুন')}</button>:
           next?<a href={home+'/'+next.id}>{t('Next lesson','পরবর্তী পাঠ')} →</a>:<a href={base}>{title}</a>}
       </article>:<article><h2>{t('Course overview','কোর্স পরিচিতি')}</h2><p>{course.summary}</p>
         {!!course.prerequisites.length&&<><h3>{t('Prerequisites','পূর্বশর্ত')}</h3><ul>{course.prerequisites.map((p,i)=><li key={i}>{p}</li>)}</ul></>}
         <p>{t('Complete every lesson in order to finish this edition.','এই সংস্করণের সব পাঠ ক্রমানুসারে শেষ করুন।')}</p>
         {resume(card)}
+        {!next&&<Award key={card.edition} product={card.id} edition={card.edition}/>}
         {Number(card.latest)>Number(card.edition)&&<p><button disabled={busy} onClick={()=>{if(confirm(t('Reset progress and keep notes for matching lessons?','অগ্রগতি পুনরায় শুরু করবেন?')))void save('upgrade')}}>{t('Upgrade to edition','নতুন সংস্করণ')} {card.latest}</button></p>}
         {next&&<><h3>{t('Study schedule','পড়ার সময়সূচি')}</h3>
           {card.due&&<p>{new Date(card.due).toLocaleString(bn?'bn':'en',{timeZone:card.zone})} · {card.zone} <button disabled={busy} onClick={()=>save('schedule')}>{t('Cancel reminder','বাতিল')}</button></p>}

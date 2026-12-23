@@ -6,6 +6,7 @@ import {useSettings} from '../store'
 import {onForget} from '../me/reading/session'
 import {OwnedPlayer} from '../media/player/player'
 import './academy.css'
+import {ExamDesk} from '../assessments/desk'
 
 function Reports({bn}:{bn:boolean}){
   const [rows,set]=useState<Schema['ClassReport'][]>()
@@ -127,7 +128,7 @@ export function Builder({admin=false}:{admin?:boolean}){
     <select value={value??''} onChange={e=>edit(d=>fn(d,e.target.value||null))}><option value="">—</option>
       {assets.filter(f=>f.kind===kind).map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
   return <section className="academy"><title>{title}</title><nav><a href="/courses">LogicMaple Academy</a>{space.admin&&<a href="/admin/learning">{t('Administration','প্রশাসন')}</a>}</nav>
-    <h1>{title}</h1><Reports bn={bn}/><p role="status" className="academy-status">{message}</p>
+    <h1>{title}</h1><Reports bn={bn}/><ExamDesk/><p role="status" className="academy-status">{message}</p>
     <fieldset disabled={busy}>
     {admin&&<details><summary>{t('Manage instructors','প্রশিক্ষক পরিচালনা')}</summary>
       {teachers.map(p=><button key={p.id} onClick={()=>teacher(p)}>{p.name} {p.active?'':'· inactive'}</button>)}
@@ -186,6 +187,7 @@ export function Builder({admin=false}:{admin?:boolean}){
         {video('preview',draft.preview,(d,v)=>d.preview=v)}
         {draft.sections.map((s,i)=><fieldset key={i}><legend>{i+1} · {s.title}</legend>{field(t('Section title','অংশের নাম'),s.title,(d,v)=>d.sections[i].title=v)}{order(i,d=>d.sections)}
           {s.lessons.map((l,j)=><details key={l.id}><summary>{j+1} · {l.title||t('New lesson','নতুন পাঠ')}</summary>
+            <p>{t('Course · edition · lesson','কোর্স · সংস্করণ · পাঠ')} <code>{draft.id} · {current?.revision} · {l.id}</code></p>
             {field(t('Lesson title','পাঠের নাম'),l.title,(d,v)=>d.sections[i].lessons[j].title=v)}
             {field(t('Minutes','মিনিট'),l.minutes,(d,v)=>d.sections[i].lessons[j].minutes=Number(v),'number')}
             {field(t('Tutorial book ID (optional)','বই আইডি'),l.book??'',(d,v)=>d.sections[i].lessons[j].book=v.trim()||null)}

@@ -50,6 +50,15 @@ try{
       }
       if(member&&p.endsWith('/wishlist'))return json(req.method()==='POST'?[course]:[])
       if(member&&p.endsWith('/content'))return json(draft)
+      if(admin&&p.endsWith('/studio/exams')){
+        if(req.method()==='POST'){
+          const body=req.postDataJSON()
+          assert.equal(body.target.lesson,id)
+          assert.deepEqual(body.bank.questions[0].key,['four'])
+          return json(true)
+        }
+        return json({admin:true,banks:[],reviews:[],candidates:[]})
+      }
       if(admin&&p.endsWith('/studio/progress'))return json([{product:course,title:offer.title,edition:3,learners:2,finished:1,average:75,progress:[50,100]}])
       if(admin&&p.endsWith('/studio')){
         const version={id:course,title:offer.title,revision:3,state:'draft',written:'2026-01-01',feedback:''}
@@ -101,6 +110,18 @@ try{
     await page.getByText(t('Save draft','খসড়া রাখুন'),{exact:true}).click()
     await page.locator('.academy-status').filter({hasText:'draft'}).waitFor()
     assert.equal(submitted.draft.sections[0].title,'New section')
+    await page.getByText(t('Assessments and certificates','মূল্যায়ন ও সনদ'),{exact:true}).click()
+    const desk=page.locator('.exam-panel')
+    await desk.locator('[name=product]').fill(course)
+    await desk.locator('[name=lesson]').fill(id)
+    await desk.getByLabel(t('Question','প্রশ্ন'),{exact:true}).fill('Two pairs?')
+    await desk.getByLabel(t('Choices, one per line','প্রতি লাইনে একটি বিকল্প')).fill('two\nfour')
+    await desk.getByLabel(t('Correct answers, one per line','প্রতি লাইনে একটি সঠিক উত্তর')).fill('four')
+    await desk.getByLabel(t('Explanation','ব্যাখ্যা')).fill('Two times two.')
+    page.once('dialog',d=>d.accept())
+    await desk.getByText(t('Publish assessment','মূল্যায়ন প্রকাশ')).click()
+    await desk.getByText(t('Saved','সংরক্ষিত'),{exact:true}).waitFor()
+    await audit()
     await audit()
     assert.deepEqual(errors,[])
     console.log('Academy preview, denial, bundle, wishlist, lesson, editor and axe passed',width)

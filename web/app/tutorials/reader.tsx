@@ -3,7 +3,8 @@ import {useEffect,useState} from 'react'
 import {Notes} from '../me/reading/notes'
 import {Folio} from '../reader/folio'
 import {useSettings} from '../store'
-import {api} from '../eligibility/client'
+import {api,eligibilityHeaders} from '../eligibility/client'
+import {Exam} from '../assessments/exam'
 import type {Schema} from '../articles/model'
 import './tutorial.css'
 
@@ -51,6 +52,7 @@ export function Reader({id,lesson,initial}:{id:string;lesson?:string;initial?:Bo
 }
 export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:string}){
   const t=useText()
+  const id=base?.split('/').pop()
   const [preview,choose]=useState<string>()
   const [term,search]=useState('')
   const [answer,enter]=useState('')
@@ -93,9 +95,17 @@ export function Outline({book,base,lesson}:{book:Book;base?:string;lesson?:strin
         <h3>{t('Practice','অনুশীলন')}</h3><p>{current.exercise}</p>
         <a download={current.id+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(current.download)}>{t('Download worksheet','অনুশীলনপত্র ডাউনলোড')}</a>
         <h3>{t('Checkpoint','যাচাই')}</h3>
-        <form onSubmit={e=>{e.preventDefault();say(answer.trim().toLowerCase()===current.answer.trim().toLowerCase()?t('Correct','সঠিক'):t('Try again','আবার চেষ্টা করুন'))}}>
+        <form onSubmit={async e=>{e.preventDefault()
+          try{
+            if(!id){say(answer.trim().toLowerCase()===current.answer.trim().toLowerCase()?t('Correct','সঠিক'):t('Try again','আবার চেষ্টা করুন'));return}
+            const r=await api.POST('/v1/tutorials/{id}/check/{lesson}',{headers:await eligibilityHeaders(),params:{path:{id,lesson:current.id}},body:answer})
+            if(!r.response.ok)throw Error()
+            say(r.data?t('Correct','সঠিক'):t('Try again','আবার চেষ্টা করুন'))
+          }catch{say(t('Unavailable. Retry.','আবার চেষ্টা করুন।'))}
+        }}>
           <label>{current.checkpoint}<input required value={answer} onChange={e=>enter(e.target.value)}/></label><button>{t('Check','যাচাই করুন')}</button></form>
         <p role="status">{feedback}</p>
         </Folio>
+        {id&&<Exam key={current.id} product={id} edition={0} lesson={current.id}/>}
       </article>}</div></section>
 }
