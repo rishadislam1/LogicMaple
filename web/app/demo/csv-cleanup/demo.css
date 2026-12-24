@@ -1,0 +1,7 @@
+.csv-demo .demo-scroll, .csv-demo pre { overflow-x: auto; max-width: 100%; }
+.csv-demo table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }
+.csv-demo caption { text-align: start; font-weight: 750; padding-bottom: .5rem; }
+.csv-demo th, .csv-demo td { border: 1px solid var(--lm-muted); padding: .5rem .7rem; text-align: start; vertical-align: top; white-space: pre-wrap; min-width: 7rem; }
+.csv-demo fieldset { display: flex; flex-wrap: wrap; gap: 1rem; border: 1px solid var(--lm-muted); border-radius: .6rem; }
+.csv-demo label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+.csv-demo pre { background: var(--lm-surface); padding: 1rem; border-radius: .6rem; }

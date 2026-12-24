@@ -34,4 +34,5 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3000/ -o /dev/null
           node tests/home.mjs
+          node tests/csv-demo.mjs
       - run: docker build .
