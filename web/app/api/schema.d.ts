@@ -6772,6 +6772,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/studio/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/quotes/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QuoteDecision"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/studio/briefs": {
         parameters: {
             query?: never;
@@ -6841,6 +6917,116 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["BriefView"];
                     };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/briefs/{brief}/quotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    brief: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/quotes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveQuote"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteView"];
+                    };
+                };
+            };
+        };
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["QuoteStep"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteView"];
+                    };
+                };
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -10657,6 +10843,13 @@ export interface components {
         MergeChoices: {
             targets: components["schemas"]["SavedTarget"][];
         };
+        Milestone: {
+            title: string;
+            /** Format: double */
+            amount: number | string;
+            /** Format: date */
+            paymentDue: string;
+        };
         Modality: number;
         ModerationChange: {
             /** Format: uuid */
@@ -11063,6 +11256,66 @@ export interface components {
             items: components["schemas"]["QueueEntry"][];
             more: boolean;
         };
+        QuoteDecision: {
+            /** Format: int32 */
+            revision: number | string;
+            hash: string;
+            action: string;
+            confirm: boolean;
+            note: null | string;
+        };
+        QuoteStep: {
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+        };
+        QuoteTerms: {
+            title: string;
+            deliverables: string[];
+            exclusions: string[];
+            /** Format: int32 */
+            revisions: number | string;
+            /** Format: date */
+            starts: string;
+            /** Format: date */
+            delivers: string;
+            milestones: components["schemas"]["Milestone"][];
+            currency: string;
+            /** Format: double */
+            subtotal: number | string;
+            /** Format: double */
+            taxPercent: number | string;
+            /** Format: double */
+            tax: number | string;
+            /** Format: double */
+            total: number | string;
+            /** Format: date */
+            validUntil: string;
+            zone: string;
+        };
+        QuoteView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            brief: string;
+            reference: string;
+            /** Format: int32 */
+            number: number | string;
+            /** Format: int32 */
+            revision: number | string;
+            state: string;
+            terms: components["schemas"]["QuoteTerms"];
+            hash: string;
+            /** Format: date-time */
+            sent: null | string;
+            /** Format: date-time */
+            expiresAt: null | string;
+            /** Format: date-time */
+            decided: null | string;
+            clientNote: null | string;
+            /** Format: uuid */
+            project: null | string;
+        };
         RateImport: {
             quotes: components["schemas"]["FxQuote"][];
             permitted: boolean;
@@ -11370,6 +11623,13 @@ export interface components {
         SavedTarget: {
             kind: string;
             key: string;
+        };
+        SaveQuote: {
+            /** Format: uuid */
+            brief: string;
+            /** Format: int32 */
+            revision: number | string;
+            terms: components["schemas"]["QuoteTerms"];
         };
         ScheduleRequest: {
             /** Format: uint32 */

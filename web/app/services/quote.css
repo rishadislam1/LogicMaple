@@ -1,0 +1,16 @@
+/* A quote is paper: always white, so the approved white-background logo is correct in both themes. */
+.quote-paper { background: var(--lm-white); color: var(--lm-ink); border: 1px solid var(--lm-ink); border-radius: .8rem; padding: clamp(1rem, 4vw, 2.5rem); margin-block: 1rem; }
+.quote-paper :is(h2, h3, p, li, th, td, small, strong) { color: var(--lm-ink); }
+.quote-paper img { width: min(16rem, 70%); height: auto; }
+.quote-paper table { width: 100%; border-collapse: collapse; }
+.quote-paper :is(th, td) { text-align: start; padding: .4rem .3rem; border-bottom: 1px solid var(--lm-ink); vertical-align: top; }
+.quote-paper :is(th, td).amount { text-align: end; white-space: nowrap; }
+.quote-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+@page quote { margin: 16mm; }
+@media print {
+  body:has(.quote-paper) :is(header, footer, nav, form, button, select, label), .quote-compare > .quote-paper + .quote-paper, .no-print { display: none !important; }
+  .quote-paper { page: quote; border: 0; padding: 0; margin: 0; }
+  .quote-paper :is(h2, h3) { break-after: avoid; }
+  .quote-paper :is(tr, li) { break-inside: avoid; }
+  .automation { width: 100% !important; margin: 0 !important; }
+}

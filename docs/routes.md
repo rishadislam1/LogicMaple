@@ -428,3 +428,10 @@ Links and GET forms between these and all other screens change page without relo
 | /services/request | Draft, attach, consent, send, receipt | Signed-in client, own enquiry only |
 | /me/projects | Own enquiries, answer a question, withdraw | Signed-in client |
 | /admin/studio | Queue, claim or assign, review, ask, decline; service and sample editor | Project manager (own and unassigned); administrator and owner (all, assignment, content) |
+
+## Studio quotes (step 46, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /me/projects/quotes | Read and compare sent versions, print or save as PDF, accept, decline, request a change | The client who sent the enquiry |
+| /admin/studio/quotes | Draft versions, discard, approve and send, print | Assigned project manager or lead drafts; only an administrator or owner who did not write the last draft sends |

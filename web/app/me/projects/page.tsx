@@ -40,7 +40,8 @@ export default function Page() {
         {x.message && <p role="note"><strong>{t('From LogicMaple', 'LogicMaple থেকে')}:</strong> {x.message}</p>}
         <div className="row">
           {(x.state === 'draft' || x.state === 'needs-info') && <a href={'/services/request?id=' + x.id}>{x.state === 'draft' ? t('Continue draft', 'খসড়া চালিয়ে যান') : t('Answer and resend', 'উত্তর দিন')}</a>}
-          {!['declined', 'withdrawn'].includes(x.state) && <button disabled={busy} onClick={() => withdraw(x)}>{t('Withdraw', 'প্রত্যাহার')}</button>}
+          {!['draft', 'withdrawn'].includes(x.state) && <a href={'/me/projects/quotes?brief=' + x.id}>{t('Quotes', 'কোটেশন')}<span className="sr-only"> {x.reference}</span></a>}
+          {!['declined', 'withdrawn', 'accepted'].includes(x.state) && <button disabled={busy} onClick={() => withdraw(x)}>{t('Withdraw', 'প্রত্যাহার')}</button>}
         </div>
       </article>)}
   </section>

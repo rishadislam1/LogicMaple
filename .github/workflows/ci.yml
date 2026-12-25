@@ -37,6 +37,7 @@ jobs:
           STORE_BASE=http://127.0.0.1:3142 node tests/store.mjs
           NAV_BASE=http://127.0.0.1:3142 node tests/navigation.mjs
           STUDIO_BASE=http://127.0.0.1:3142 node tests/studio.mjs
+          QUOTE_BASE=http://127.0.0.1:3142 node tests/quotes.mjs
       - name: Test production page with Chrome and axe
         run: |
           node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 &

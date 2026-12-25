@@ -68,7 +68,7 @@ export default function Page() {
     <h1>{t('Studio enquiries', 'স্টুডিও অনুরোধ')}</h1>
     <p role="status">{message === 'offline' ? t('Could not load. Retry.', 'লোড হয়নি।') : message}</p>
     <label className="stack">{t('State', 'অবস্থা')}<select value={filter} onChange={e => setFilter(e.target.value)}>
-      <option value="">{t('All', 'সব')}</option>{['submitted', 'in-review', 'needs-info', 'declined', 'withdrawn'].map(s => <option key={s} value={s}>{state(s)}</option>)}</select></label>
+      <option value="">{t('All', 'সব')}</option>{['submitted', 'in-review', 'needs-info', 'accepted', 'declined', 'withdrawn'].map(s => <option key={s} value={s}>{state(s)}</option>)}</select></label>
     {!queue ? <p>{t('Loading…', 'লোড হচ্ছে…')}</p> : !queue.length ? <p>{t('No enquiries here.', 'কোনো অনুরোধ নেই।')}</p> : queue.map(x => <article className="tool-card" key={x.id}>
       <h2>{x.reference} · {state(x.state)}</h2>
       <p>{x.mine ? t('Assigned to you', 'আপনার দায়িত্বে') : x.assigned ? t('Assigned', 'দায়িত্ব দেওয়া হয়েছে') : t('Unassigned', 'কারও দায়িত্বে নেই')}</p>
@@ -80,7 +80,8 @@ export default function Page() {
         {x.enquiry.contact && <><div><dt>{t('Features', 'ফিচার')}</dt><dd>{x.enquiry.features}</dd></div><div><dt>{x.enquiry.contactMethod}</dt><dd>{x.enquiry.contact}</dd></div></>}
       </dl>}
       {!!x.files.length && <ul>{x.files.map(f => <li key={f.id}>{f.state === 'clean' ? <a href={'/api/v1/studio/briefs/' + x.id + '/files/' + f.id} download>{f.name}</a> : f.name + ' · ' + t('held until scanned', 'যাচাই বাকি')}</li>)}</ul>}
-      {!['declined', 'withdrawn'].includes(x.state) && <form className="tool-filter" onSubmit={e => triage(e, x)}>
+      {x.state !== 'withdrawn' && (x.mine || content) && <p><a href={'/admin/studio/quotes?brief=' + x.id}>{t('Quotes', 'কোটেশন')}<span className="sr-only"> {x.reference}</span></a></p>}
+      {!['declined', 'withdrawn', 'accepted'].includes(x.state) && <form className="tool-filter" onSubmit={e => triage(e, x)}>
         {!x.assigned && <button name="action" value="claim" disabled={busy}>{t('Take this enquiry', 'দায়িত্ব নিন')}</button>}
         {content && <><label>{t('Project manager email', 'প্রজেক্ট ম্যানেজারের ইমেইল')}<input name="email" type="email" autoComplete="off" /></label><button name="action" value="assign" disabled={busy}>{t('Assign', 'দায়িত্ব দিন')}</button></>}
         {(x.mine || content) && <>
