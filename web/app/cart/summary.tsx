@@ -11,7 +11,8 @@ export function Summary({totals:x}:{totals:Schema['RetailTotals']}){
   const format=(n:number|string)=>money(x.currency,n)
   return <section className="bill">
     {x.lines.map(l=><div key={l.product.id}><span>{l.title} · {bn?'সংস্করণ':'Edition'} {l.edition}
-      <small>{l.grants.length} {bn?'অধিকার':'access rights'} · {format(l.price)} − {format(l.discount)} + {format(l.tax)}</small></span><strong>{format(l.total)}</strong></div>)}
+      <small>{l.grants.length} {bn?'অধিকার':'access rights'} · {format(l.price)} − {format(l.discount)} + {format(l.tax)}
+        {l.listPrice!=null&&<> · {bn?'আলাদাভাবে':'Bought separately'} <s>{format(l.listPrice)}</s> · {bn?'সাশ্রয়':'you save'} {format(Number(l.listPrice)-Number(l.price))}</>}</small></span><strong>{format(l.total)}</strong></div>)}
     <div>{bn?'উপমোট':'Subtotal'}<span>{format(x.subtotal)}</span></div>
     <div>{bn?'ছাড়':'Discount'} {x.code}<span>− {format(x.discount)}</span></div>
     <div>{bn?'কর':'Tax'}<span>{x.taxPercent===null?(bn?'নির্ধারিত নয়':'Not configured'):x.taxPercent+'% · '+format(x.tax)}</span></div>

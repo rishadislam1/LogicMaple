@@ -30,8 +30,12 @@ export function Basket({checkout=false}:{checkout?:boolean}){
       const r=await api.GET('/v1/courses',{signal,cache:'no-store'})
       if(!r.data)throw Error()
       if(signal.aborted)return
-      put(products);list(r.data)
-      const currencies=r.data.filter(o=>products.some(p=>p.id===o.id)).map(o=>o.prices.map(p=>p.currency))
+      const tools=await api.GET('/v1/licensing/offers',{signal,cache:'no-store'})
+      if(signal.aborted)return
+      // Tool variants and course-plus-tool bundles are priced in BDT and keyed by their variant.
+      const all=[...r.data,...(tools.data??[]).map(x=>({id:x.offer.id,title:x.offer.title,prices:[{currency:'BDT',amount:x.offer.priceBdt}]}))] as Schema['CourseOffer'][]
+      put(products);list(all)
+      const currencies=all.filter(o=>products.some(p=>p.id===o.id)).map(o=>o.prices.map(p=>p.currency))
       const common=currencies[0]?.filter(c=>currencies.every(cs=>cs.includes(c)))??[]
       choose(common.includes('BDT')?'BDT':common[0]??'')
       if(checkout){

@@ -8,6 +8,7 @@ import {api} from '../../eligibility/client'
 import {useCopy} from '../../assessments/copy'
 import type {Schema} from '../../articles/model'
 import './tools.css'
+import {Variants} from './variants'
 
 export type ProductData=Schema['Automation']
 export type Detail=Schema['ToolDetail']
@@ -96,7 +97,7 @@ export function Product({slug}:{slug:string}){
   const {data,error,refetch}=tools.useAutomationProductQuery(slug,{refetchOnMountOrArgChange:true})
   return <section className="automation"><a href="/store/tools">← {t('Automation tools','অটোমেশন টুল')}</a>
     {error?<p role="alert">{error==='denied'?t('Unavailable. Existing buyers can sign in to view archived tools.','অনুপলব্ধ। আগের ক্রেতারা সাইন ইন করুন।'):t('Could not load tool.','টুল লোড হয়নি।')} <button onClick={refetch}>{t('Retry','আবার চেষ্টা')}</button></p>:
-      data?<><title>{data.product.title} | LogicMaple</title><Preview product={data.product} history={data.history} archived={data.card.state==='archived'}/></>:<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>}
+      data?<><title>{data.product.title} | LogicMaple</title><Preview product={data.product} history={data.history} archived={data.card.state==='archived'}/><Variants tool={data.card.id}/></>:<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>}
   </section>
 }
 

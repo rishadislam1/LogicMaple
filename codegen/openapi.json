@@ -5396,6 +5396,289 @@
         }
       }
     },
+    "/v1/licensing/offers": {
+      "get": {
+        "tags": [
+          "Licensing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/device/activate": {
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceActivation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceGrant"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/device/check": {
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceProof"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceGrant"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/device/deactivate": {
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceProof"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/licensing/mine": {
+      "get": {
+        "tags": [
+          "Licensing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LicenceView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/codes": {
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LicenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivationCode"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/release": {
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/licensing/admin": {
+      "get": {
+        "tags": [
+          "Licensing"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LicenceView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LicenceAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenceView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/licensing/admin/offers": {
+      "get": {
+        "tags": [
+          "Licensing"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Licensing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LicenceOffer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenceOffer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/courses": {
       "get": {
         "tags": [
@@ -7339,6 +7622,22 @@
           }
         }
       },
+      "ActivationCode": {
+        "required": [
+          "code",
+          "expires"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "Address": {
         "required": [
           "email"
@@ -8002,6 +8301,26 @@
           },
           "upload": {
             "type": "boolean"
+          }
+        }
+      },
+      "AuditView": {
+        "required": [
+          "action",
+          "detail",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -10823,6 +11142,98 @@
           }
         }
       },
+      "DeviceActivation": {
+        "required": [
+          "code",
+          "tool",
+          "device",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceGrant": {
+        "required": [
+          "token",
+          "tool",
+          "seats"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tool": {
+            "type": "string"
+          },
+          "seats": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "DeviceProof": {
+        "required": [
+          "tool",
+          "device",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "device": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "DeviceView": {
+        "required": [
+          "id",
+          "name",
+          "activated"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "activated": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "DirectoryEvidence": {
         "required": [
           "url",
@@ -13442,6 +13853,15 @@
           },
           "right": {
             "type": "string"
+          },
+          "seats": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32",
+            "default": 0
           }
         }
       },
@@ -13616,6 +14036,167 @@
           },
           "download": {
             "type": "string"
+          }
+        }
+      },
+      "LicenceAction": {
+        "required": [
+          "licence",
+          "action",
+          "reason",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "licence": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "LicenceOffer": {
+        "required": [
+          "id",
+          "tool",
+          "title",
+          "seats",
+          "priceBdt",
+          "courses",
+          "active",
+          "revision"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tool": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "seats": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "priceBdt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "revision": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "LicenceRequest": {
+        "required": [
+          "licence"
+        ],
+        "type": "object",
+        "properties": {
+          "licence": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "LicenceView": {
+        "required": [
+          "id",
+          "order",
+          "member",
+          "tool",
+          "title",
+          "seats",
+          "active",
+          "state",
+          "devices",
+          "history"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "order": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "member": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tool": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "seats": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceView"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditView"
+            }
           }
         }
       },
@@ -14207,6 +14788,43 @@
           "changes": {
             "type": "string",
             "default": ""
+          }
+        }
+      },
+      "OfferView": {
+        "required": [
+          "offer",
+          "tool",
+          "toolTitle",
+          "edition",
+          "toolPrice"
+        ],
+        "type": "object",
+        "properties": {
+          "offer": {
+            "$ref": "#/components/schemas/LicenceOffer"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "toolTitle": {
+            "type": "string"
+          },
+          "edition": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "toolPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },
@@ -15741,6 +16359,18 @@
           }
         }
       },
+      "ReleaseRequest": {
+        "required": [
+          "activation"
+        ],
+        "type": "object",
+        "properties": {
+          "activation": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "ReportVideo": {
         "required": [
           "video",
@@ -15843,6 +16473,15 @@
             "items": {
               "$ref": "#/components/schemas/ItemGrant"
             }
+          },
+          "listPrice": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },
@@ -18904,6 +19543,9 @@
     },
     {
       "name": "Automation"
+    },
+    {
+      "name": "Licensing"
     },
     {
       "name": "Academy"

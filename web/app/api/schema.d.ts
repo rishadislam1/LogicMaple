@@ -5771,6 +5771,385 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/licensing/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OfferView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/device/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DeviceActivation"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeviceGrant"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/device/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DeviceProof"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeviceGrant"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/device/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DeviceProof"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LicenceView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LicenceRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ActivationCode"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReleaseRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LicenceView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LicenceAction"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LicenceView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/licensing/admin/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OfferView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["LicenceOffer"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LicenceOffer"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses": {
         parameters: {
             query?: never;
@@ -7666,6 +8045,11 @@ export interface components {
             until: null | string;
             evidence: components["schemas"]["DirectoryEvidence"];
         };
+        ActivationCode: {
+            code: string;
+            /** Format: date-time */
+            expires: string;
+        };
         Address: {
             email: string;
         };
@@ -7820,6 +8204,12 @@ export interface components {
             items: components["schemas"]["Item"][];
             more: boolean;
             upload: boolean;
+        };
+        AuditView: {
+            action: string;
+            detail: string;
+            /** Format: date-time */
+            created: string;
         };
         Automation: {
             title: string;
@@ -8497,6 +8887,32 @@ export interface components {
             /** Format: date-time */
             expires: null | string;
         };
+        DeviceActivation: {
+            code: string;
+            tool: string;
+            /** Format: uuid */
+            device: string;
+            name: string;
+        };
+        DeviceGrant: {
+            token: null | string;
+            tool: string;
+            /** Format: int32 */
+            seats: number | string;
+        };
+        DeviceProof: {
+            tool: string;
+            /** Format: uuid */
+            device: string;
+            token: string;
+        };
+        DeviceView: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            activated: string;
+        };
         DirectoryEvidence: {
             url: string;
             /** Format: date */
@@ -9128,6 +9544,11 @@ export interface components {
             /** Format: int32 */
             edition: number | string;
             right: string;
+            /**
+             * Format: int32
+             * @default 0
+             */
+            seats: number | string;
         };
         JobReplay: {
             key: string;
@@ -9171,6 +9592,49 @@ export interface components {
             checkpoint: string;
             answer: string;
             download: string;
+        };
+        LicenceAction: {
+            /** Format: uuid */
+            licence: string;
+            action: string;
+            reason: string;
+            email: null | string;
+        };
+        LicenceOffer: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            tool: string;
+            title: string;
+            /** Format: int32 */
+            seats: number | string;
+            /** Format: double */
+            priceBdt: number | string;
+            courses: string[];
+            active: boolean;
+            /** Format: int32 */
+            revision: number | string;
+        };
+        LicenceRequest: {
+            /** Format: uuid */
+            licence: string;
+        };
+        LicenceView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            order: string;
+            /** Format: uuid */
+            member: string;
+            /** Format: uuid */
+            tool: string;
+            title: string;
+            /** Format: int32 */
+            seats: number | string;
+            active: boolean;
+            state: string;
+            devices: components["schemas"]["DeviceView"][];
+            history: components["schemas"]["AuditView"][];
         };
         LocalizedName: {
             language: string;
@@ -9329,6 +9793,15 @@ export interface components {
             title: string;
             /** @default  */
             changes: string;
+        };
+        OfferView: {
+            offer: components["schemas"]["LicenceOffer"];
+            tool: string;
+            toolTitle: string;
+            /** Format: int32 */
+            edition: number | string;
+            /** Format: double */
+            toolPrice: number | string;
         };
         OrderReceipt: {
             /** Format: uuid */
@@ -9705,6 +10178,10 @@ export interface components {
             email: string;
             password: string;
         };
+        ReleaseRequest: {
+            /** Format: uuid */
+            activation: string;
+        };
         ReportVideo: {
             /** Format: uuid */
             video: string;
@@ -9730,6 +10207,8 @@ export interface components {
             /** Format: double */
             total: number | string;
             grants: components["schemas"]["ItemGrant"][];
+            /** Format: double */
+            listPrice?: null | number | string;
         };
         RetailPrice: {
             currency: string;
