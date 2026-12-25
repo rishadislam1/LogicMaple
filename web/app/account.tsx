@@ -1,4 +1,5 @@
 'use client'
+import { go } from './go'
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useDispatch } from 'react-redux'
@@ -88,9 +89,9 @@ export default function Account({ action }: { action: string }) {
       if (data.status === 'invalid') {
         say(t('Check your details and try again. Expired codes must be replaced.','তথ্য যাচাই করুন। মেয়াদ শেষ হলে নতুন কোড নিন।'))
       } else if (mode === 'setup') setSetup(data)
-      else if (data.status === 'mfa') location.assign(checkout ? '/auth/mfa?next=/checkout' : '/auth/mfa')
-      else if (mode === 'recover') location.assign('/auth/reset')
-      else if (data.status === 'sent') location.assign('/auth/verify')
+      else if (data.status === 'mfa') go(checkout ? '/auth/mfa?next=/checkout' : '/auth/mfa')
+      else if (mode === 'recover') go('/auth/reset')
+      else if (data.status === 'sent') go('/auth/verify')
       else if (checkout && ['sign-in','mfa','recovery'].includes(mode)) location.assign('/checkout')
       else location.assign(['logout','verify','reset'].includes(mode) ? '/auth/sign-in' : '/me/settings')
     } catch {

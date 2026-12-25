@@ -1,4 +1,5 @@
 'use client'
+import { navigated } from './go'
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { ChevronDown, Globe2, Menu, Moon, Search, Sun } from 'lucide-react'
@@ -57,6 +58,16 @@ function PublicShell({ children, home, footerBrand }: { children: ReactNode; hom
   const [notice, setNotice] = useState('')
   const dismiss = useCallback(() => setNotice(''), [])
   const close = () => setPanel(undefined)
+  useEffect(() => {
+    // Pages change without a reload, so open panels and menus have to be closed here.
+    const tidy = () => {
+      setPanel(undefined)
+      document.querySelectorAll('header details[open]').forEach(menu => menu.removeAttribute('open'))
+    }
+    window.addEventListener(navigated, tidy)
+    window.addEventListener('popstate', tidy)
+    return () => { window.removeEventListener(navigated, tidy); window.removeEventListener('popstate', tidy) }
+  }, [])
   const titles = bn ? { menu: 'মেনু', preferences: 'ভাষা ও মুদ্রা', search: 'LogicMaple-এ খুঁজুন' }
     : { menu: 'Menu', preferences: 'Language and currency', search: 'Search LogicMaple' }
   useEffect(() => {

@@ -35,6 +35,7 @@ jobs:
           curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3142/demo/csv-cleanup -o /dev/null
           DEMO_BASE=http://127.0.0.1:3142 node tests/csv-demo.mjs
           STORE_BASE=http://127.0.0.1:3142 node tests/store.mjs
+          NAV_BASE=http://127.0.0.1:3142 node tests/navigation.mjs
       - name: Test production page with Chrome and axe
         run: |
           node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 &

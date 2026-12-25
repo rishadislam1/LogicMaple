@@ -1,4 +1,5 @@
 'use client'
+import { go } from '../go'
 
 import { Search } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
@@ -32,7 +33,7 @@ export function SearchBox({ fields = {}, programme = false }: { fields?: SearchF
   }, [query, focused, bn, kind])
 
   return <form action="/search" role="search" aria-label={title} className="catalogue-query" onSubmit={event => {
-    if (list && suggestions[selected]) { event.preventDefault(); location.assign(suggestions[selected].url) }
+    if (list && suggestions[selected]) { event.preventDefault(); go(suggestions[selected].url) }
   }}>
     {Object.entries({ ...fields, kind }).map(([key, value]) => key !== 'q' && key !== 'after' && value &&
       <input key={key} type="hidden" name={key} value={value}/>) }
@@ -56,7 +57,7 @@ export function SearchBox({ fields = {}, programme = false }: { fields?: SearchF
     </div>
     {list && <ul role="listbox" id={id} aria-label={bn ? 'পরামর্শ' : 'Suggestions'}>
       {suggestions.map((item, index) => <li role="option" aria-selected={selected === index} id={`${id}-${index}`} key={`${item.kind}:${item.id}`}
-        onMouseDown={event => event.preventDefault()} onClick={() => location.assign(item.url)}>
+        onMouseDown={event => event.preventDefault()} onClick={() => go(item.url)}>
         <span>{item.title}</span><small>{names[item.kind]?.[bn ? 1 : 0]}</small>
       </li>)}
     </ul>}

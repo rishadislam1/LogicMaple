@@ -398,3 +398,16 @@ The course detail content endpoint uses the same edition and omits locked lesson
 - Public `/stories` displays approved original stories via `/v1/community/story/{empty-guid}`. Signed-in authors explicitly opt in and may withdraw. Separate anonymous experience counts retain their original consent. Existing moderation runs at `/admin/community`.
 - Member `/me` assembles existing member-specific admissions, learning, library, videos and notification APIs. `/me/support` lists, creates, replies and reopens via GET/POST `/v1/me/support`. Other members cannot read or write the thread.
 - Administrator or owner with MFA uses `/admin/support` and GET/POST `/v1/admin/support` to filter, reply and resolve. The same screen edits the menu and footer via POST `/v1/navigation`. GET is public. Only implemented destinations are selectable.
+
+## Tool catalogue, checkout and licensing (steps 41 and 43, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /store/tools, /store/tools/[slug] | Filter, compare systems, read release history, add a variant or course-plus-tool bundle to the cart | Guest; archived products only for licence holders |
+| /me/licences | See licences and devices, create a one-time activation code, release a device | Signed-in owner of the licence |
+| /admin/tools | Draft, submit, publish by a second person, return, archive, preview | Administrator or owner with MFA; scoped product manager |
+| /admin/licences | Manage variants, inspect grants and history, suspend, restore, free seats, transfer, revoke | Owner, administrator or finance |
+
+Installed tools use POST /v1/licensing/device/{activate,check,deactivate} with a one-time code or device token. These three carry no browser session and are exempt from antiforgery.
+
+Links and GET forms between these and all other screens change page without reloading the document (web/app/navigation.tsx).

@@ -1,4 +1,5 @@
 'use client'
+import {go} from '../go'
 
 import './desk.css'
 import { useEffect, useState } from 'react'
@@ -77,7 +78,7 @@ export default function Workspace({section, country}: {section:string; country?:
       <Brand />
       <p><ShieldCheck size={18} aria-hidden/> {t('Administration','প্রশাসন')}</p>
       {data && !error && <>
-        <form onSubmit={e=>{e.preventDefault(); if(links.length) location.assign(route(links[0]))}}>
+        <form onSubmit={e=>{e.preventDefault(); if(links.length) go(route(links[0]))}}>
           <label><Search size={16} aria-hidden/>
             <input aria-label={t('Search commands','কমান্ড খুঁজুন')} placeholder={t('Find a command','কমান্ড খুঁজুন')} value={command} onChange={e=>find(e.target.value)}/>
           </label>

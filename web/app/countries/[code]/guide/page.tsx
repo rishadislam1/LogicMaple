@@ -8,5 +8,5 @@ export default async function Page({params,searchParams}:{params:Promise<{code:s
   const initial=origin?(await createDirectoryClient(origin).GET('/v1/admissions/guides',{
     params:{query:{country}},cache:'no-store',signal:AbortSignal.timeout(5000)
   }).catch(()=>undefined))?.data:undefined
-  return <><title>Country guide | LogicMaple</title><Guide country={country} initial={initial} chapter={chapter}/></>
+  return <><title>Country guide | LogicMaple</title><Guide key={chapter??''} country={country} initial={initial} chapter={chapter}/></>
 }

@@ -12,5 +12,5 @@ export default async function Page({ params, searchParams }: {
   if (path.length && (path.length !== 2 || !data && !operations && (path[0] !== 'access' ||
     !['users','roles','staff','invitations','sessions','permissions','history','audit','flags','settings'].includes(section)))) notFound()
   const country = ['reconciliation', 'sources'].includes(section) ? (await searchParams).country : undefined
-  return <Workspace section={section} country={typeof country === 'string' && /^[A-Z]{2}$/.test(country) ? country : undefined} />
+  return <Workspace key={section + country} section={section} country={typeof country === 'string' && /^[A-Z]{2}$/.test(country) ? country : undefined} />
 }

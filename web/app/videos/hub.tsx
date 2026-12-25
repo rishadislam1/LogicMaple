@@ -1,4 +1,5 @@
 'use client'
+import {go} from '../go'
 import {Discussion} from '../community/thread'
 import Image from 'next/image'
 import {useEffect,useRef,useState} from 'react'
@@ -94,7 +95,7 @@ export function Hub({initial,view,value='',query='',playlist='',start:offset}:Pr
   function ended(){
     if(auto&&next){
       try{sessionStorage.setItem(autoKey,next.id)}catch{/* Continue with manual playback. */}
-      location.assign(watch(next,fromList?.id))
+      go(watch(next,fromList?.id))
     }
   }
   function started(){

@@ -1,4 +1,5 @@
 'use client'
+import {go} from '../go'
 import {Discussion} from '../community/thread'
 
 import {useEffect,useState} from 'react'
@@ -61,7 +62,7 @@ export function Reader({language,slug,initial}:{language:string;slug:string;init
     let active=true
     api.GET('/v1/articles/read/{language}/{slug}',{params:{path:{language,slug}}}).then(r=>{
       if(!active)return
-      if(r.data&&r.data.edition.content.slug!==slug){location.replace(href(r.data.edition.content));return}
+      if(r.data&&r.data.edition.content.slug!==slug){go(href(r.data.edition.content),true);return}
       set(r.data);report(r.response.status)
     }).catch(()=>{if(active)report(503)})
     return ()=>{active=false}

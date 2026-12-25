@@ -1,4 +1,5 @@
 'use client'
+import {go} from '../go'
 import {useEffect,useRef,useState} from 'react'
 import {api,eligibilityHeaders} from '../eligibility/client'
 import type {Schema} from '../articles/model'
@@ -66,7 +67,7 @@ export function Basket({checkout=false}:{checkout?:boolean}){
       }else if('expires' in r.data)review(r.data)
       else{
         sessionStorage.removeItem(key)
-        location.assign('/me/orders/'+r.data.id+'/invoice')
+        go('/me/orders/'+r.data.id+'/invoice')
       }
     }catch{say(t('Connection interrupted. Retry this request.','সংযোগ বিচ্ছিন্ন। আবার চেষ্টা করুন।'))}finally{lock(false)}
   }
@@ -87,7 +88,12 @@ export function Basket({checkout=false}:{checkout?:boolean}){
         return <div key={p.id}><span>{o?.title||t('Unavailable','অনুপলব্ধ')}<small>{price&&money(currency,price.amount)}</small></span>
           <button disabled={busy} onClick={()=>{
             const next=items.filter(x=>x.id!==p.id)
-            try{sessionStorage.setItem(key,JSON.stringify(next));location.reload()}catch{set('error')}
+            try{
+              sessionStorage.setItem(key,JSON.stringify(next));put(next);say('')
+              const left=offers.filter(o=>next.some(x=>x.id===o.id))
+              choose(current=>left.every(o=>o.prices.some(x=>x.currency===current))?current:
+                left[0]?.prices.map(x=>x.currency).find(c=>left.every(o=>o.prices.some(x=>x.currency===c)))??'')
+            }catch{set('error')}
           }}>{t('Remove','সরান')}</button></div>
       })}</div>
       {!currencies.length?<p role="alert">{t('Items must be available in one currency. Remove unavailable or conflicting items.','একই মুদ্রার পণ্য রাখুন।')}</p>:
