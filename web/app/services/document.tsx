@@ -24,6 +24,7 @@ export function QuoteDocument({ quote }: { quote: Schema['QuoteView'] }) {
       <tfoot><tr><th scope="row" colSpan={2}>{t('Subtotal', 'উপমোট')}</th><td className="amount">{money(q.currency, q.subtotal)}</td></tr>
         <tr><th scope="row" colSpan={2}>{t('Tax', 'কর')} {q.taxPercent}%</th><td className="amount">{money(q.currency, q.tax)}</td></tr>
         <tr><th scope="row" colSpan={2}>{t('Total', 'মোট')}</th><td className="amount"><strong>{money(q.currency, q.total)}</strong></td></tr></tfoot></table>
+    {q.handoverAfterPayment && <p><strong>{t('Release condition: repository access and hosting are handed over after full payment.', 'শর্ত: পূর্ণ পরিশোধের পর রিপোজিটরি ও হোস্টিং হস্তান্তর করা হবে।')}</strong></p>}
     <p><small>{t('Tax on each payment is charged at the same rate. Content fingerprint', 'প্রতিটি পেমেন্টে একই হারে কর। ফিঙ্গারপ্রিন্ট')}: <code style={{ overflowWrap: 'anywhere' }}>{quote.hash}</code></small></p>
   </article>
 }

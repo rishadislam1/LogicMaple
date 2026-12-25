@@ -444,3 +444,11 @@ Links and GET forms between these and all other screens change page without relo
 | /me/projects/workspace | Milestones, file versions, reviews, price or scope changes, discussion, people, timeline | Client, client colleague, assigned manager or developer, administrator and owner; actions differ by role |
 | /admin/studio/projects | Work by week, load per developer, late filter | Manager, developer, administrator and owner |
 | /hubs/projects | Live nudge with project id and sequence only | Checked per project when joining |
+
+## Studio billing and handover (step 48, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /me/projects/account | Invoices, test payments, refunds, disputes, handover checklist, issues, acceptance, closure | Client pays and accepts; manager issues invoices and closes; finance, administrator and owner refund; developers see handover and issues only |
+| /me/projects/receipt | Printable receipt for one received payment | As the billing page |
+| /admin/studio/finance | Totals per currency, overdue, pending and disputed invoices | Finance, administrator and owner |

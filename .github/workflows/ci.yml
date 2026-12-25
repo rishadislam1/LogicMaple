@@ -39,6 +39,7 @@ jobs:
           STUDIO_BASE=http://127.0.0.1:3142 node tests/studio.mjs
           QUOTE_BASE=http://127.0.0.1:3142 node tests/quotes.mjs
           WORKSPACE_BASE=http://127.0.0.1:3142 node tests/workspace.mjs
+          BILLING_BASE=http://127.0.0.1:3142 node tests/billing.mjs
       - name: Test production page with Chrome and axe
         run: |
           node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 &

@@ -6004,6 +6004,28 @@
         }
       }
     },
+    "/v1/studio/finance": {
+      "get": {
+        "tags": [
+          "Studio"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FinanceRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/studio/briefs": {
       "get": {
         "tags": [
@@ -6721,6 +6743,356 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProjectWorkspace"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/account": {
+      "get": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/invoices": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RaiseInvoice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/invoices/{invoice}/payments": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartPayment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/payments/{payment}": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/handover/{item}": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandoverStep"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/acceptance": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptHandover"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/issues": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenIssue"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/issues/{issue}": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueStep"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/studio/projects/{id}/close": {
+      "post": {
+        "tags": [
+          "Studio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseProject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectAccount"
                 }
               }
             }
@@ -8886,6 +9258,79 @@
   },
   "components": {
     "schemas": {
+      "AcceptedVersion": {
+        "required": [
+          "subject",
+          "version",
+          "items",
+          "openIssues",
+          "note",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openIssues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AcceptHandover": {
+        "required": [
+          "version",
+          "confirm",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "AccountReply": {
         "required": [
           "status"
@@ -11162,6 +11607,24 @@
               ],
               "format": "int32"
             }
+          }
+        }
+      },
+      "CloseProject": {
+        "required": [
+          "confirm",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -14480,6 +14943,96 @@
           }
         }
       },
+      "FinanceRow": {
+        "required": [
+          "project",
+          "reference",
+          "title",
+          "number",
+          "total",
+          "paid",
+          "refunded",
+          "outstanding",
+          "currency",
+          "state",
+          "due",
+          "overdue",
+          "pending",
+          "disputed"
+        ],
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "paid": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "refunded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "outstanding": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "pending": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "disputed": {
+            "type": "boolean"
+          }
+        }
+      },
       "FundingAnswers": {
         "required": [
           "citizenship",
@@ -14968,6 +15521,71 @@
           },
           "archived": {
             "type": "boolean"
+          }
+        }
+      },
+      "HandoverItem": {
+        "required": [
+          "key",
+          "state",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "HandoverStep": {
+        "required": [
+          "version",
+          "state",
+          "note",
+          "supportStarts",
+          "supportEnds"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "state": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "supportStarts": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "supportEnds": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
           }
         }
       },
@@ -15565,6 +16183,36 @@
           }
         }
       },
+      "Invoiceable": {
+        "required": [
+          "milestone",
+          "title",
+          "total",
+          "due"
+        ],
+        "type": "object",
+        "properties": {
+          "milestone": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
       "InvoiceDetails": {
         "required": [
           "name",
@@ -15588,6 +16236,177 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "InvoiceView": {
+        "required": [
+          "id",
+          "number",
+          "milestone",
+          "title",
+          "amount",
+          "tax",
+          "total",
+          "due",
+          "issued",
+          "paid",
+          "refunded",
+          "outstanding",
+          "credit",
+          "state",
+          "overdue",
+          "payments"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "number": {
+            "type": "string"
+          },
+          "milestone": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "tax": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          },
+          "issued": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paid": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "refunded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "outstanding": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "credit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "state": {
+            "type": "string"
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentLine"
+            }
+          }
+        }
+      },
+      "IssueStep": {
+        "required": [
+          "action",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "IssueView": {
+        "required": [
+          "id",
+          "title",
+          "state",
+          "resolution",
+          "opened",
+          "resolved"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "opened": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resolved": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -16716,6 +17535,51 @@
           }
         }
       },
+      "MoneyEvent": {
+        "required": [
+          "invoice",
+          "payment",
+          "kind",
+          "amount",
+          "note",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "invoice": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payment": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "NewRevision": {
         "required": [
           "version",
@@ -16985,6 +17849,22 @@
           }
         }
       },
+      "OpenIssue": {
+        "required": [
+          "id",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "OrderReceipt": {
         "required": [
           "id",
@@ -17153,6 +18033,39 @@
           }
         }
       },
+      "PaymentAction": {
+        "required": [
+          "key",
+          "action",
+          "amount",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "PaymentCommand": {
         "required": [
           "key",
@@ -17184,6 +18097,58 @@
               "string"
             ],
             "format": "double"
+          }
+        }
+      },
+      "PaymentLine": {
+        "required": [
+          "id",
+          "amount",
+          "state",
+          "redirect",
+          "created",
+          "paid",
+          "refunds"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "state": {
+            "type": "string"
+          },
+          "redirect": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paid": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "refunds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RefundView"
+            }
           }
         }
       },
@@ -18013,6 +18978,136 @@
           }
         }
       },
+      "ProjectAccount": {
+        "required": [
+          "id",
+          "title",
+          "reference",
+          "role",
+          "currency",
+          "gateway",
+          "handoverAfterPayment",
+          "invoices",
+          "ready",
+          "history",
+          "handoverVersion",
+          "handover",
+          "supportStarts",
+          "supportEnds",
+          "issues",
+          "accepted",
+          "ready2Accept",
+          "closed",
+          "closeNote",
+          "purged"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "gateway": {
+            "type": "string"
+          },
+          "handoverAfterPayment": {
+            "type": "boolean"
+          },
+          "invoices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceView"
+            }
+          },
+          "ready": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Invoiceable"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MoneyEvent"
+            }
+          },
+          "handoverVersion": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "handover": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HandoverItem"
+            }
+          },
+          "supportStarts": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "supportEnds": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueView"
+            }
+          },
+          "accepted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AcceptedVersion"
+            }
+          },
+          "ready2Accept": {
+            "type": "boolean"
+          },
+          "closed": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "closeNote": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "purged": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
       "ProjectMember": {
         "required": [
           "email",
@@ -18108,7 +19203,8 @@
           "changes",
           "members",
           "timeline",
-          "seq"
+          "seq",
+          "closed"
         ],
         "type": "object",
         "properties": {
@@ -18195,6 +19291,9 @@
               "string"
             ],
             "format": "int64"
+          },
+          "closed": {
+            "type": "boolean"
           }
         }
       },
@@ -18715,6 +19814,10 @@
           },
           "zone": {
             "type": "string"
+          },
+          "handoverAfterPayment": {
+            "type": "boolean",
+            "default": false
           }
         }
       },
@@ -18804,6 +19907,18 @@
               "null",
               "string"
             ],
+            "format": "uuid"
+          }
+        }
+      },
+      "RaiseInvoice": {
+        "required": [
+          "milestone"
+        ],
+        "type": "object",
+        "properties": {
+          "milestone": {
+            "type": "string",
             "format": "uuid"
           }
         }
@@ -19030,6 +20145,40 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "RefundView": {
+        "required": [
+          "id",
+          "amount",
+          "state",
+          "reason",
+          "created"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "state": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -20976,6 +22125,27 @@
           },
           "replay": {
             "type": "boolean"
+          }
+        }
+      },
+      "StartPayment": {
+        "required": [
+          "key",
+          "amount"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },

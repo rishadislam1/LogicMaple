@@ -6513,6 +6513,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/studio/finance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["FinanceRow"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/studio/briefs": {
         parameters: {
             query?: never;
@@ -7236,6 +7271,371 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["RaiseInvoice"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/invoices/{invoice}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["StartPayment"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/payments/{payment}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PaymentAction"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/handover/{item}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["HandoverStep"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/acceptance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["AcceptHandover"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["OpenIssue"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/issues/{issue}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["IssueStep"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CloseProject"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectAccount"];
                     };
                 };
             };
@@ -9430,6 +9830,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcceptedVersion: {
+            subject: string;
+            /** Format: int32 */
+            version: number | string;
+            items: string[];
+            openIssues: string[];
+            note: null | string;
+            /** Format: date-time */
+            at: string;
+        };
+        AcceptHandover: {
+            /** Format: int32 */
+            version: number | string;
+            confirm: boolean;
+            note: null | string;
+        };
         AccountReply: {
             status: string;
             key?: null | string;
@@ -9979,6 +10395,10 @@ export interface components {
             /** Format: double */
             average: number | string;
             progress: (number | string)[];
+        };
+        CloseProject: {
+            confirm: boolean;
+            note: null | string;
         };
         ComparisonLink: {
             /** Format: uuid */
@@ -10784,6 +11204,29 @@ export interface components {
             /** Format: int32 */
             programmeRevision: null | number | string;
         };
+        FinanceRow: {
+            /** Format: uuid */
+            project: string;
+            reference: string;
+            title: string;
+            number: string;
+            /** Format: double */
+            total: number | string;
+            /** Format: double */
+            paid: number | string;
+            /** Format: double */
+            refunded: number | string;
+            /** Format: double */
+            outstanding: number | string;
+            currency: string;
+            state: string;
+            /** Format: date */
+            due: string;
+            overdue: boolean;
+            /** Format: int32 */
+            pending: number | string;
+            disputed: boolean;
+        };
         FundingAnswers: {
             citizenship: null | string;
             /** Format: int32 */
@@ -10899,6 +11342,21 @@ export interface components {
             /** Format: int32 */
             revision: number | string;
             archived: boolean;
+        };
+        HandoverItem: {
+            key: string;
+            state: string;
+            note: null | string;
+        };
+        HandoverStep: {
+            /** Format: int32 */
+            version: number | string;
+            state: string;
+            note: null | string;
+            /** Format: date */
+            supportStarts: null | string;
+            /** Format: date */
+            supportEnds: null | string;
         };
         HistoryItem: {
             action: string;
@@ -11048,11 +11506,64 @@ export interface components {
             /** Format: uuid */
             successor: null | string;
         };
+        Invoiceable: {
+            /** Format: uuid */
+            milestone: string;
+            title: string;
+            /** Format: double */
+            total: number | string;
+            /** Format: date */
+            due: string;
+        };
         InvoiceDetails: {
             name: string;
             address: string;
             country: string;
             company: null | string;
+        };
+        InvoiceView: {
+            /** Format: uuid */
+            id: string;
+            number: string;
+            /** Format: uuid */
+            milestone: string;
+            title: string;
+            /** Format: double */
+            amount: number | string;
+            /** Format: double */
+            tax: number | string;
+            /** Format: double */
+            total: number | string;
+            /** Format: date */
+            due: string;
+            /** Format: date-time */
+            issued: string;
+            /** Format: double */
+            paid: number | string;
+            /** Format: double */
+            refunded: number | string;
+            /** Format: double */
+            outstanding: number | string;
+            /** Format: double */
+            credit: number | string;
+            state: string;
+            overdue: boolean;
+            payments: components["schemas"]["PaymentLine"][];
+        };
+        IssueStep: {
+            action: string;
+            note: null | string;
+        };
+        IssueView: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            state: string;
+            resolution: null | string;
+            /** Format: date-time */
+            opened: string;
+            /** Format: date-time */
+            resolved: null | string;
         };
         Item: {
             /** Format: uuid */
@@ -11347,6 +11858,18 @@ export interface components {
             reason: string;
             remove: string;
         };
+        MoneyEvent: {
+            /** Format: uuid */
+            invoice: string;
+            /** Format: uuid */
+            payment: null | string;
+            kind: string;
+            /** Format: double */
+            amount: number | string;
+            note: null | string;
+            /** Format: date-time */
+            at: string;
+        };
         NewRevision: {
             /** Format: uint32 */
             version: number | string;
@@ -11420,6 +11943,11 @@ export interface components {
             /** Format: double */
             toolPrice: number | string;
         };
+        OpenIssue: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         OrderReceipt: {
             /** Format: uuid */
             id: string;
@@ -11464,6 +11992,14 @@ export interface components {
             chapters: components["schemas"]["VideoChapter"][];
             rightsConfirmed: boolean;
         };
+        PaymentAction: {
+            /** Format: uuid */
+            key: string;
+            action: string;
+            /** Format: double */
+            amount: null | number | string;
+            note: null | string;
+        };
         PaymentCommand: {
             /** Format: uuid */
             key: string;
@@ -11472,6 +12008,19 @@ export interface components {
             line: null | string;
             /** Format: double */
             amount: null | number | string;
+        };
+        PaymentLine: {
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            amount: number | string;
+            state: string;
+            redirect: null | string;
+            /** Format: date-time */
+            created: string;
+            /** Format: date-time */
+            paid: null | string;
+            refunds: components["schemas"]["RefundView"][];
         };
         PaymentLog: {
             kind: string;
@@ -11673,6 +12222,34 @@ export interface components {
             action: string;
             draft: components["schemas"]["ProgrammeDraft"];
         };
+        ProjectAccount: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            reference: string;
+            role: string;
+            currency: string;
+            gateway: string;
+            handoverAfterPayment: boolean;
+            invoices: components["schemas"]["InvoiceView"][];
+            ready: components["schemas"]["Invoiceable"][];
+            history: components["schemas"]["MoneyEvent"][];
+            /** Format: int32 */
+            handoverVersion: number | string;
+            handover: components["schemas"]["HandoverItem"][];
+            /** Format: date */
+            supportStarts: null | string;
+            /** Format: date */
+            supportEnds: null | string;
+            issues: components["schemas"]["IssueView"][];
+            accepted: components["schemas"]["AcceptedVersion"][];
+            ready2Accept: boolean;
+            /** Format: date-time */
+            closed: null | string;
+            closeNote: null | string;
+            /** Format: date-time */
+            purged: null | string;
+        };
         ProjectMember: {
             email: null | string;
             role: null | string;
@@ -11713,6 +12290,7 @@ export interface components {
             timeline: components["schemas"]["TimelineEntry"][];
             /** Format: int64 */
             seq: number | string;
+            closed: boolean;
         };
         ProposeChange: {
             /** Format: uuid */
@@ -11840,6 +12418,8 @@ export interface components {
             /** Format: date */
             validUntil: string;
             zone: string;
+            /** @default false */
+            handoverAfterPayment: boolean;
         };
         QuoteView: {
             /** Format: uuid */
@@ -11863,6 +12443,10 @@ export interface components {
             clientNote: null | string;
             /** Format: uuid */
             project: null | string;
+        };
+        RaiseInvoice: {
+            /** Format: uuid */
+            milestone: string;
         };
         RateImport: {
             quotes: components["schemas"]["FxQuote"][];
@@ -11919,6 +12503,16 @@ export interface components {
         Reauthenticate: {
             password: string;
             code: null | string;
+        };
+        RefundView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: double */
+            amount: number | string;
+            state: string;
+            reason: string;
+            /** Format: date-time */
+            created: string;
         };
         Registration: {
             email: string;
@@ -12385,6 +12979,12 @@ export interface components {
         Staged: {
             reviews: string[];
             replay: boolean;
+        };
+        StartPayment: {
+            /** Format: uuid */
+            key: string;
+            /** Format: double */
+            amount: number | string;
         };
         StudioContent: {
             services: components["schemas"]["ServiceView"][];

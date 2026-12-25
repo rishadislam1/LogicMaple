@@ -7,7 +7,7 @@ import { QuoteDocument } from '../../../services/document'
 import '../../../store/tools/tools.css'
 
 type Row = { title: string; amount: string; paymentDue: string }
-const blank = { title: '', deliverables: '', exclusions: '', revisions: '2', starts: '', delivers: '', currency: 'BDT', taxPercent: '0', validUntil: '', zone: 'Asia/Dhaka', milestones: [{ title: '', amount: '', paymentDue: '' }] as Row[] }
+const blank = { title: '', deliverables: '', exclusions: '', revisions: '2', starts: '', delivers: '', currency: 'BDT', taxPercent: '0', validUntil: '', zone: 'Asia/Dhaka', release: false, milestones: [{ title: '', amount: '', paymentDue: '' }] as Row[] }
 const lines = (value: string) => value.split('\n').map(x => x.trim()).filter(Boolean)
 const cents = (value: string) => Math.round(Number(value || 0) * 100)
 
@@ -33,7 +33,7 @@ export default function Page() {
     choose(id); say('')
     const q = quotes?.find(x => x.id === id)?.terms
     setForm(q ? { title: q.title, deliverables: q.deliverables.join('\n'), exclusions: q.exclusions.join('\n'), revisions: String(q.revisions), starts: q.starts, delivers: q.delivers,
-      currency: q.currency, taxPercent: String(q.taxPercent), validUntil: q.validUntil, zone: q.zone, milestones: q.milestones.map(m => ({ title: m.title, amount: String(m.amount), paymentDue: m.paymentDue })) } : blank)
+      currency: q.currency, taxPercent: String(q.taxPercent), validUntil: q.validUntil, zone: q.zone, release: !!q.handoverAfterPayment, milestones: q.milestones.map(m => ({ title: m.title, amount: String(m.amount), paymentDue: m.paymentDue })) } : blank)
   }
   const subtotal = form.milestones.reduce((sum, m) => sum + cents(m.amount), 0)
   const tax = Math.round(subtotal * cents(form.taxPercent) / 10000)
@@ -53,7 +53,7 @@ export default function Page() {
       const r = await api.PUT('/v1/admin/studio/quotes/{id}', { headers, params: { path: { id } }, body: { brief: brief.current, revision: Number(editing?.revision ?? 0), terms: {
         title: form.title, deliverables: lines(form.deliverables), exclusions: lines(form.exclusions), revisions: Number(form.revisions), starts: form.starts, delivers: form.delivers,
         milestones: form.milestones.map(m => ({ title: m.title, amount: cents(m.amount) / 100, paymentDue: m.paymentDue })), currency: form.currency,
-        subtotal: subtotal / 100, taxPercent: Number(form.taxPercent), tax: tax / 100, total: (subtotal + tax) / 100, validUntil: form.validUntil, zone: form.zone } } })
+        subtotal: subtotal / 100, taxPercent: Number(form.taxPercent), tax: tax / 100, total: (subtotal + tax) / 100, validUntil: form.validUntil, zone: form.zone, handoverAfterPayment: form.release } } })
       if (!r.data) return problem(r.error)
       fresh.current = ''; choose(r.data.id)
       return t('Draft saved. A second person must approve it.', 'খসড়া সংরক্ষিত। দ্বিতীয় একজনের অনুমোদন লাগবে।')
@@ -85,6 +85,7 @@ export default function Page() {
         <label>{t('Deliverables, one per line', 'ডেলিভারেবল, প্রতি লাইনে একটি')}<textarea required rows={4} value={form.deliverables} onChange={set('deliverables')} /></label>
         <label>{t('Exclusions, one per line', 'বাদ, প্রতি লাইনে একটি')}<textarea required rows={3} value={form.exclusions} onChange={set('exclusions')} /></label>
         <label>{t('Revision rounds', 'সংশোধন রাউন্ড')}<input type="number" min="0" max="20" required value={form.revisions} onChange={set('revisions')} /></label>
+        <label className="row"><input type="checkbox" checked={form.release} onChange={e => setForm(f => ({ ...f, release: e.target.checked }))} /> <span>{t('Hand over repository and hosting only after full payment', 'পূর্ণ পরিশোধের পর রিপোজিটরি ও হোস্টিং হস্তান্তর')}</span></label>
         <label>{t('Start date', 'শুরুর তারিখ')}<input type="date" required value={form.starts} onChange={set('starts')} /></label>
         <label>{t('Delivery date', 'ডেলিভারির তারিখ')}<input type="date" required value={form.delivers} onChange={set('delivers')} /></label>
         <label>{t('Currency', 'মুদ্রা')}<select value={form.currency} onChange={set('currency')}>{['BDT', 'USD', 'EUR', 'GBP'].map(c => <option key={c}>{c}</option>)}</select></label>

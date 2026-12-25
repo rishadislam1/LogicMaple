@@ -74,12 +74,13 @@ export default function Page() {
 
   return <section className="automation">
     <title>{(data?.title ?? t('Project', 'প্রজেক্ট')) + ' | LogicMaple'}</title>
-    <nav className="row"><a href="/me/projects">{t('My projects', 'আমার প্রজেক্ট')}</a>{staff && <a href="/admin/studio/projects">{t('Work calendar', 'কাজের ক্যালেন্ডার')}</a>}</nav>
+    <nav className="row"><a href="/me/projects">{t('My projects', 'আমার প্রজেক্ট')}</a>{role !== 'collaborator' ? <a href={'/me/projects/account?id=' + id}>{t('Billing and handover', 'বিল ও হস্তান্তর')}</a> : <a href={'/me/projects/account?id=' + id}>{t('Handover', 'হস্তান্তর')}</a>}{staff && <a href="/admin/studio/projects">{t('Work calendar', 'কাজের ক্যালেন্ডার')}</a>}</nav>
     <p role="status">{message === 'signin' ? <a href="/auth/sign-in">{t('Sign in to open the project', 'সাইন ইন করুন')}</a>
       : message === 'missing' ? t('This project is not available to you.', 'এই প্রজেক্ট আপনার জন্য নেই।') : message === 'offline' ? t('Could not load. Retry.', 'লোড হয়নি।') : message}</p>
     {!data ? !message && <p>{t('Loading…', 'লোড হচ্ছে…')}</p> : <>
       <h1>{data.title}</h1>
       <p>{data.reference} · {who(data.role)} · {t('Revision rounds used', 'ব্যবহৃত সংশোধন')} {data.revisionsUsed}/{data.revisionsIncluded} · {online ? t('Live updates on', 'লাইভ আপডেট চালু') : t('Live updates off. Reload to refresh.', 'লাইভ আপডেট বন্ধ।')}</p>
+      {data.closed && <p role="note">{t('This project is closed. Its history stays readable.', 'প্রজেক্টটি বন্ধ। ইতিহাস পড়া যাবে।')}</p>}
       <h2>{t('Milestones', 'মাইলস্টোন')}</h2>
       {data.milestones.map(m => {
         const files = data.files.filter(x => x.milestone === m.id)
@@ -97,7 +98,7 @@ export default function Page() {
             <button name="action" value="approve" disabled={busy}>{t('Approve milestone', 'অনুমোদন')}</button>
             <button name="action" value="changes" disabled={busy}>{t('Request changes', 'পরিবর্তন চান')}</button>
           </form>}
-          {staff && <>
+          {staff && !data.closed && <>
             {m.state === 'planned' && <form onSubmit={e => step(e, m)}><button name="action" value="start" disabled={busy || m.blocked}>{t('Start work', 'কাজ শুরু')}</button></form>}
             {(m.state === 'active' || m.state === 'changes-requested') && <form className="tool-filter" onSubmit={e => step(e, m)}>
               <label>{t('What should the client review?', 'গ্রাহক কী দেখবেন?')}<input name="note" required maxLength={1000} /></label>
@@ -122,7 +123,7 @@ export default function Page() {
           <label className="row"><input type="checkbox" name="confirm" required /> <span>{t('I confirm my decision on this price and scope.', 'এই মূল্য ও পরিধিতে আমার সিদ্ধান্ত নিশ্চিত করছি।')}</span></label>
           <button name="action" value="accept" disabled={busy}>{t('Accept change', 'গ্রহণ')}</button><button name="action" value="decline" disabled={busy}>{t('Decline change', 'প্রত্যাখ্যান')}</button></form>}
       </article>)}
-      {runs && <details><summary>{t('Propose a change', 'পরিবর্তন প্রস্তাব')}</summary><form className="tool-filter" onSubmit={e => { const f = fields(e); const form = e.currentTarget
+      {runs && !data.closed && <details><summary>{t('Propose a change', 'পরিবর্তন প্রস্তাব')}</summary><form className="tool-filter" onSubmit={e => { const f = fields(e); const form = e.currentTarget
         void run(headers => api.POST('/v1/studio/projects/{id}/changes', { headers, params: { path: { id } }, body: { id: crypto.randomUUID(), title: String(f.get('title')), description: String(f.get('description')), amount: Number(f.get('amount')), extraRevisions: Number(f.get('extra')), due: String(f.get('due')) } }), form) }}>
         <label>{t('Change title', 'শিরোনাম')}<input name="title" required maxLength={120} /></label>
         <label>{t('What changes', 'কী বদলাবে')}<textarea name="description" required maxLength={2000} rows={3} /></label>
@@ -135,13 +136,13 @@ export default function Page() {
       {!data.messages.length && <p>{t('No messages yet.', 'এখনও কোনো বার্তা নেই।')}</p>}
       <ul>{data.messages.map(m => <li key={m.id}><strong>{m.mine ? t('You', 'আপনি') : who(m.author)}</strong>
         {m.milestone && ' · ' + data.milestones.find(x => x.id === m.milestone)?.title}{m.internal && <em> · {t('internal', 'অভ্যন্তরীণ')}</em>} · {new Date(m.at).toLocaleString()}<br />{m.text}</li>)}</ul>
-      <form className="tool-filter" style={{ gridTemplateColumns: 'minmax(0, 40rem)' }} onSubmit={send}>
+      {!data.closed && <form className="tool-filter" style={{ gridTemplateColumns: 'minmax(0, 40rem)' }} onSubmit={send}>
         <label>{t('About', 'বিষয়')}<select name="milestone"><option value="">{t('The whole project', 'পুরো প্রজেক্ট')}</option>{data.milestones.map(m => <option key={m.id} value={m.id}>{m.position}. {m.title}</option>)}</select></label>
         <label>{t('Message', 'বার্তা')}<textarea name="text" required maxLength={2000} rows={3} /></label>
         {staff && <label className="row"><input type="checkbox" name="internal" /> <span>{t('Internal note, hidden from the client', 'অভ্যন্তরীণ নোট')}</span></label>}
         <p><small>{t('Never post passwords or keys. Ask for a secure handover instead.', 'পাসওয়ার্ড বা কী লিখবেন না।')}</small></p>
         <button disabled={busy}>{t('Send message', 'বার্তা পাঠান')}</button>
-      </form>
+      </form>}
 
       {runs && <><h2>{t('People', 'সদস্য')}</h2>
         <ul>{data.members.map(x => <li key={x.role + x.id}>{who(x.role)}{x.label && ' · ' + x.label}</li>)}</ul>
