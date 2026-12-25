@@ -419,3 +419,12 @@ Links and GET forms between these and all other screens change page without relo
 | /me/purchases/tools | Licences, releases, notes, checksums, installation guides, five-minute download links, tool support tickets | Signed-in licence owner; downloads need a usable licence covering the release |
 | /admin/tools/builds | Upload, scan, approve by a second person, withdraw and restore, notify covered members | Product manager or administrator uploads; reviewer releases |
 | /admin/support | Reply to and resolve tickets | Owner and administrator: all. Support role: purchased-tool tickets only |
+
+## Studio services and project briefs (step 45, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /services, /services/[kind] | Scope, exclusions, approved work samples, process, request | Public |
+| /services/request | Draft, attach, consent, send, receipt | Signed-in client, own enquiry only |
+| /me/projects | Own enquiries, answer a question, withdraw | Signed-in client |
+| /admin/studio | Queue, claim or assign, review, ask, decline; service and sample editor | Project manager (own and unassigned); administrator and owner (all, assignment, content) |

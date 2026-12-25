@@ -6478,6 +6478,493 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/studio/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudioPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SaveBrief"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs/{id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SubmitBrief"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReviseBrief"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs/{id}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        file: components["schemas"]["IFormFile"];
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/briefs/{id}/files/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/briefs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    state?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/briefs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["TriageBrief"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BriefView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["StudioContent"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/services": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ServiceView"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ServiceView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/studio/samples/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SampleInput"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SampleView"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses": {
         parameters: {
             query?: never;
@@ -8680,6 +9167,31 @@ export interface components {
             visible: boolean;
             chapters: components["schemas"]["Chapter"][];
         };
+        BriefFile: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: int64 */
+            size: number | string;
+            state: string;
+        };
+        BriefView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            revision: number | string;
+            state: string;
+            reference: string;
+            enquiry: null | components["schemas"]["Enquiry"];
+            message: null | string;
+            assigned: boolean;
+            mine: boolean;
+            /** Format: date-time */
+            updated: string;
+            /** Format: date-time */
+            submitted: null | string;
+            files: components["schemas"]["BriefFile"][];
+        };
         BudgetInput: {
             /** Format: int32 */
             months: number | string;
@@ -9380,6 +9892,20 @@ export interface components {
             qualificationCountry?: null | string;
             /** Format: uuid */
             specialization?: null | string;
+        };
+        Enquiry: {
+            projectType: string;
+            goal: string;
+            features: string;
+            currency: string;
+            /** Format: double */
+            budgetFrom: null | number | string;
+            /** Format: double */
+            budgetTo: null | number | string;
+            /** Format: date */
+            targetDate: null | string;
+            contactMethod: string;
+            contact: string;
         };
         ErrorReport: {
             /** Format: uuid */
@@ -10464,6 +10990,14 @@ export interface components {
             /** Format: date-time */
             expires: string;
         };
+        PublicSample: {
+            /** Format: uuid */
+            id: string;
+            service: string;
+            title: string;
+            summary: string;
+            link: null | string;
+        };
         PublishExam: {
             target: components["schemas"]["ExamTarget"];
             bank: components["schemas"]["ExamBank"];
@@ -10727,6 +11261,10 @@ export interface components {
             /** Format: uuid */
             target: null | string;
         };
+        ReviseBrief: {
+            /** Format: int32 */
+            revision: number | string;
+        };
         ReviseCountry: {
             english: string;
             bangla: string;
@@ -10781,6 +11319,24 @@ export interface components {
             /** Format: int32 */
             age?: null | number | string;
         };
+        SampleInput: {
+            /** Format: int32 */
+            revision: number | string;
+            service: string;
+            title: string;
+            summary: string;
+            link: null | string;
+            approvedBy: null | string;
+            /** Format: date */
+            approvedOn: null | string;
+            approvalReference: null | string;
+            published: boolean;
+        };
+        SampleView: {
+            /** Format: uuid */
+            id: string;
+            sample: components["schemas"]["SampleInput"];
+        };
         SaveBook: {
             /** Format: uuid */
             id: null | string;
@@ -10788,6 +11344,11 @@ export interface components {
             expected: number | string;
             action: string;
             book: components["schemas"]["Tutorial"];
+        };
+        SaveBrief: {
+            /** Format: int32 */
+            revision: number | string;
+            enquiry: components["schemas"]["Enquiry"];
         };
         SaveContact: {
             /** Format: int32 */
@@ -10863,6 +11424,20 @@ export interface components {
             page: number | string;
             /** Format: int32 */
             total: number | string;
+        };
+        ServiceText: {
+            title: string;
+            summary: string;
+            examples: string[];
+            exclusions: string[];
+        };
+        ServiceView: {
+            kind: string;
+            /** Format: int32 */
+            revision: number | string;
+            en: components["schemas"]["ServiceText"];
+            bn: components["schemas"]["ServiceText"];
+            published: boolean;
         };
         SessionInfo: {
             /** Format: uuid */
@@ -11003,6 +11578,14 @@ export interface components {
             reviews: string[];
             replay: boolean;
         };
+        StudioContent: {
+            services: components["schemas"]["ServiceView"][];
+            samples: components["schemas"]["SampleView"][];
+        };
+        StudioPage: {
+            services: components["schemas"]["ServiceView"][];
+            samples: components["schemas"]["PublicSample"][];
+        };
         StudyBudget: {
             firstYear: components["schemas"]["BudgetPeriod"];
             degree: components["schemas"]["BudgetPeriod"];
@@ -11075,6 +11658,11 @@ export interface components {
             notes: {
                 [key: string]: string;
             };
+        };
+        SubmitBrief: {
+            /** Format: int32 */
+            revision: number | string;
+            consent: boolean;
         };
         Subscription: {
             token: null | string;
@@ -11277,6 +11865,13 @@ export interface components {
             draft: components["schemas"]["TranscriptDraft"];
             /** Format: uuid */
             version: null | string;
+        };
+        TriageBrief: {
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            email: null | string;
+            message: null | string;
         };
         Tutorial: {
             title: string;
