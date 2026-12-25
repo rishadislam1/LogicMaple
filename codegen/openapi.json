@@ -5740,6 +5740,251 @@
         }
       }
     },
+    "/v1/downloads/library": {
+      "get": {
+        "tags": [
+          "Downloads"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LibraryItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/downloads/links": {
+      "post": {
+        "tags": [
+          "Downloads"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadLink"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/downloads/file": {
+      "get": {
+        "tags": [
+          "Downloads"
+        ],
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/downloads/admin/{tool}": {
+      "get": {
+        "tags": [
+          "Downloads"
+        ],
+        "parameters": [
+          {
+            "name": "tool",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BuildView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Downloads"
+        ],
+        "parameters": [
+          {
+            "name": "tool",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "version",
+                  "guide",
+                  "file"
+                ],
+                "type": "object",
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "guide": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "$ref": "#/components/schemas/IFormFile"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/downloads/admin/builds/{id}": {
+      "post": {
+        "tags": [
+          "Downloads"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/downloads/admin/builds/{id}/notify": {
+      "post": {
+        "tags": [
+          "Downloads"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Announced"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/courses": {
       "get": {
         "tags": [
@@ -7765,6 +8010,31 @@
           }
         }
       },
+      "Announced": {
+        "required": [
+          "eligible",
+          "delivered"
+        ],
+        "type": "object",
+        "properties": {
+          "eligible": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "delivered": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "ApplicantCategory": {
         "required": [
           "code",
@@ -9058,6 +9328,88 @@
               "string"
             ],
             "format": "double"
+          }
+        }
+      },
+      "BuildAction": {
+        "required": [
+          "action",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "BuildView": {
+        "required": [
+          "id",
+          "tool",
+          "version",
+          "changes",
+          "guide",
+          "fileName",
+          "size",
+          "sha256",
+          "state",
+          "reason",
+          "created",
+          "released"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tool": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "size": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "released": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -11336,6 +11688,39 @@
           "importedAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "DownloadLink": {
+        "required": [
+          "url",
+          "expires"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DownloadRequest": {
+        "required": [
+          "licence",
+          "build"
+        ],
+        "type": "object",
+        "properties": {
+          "licence": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "build": {
+            "type": "string",
+            "format": "uuid"
           }
         }
       },
@@ -13662,6 +14047,10 @@
           }
         }
       },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
+      },
       "InstitutionFacts": {
         "required": [
           "names",
@@ -14121,6 +14510,128 @@
           },
           "download": {
             "type": "string"
+          }
+        }
+      },
+      "LibraryBuild": {
+        "required": [
+          "id",
+          "version",
+          "changes",
+          "guide",
+          "fileName",
+          "size",
+          "sha256",
+          "released",
+          "eligible",
+          "withdrawn"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "size": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "released": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "withdrawn": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LibraryItem": {
+        "required": [
+          "licence",
+          "tool",
+          "title",
+          "slug",
+          "active",
+          "state",
+          "purchased",
+          "updatesUntil",
+          "seats",
+          "devices",
+          "builds"
+        ],
+        "type": "object",
+        "properties": {
+          "licence": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tool": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": "string"
+          },
+          "purchased": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatesUntil": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seats": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "devices": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "builds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryBuild"
+            }
           }
         }
       },
@@ -18549,6 +19060,12 @@
             "items": {
               "$ref": "#/components/schemas/SupportMessage"
             }
+          },
+          "context": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -18727,6 +19244,13 @@
           },
           "resolve": {
             "type": "boolean"
+          },
+          "licence": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
         }
       },
@@ -19676,6 +20200,9 @@
     },
     {
       "name": "Licensing"
+    },
+    {
+      "name": "Downloads"
     },
     {
       "name": "Academy"

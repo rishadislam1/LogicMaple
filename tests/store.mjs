@@ -8,6 +8,8 @@ const card={id:'11111111-1111-4111-8111-111111111111',slug:'csv-cleanup',title:'
 const product={title:card.title,summary:card.summary,category:'Data',useCase:'Contacts',systems:card.systems,formats:['csv'],priceBdt:500,compatibility:'.NET 10',prerequisites:'.NET 10 runtime',permissions:'Reads one file',licence:'One-time',updates:'Version 1',supportMonths:12,demoInput:'a,a',demoOutput:'a',version:'1.0.0',changes:'First release',screenshots:[png],tutorials:[]}
 const variant={offer:{id:'22222222-2222-4222-8222-222222222222',tool:card.id,title:'CSV Cleanup, two seats',seats:2,priceBdt:700,courses:[],active:true,revision:1},tool:card.slug,toolTitle:card.title,edition:3,toolPrice:500}
 const licence={id:'33333333-3333-4333-8333-333333333333',order:card.id,member:card.id,tool:card.id,title:card.title,seats:2,active:true,state:'active',devices:[{id:card.id,name:'Office laptop',activated:'2026-12-25T00:00:00Z'}],history:[{action:'purchase',detail:'INV-1',created:'2026-12-25T00:00:00Z'}]}
+const build={id:'44444444-4444-4444-8444-444444444444',tool:card.id,version:'1.0.0',changes:'First release',guide:'Unzip and run.',fileName:'csv-cleanup-1.0.0.zip',size:2048,sha256:'a'.repeat(64),state:'released',reason:'Checked',created:'2026-12-25T00:00:00Z',released:'2026-12-25T00:00:00Z'}
+const owned={licence:licence.id,tool:card.id,title:card.title,slug:card.slug,active:true,state:'active',purchased:'2026-12-25T00:00:00Z',updatesUntil:'2027-12-25T00:00:00Z',seats:2,devices:1,builds:[{...build,eligible:true,withdrawn:false},{...build,id:card.id,version:'0.9.0',eligible:false,withdrawn:true}]}
 const browser=await chromium.launch({channel:'chrome'})
 try{
   for(const width of [360,768,1440]){
@@ -24,6 +26,10 @@ try{
       if(path==='/licensing/offers'||path==='/licensing/admin/offers')return json([variant])
       if(path==='/licensing/mine'||path==='/licensing/admin')return json([licence])
       if(path==='/licensing/codes')return json({code:'0123456789ABCDEF',expires:'2026-12-25T00:10:00Z'})
+      if(path==='/downloads/library')return json([owned])
+      if(path==='/downloads/links')return json({url:'/api/v1/downloads/file?ticket=test',expires:'2026-12-25T00:05:00Z'})
+      if(path==='/downloads/admin/'+card.id)return json([build])
+      if(path==='/me/support')return json({id:card.id,version:1,subject:'x',status:'open',messages:[]})
       if(path==='/auth/csrf')return json({token:'test'})
       if(path==='/courses')return json([])
       return route.fulfill({status:401,json:{}})
@@ -58,6 +64,21 @@ try{
 
     await page.goto(base+'/admin/licences',{waitUntil:'networkidle'})
     await page.getByText('CSV Cleanup · active · 1/2').waitFor()
+    await axe()
+
+    await page.goto(base+'/me/purchases/tools',{waitUntil:'networkidle'})
+    await page.getByRole('button',{name:'Prepare download'}).click()
+    assert.equal(await page.getByRole('link',{name:/Download now/}).getAttribute('href'),'/api/v1/downloads/file?ticket=test')
+    await page.getByText('Get support for this tool').click()
+    await page.getByLabel('Subject').fill('Export')
+    await page.getByLabel('What happened?').fill('It stopped.')
+    await page.getByRole('button',{name:'Open ticket'}).click()
+    await page.getByText(/Ticket opened/).waitFor()
+    await axe()
+
+    await page.goto(base+'/admin/tools/builds',{waitUntil:'networkidle'})
+    await page.getByRole('combobox').selectOption(card.id)
+    await page.getByRole('button',{name:'Notify covered members'}).waitFor()
     await axe()
 
     await page.goto(base+'/admin/tools',{waitUntil:'networkidle'})

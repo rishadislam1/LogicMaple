@@ -37,7 +37,7 @@ export default function Page() {
   const title = t('My licences', 'আমার লাইসেন্স')
   return <section className="automation">
     <title>{title + ' | LogicMaple'}</title>
-    <nav className="row"><a href="/store/tools">{t('Automation tools', 'অটোমেশন টুল')}</a><a href="/me/orders">{t('Orders', 'অর্ডার')}</a></nav>
+    <nav className="row"><a href="/store/tools">{t('Automation tools', 'অটোমেশন টুল')}</a><a href="/me/purchases/tools">{t('Downloads and support', 'ডাউনলোড ও সহায়তা')}</a><a href="/me/orders">{t('Orders', 'অর্ডার')}</a></nav>
     <h1>{title}</h1>
     <p role="status">{status === 'signin' ? <a href="/auth/sign-in">{t('Sign in to see your licences', 'সাইন ইন করুন')}</a>
       : status === 'limit' ? t('Release limit reached for this month. Contact support.', 'এই মাসের সীমা শেষ। সহায়তা নিন।')

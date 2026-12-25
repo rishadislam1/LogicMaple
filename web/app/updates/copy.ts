@@ -10,6 +10,7 @@ export const topics: Record<string, Pair> = {
   learning: ['Study reminders and new chapters', 'পড়ার স্মরণিকা ও নতুন অধ্যায়'],
   videos: ['Followed channels', 'অনুসরণ করা চ্যানেল'],
   news: ['LogicMaple news', 'LogicMaple-এর খবর'],
+  tools: ['New versions of tools you own', 'আপনার কেনা টুলের নতুন সংস্করণ'],
 }
 // The server keeps these in the inbox.
 export const required = ['account', 'payments']
@@ -40,6 +41,7 @@ export function describe(notice: Notice, bn: boolean) {
     'chapter-added': { text: ['A tutorial you read has a new chapter.', 'আপনার পড়া টিউটোরিয়ালে নতুন অধ্যায় এসেছে।'], href: '/tutorials/' + id, action: ['Read tutorial', 'টিউটোরিয়াল পড়ুন'] },
     'video-added': { text: ['A channel you follow has a new video.', 'অনুসরণ করা চ্যানেলে নতুন ভিডিও এসেছে।'], href: '/videos/watch/' + id, action: ['Watch video', 'ভিডিও দেখুন'] },
     'processing-finished': { text: ['Video processing finished.', 'ভিডিও প্রক্রিয়াকরণ শেষ হয়েছে।'], href: '/admin/media/video', action: ['Open videos', 'ভিডিও খুলুন'] },
+    'tool-update': { text: ['A tool you own has a new version.', 'আপনার কেনা টুলের নতুন সংস্করণ এসেছে।'], href: '/me/purchases/tools', action: ['Open my tools', 'আমার টুল দেখুন'] },
     // The server accepts only public LogicMaple paths for news.
     news: { text: ['News from LogicMaple.', 'LogicMaple-এর খবর।'], href: /^\/[a-z]/.test(role) ? role : '/', action: ['Open page', 'পাতা খুলুন'] },
   }

@@ -411,3 +411,11 @@ The course detail content endpoint uses the same edition and omits locked lesson
 Installed tools use POST /v1/licensing/device/{activate,check,deactivate} with a one-time code or device token. These three carry no browser session and are exempt from antiforgery.
 
 Links and GET forms between these and all other screens change page without reloading the document (web/app/navigation.tsx).
+
+## Downloads, updates and support (step 44, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /me/purchases/tools | Licences, releases, notes, checksums, installation guides, five-minute download links, tool support tickets | Signed-in licence owner; downloads need a usable licence covering the release |
+| /admin/tools/builds | Upload, scan, approve by a second person, withdraw and restore, notify covered members | Product manager or administrator uploads; reviewer releases |
+| /admin/support | Reply to and resolve tickets | Owner and administrator: all. Support role: purchased-tool tickets only |

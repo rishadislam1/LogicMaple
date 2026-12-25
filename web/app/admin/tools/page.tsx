@@ -81,7 +81,7 @@ export default function Page() {
   if (message === 'denied') return <main className="automation"><p role="alert">{t('Staff access with MFA is required.', 'MFA সহ কর্মী প্রবেশ প্রয়োজন।')} <a href="/auth/sign-in">{t('Sign in', 'সাইন ইন')}</a></p></main>
   return <main className="automation">
     <title>{t('Tool products', 'টুল পণ্য') + ' | LogicMaple'}</title>
-    <nav className="row"><a href="/admin">LogicMaple admin</a><a href="/admin/licences">{t('Licences', 'লাইসেন্স')}</a><a href="/store/tools">{t('Public catalogue', 'ক্যাটালগ')}</a></nav>
+    <nav className="row"><a href="/admin">LogicMaple admin</a><a href="/admin/tools/builds">{t('Builds and updates', 'বিল্ড ও আপডেট')}</a><a href="/admin/licences">{t('Licences', 'লাইসেন্স')}</a><a href="/store/tools">{t('Public catalogue', 'ক্যাটালগ')}</a></nav>
     <h1>{t('Tool products', 'টুল পণ্য')}</h1>
     <p role="status">{message === 'error' ? t('Could not load. Retry.', 'লোড হয়নি।') : message}</p>
     <div className="row">

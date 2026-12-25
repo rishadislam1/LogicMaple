@@ -6223,6 +6223,261 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/downloads/library": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LibraryItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DownloadRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DownloadLink"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    ticket: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/admin/{tool}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    tool: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildView"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    tool: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        version: string;
+                    } & {
+                        guide: string;
+                    } & {
+                        file: components["schemas"]["IFormFile"];
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/admin/builds/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["BuildAction"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BuildView"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/downloads/admin/builds/{id}/notify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Announced"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses": {
         parameters: {
             query?: never;
@@ -8142,6 +8397,12 @@ export interface components {
             edit: boolean;
             publish: boolean;
         };
+        Announced: {
+            /** Format: int32 */
+            eligible: number | string;
+            /** Format: int32 */
+            delivered: number | string;
+        };
         ApplicantCategory: {
             code: string;
             label: string;
@@ -8439,6 +8700,29 @@ export interface components {
             cashNeeded: number | string;
             /** Format: double */
             proof: null | number | string;
+        };
+        BuildAction: {
+            action: string;
+            reason: string;
+        };
+        BuildView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            tool: string;
+            version: string;
+            changes: string;
+            guide: string;
+            fileName: string;
+            /** Format: int32 */
+            size: number | string;
+            sha256: string;
+            state: string;
+            reason: string;
+            /** Format: date-time */
+            created: string;
+            /** Format: date-time */
+            released: null | string;
         };
         BulkReviewInput: {
             items: components["schemas"]["BulkReviewItem"][];
@@ -8999,6 +9283,17 @@ export interface components {
             /** Format: date-time */
             importedAt: string;
         };
+        DownloadLink: {
+            url: string;
+            /** Format: date-time */
+            expires: string;
+        };
+        DownloadRequest: {
+            /** Format: uuid */
+            licence: string;
+            /** Format: uuid */
+            build: string;
+        };
         Edition: {
             /** Format: uuid */
             id: string;
@@ -9556,6 +9851,8 @@ export interface components {
             /** Format: double */
             speaking: null | number | string;
         };
+        /** Format: binary */
+        IFormFile: string;
         InstitutionFacts: {
             names: components["schemas"]["LocalizedName"][];
             ownership: string;
@@ -9672,6 +9969,40 @@ export interface components {
             checkpoint: string;
             answer: string;
             download: string;
+        };
+        LibraryBuild: {
+            /** Format: uuid */
+            id: string;
+            version: string;
+            changes: string;
+            guide: string;
+            fileName: string;
+            /** Format: int32 */
+            size: number | string;
+            sha256: string;
+            /** Format: date-time */
+            released: string;
+            eligible: boolean;
+            withdrawn: boolean;
+        };
+        LibraryItem: {
+            /** Format: uuid */
+            licence: string;
+            /** Format: uuid */
+            tool: string;
+            title: string;
+            slug: string;
+            active: boolean;
+            state: string;
+            /** Format: date-time */
+            purchased: string;
+            /** Format: date-time */
+            updatesUntil: string;
+            /** Format: int32 */
+            seats: number | string;
+            /** Format: int32 */
+            devices: number | string;
+            builds: components["schemas"]["LibraryBuild"][];
         };
         LicenceAction: {
             /** Format: uuid */
@@ -10762,6 +11093,7 @@ export interface components {
             subject: string;
             status: string;
             messages: components["schemas"]["SupportMessage"][];
+            context?: null | string;
         };
         TeacherProfile: {
             /** Format: uuid */
@@ -10807,6 +11139,8 @@ export interface components {
             subject: string;
             message: string;
             resolve: boolean;
+            /** Format: uuid */
+            licence?: null | string;
         };
         ToolAdmin: {
             current: components["schemas"]["ToolSettings"];

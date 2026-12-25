@@ -68,6 +68,7 @@ function Tickets({staff}:{staff:boolean}){
       </select></label>
       {!rows.length&&<p role="status">{t('No tickets here.','এখানে কোনো টিকিট নেই।')}</p>}
       {rows.map(row=><article key={row.id}><h3>{row.subject} · {label(row.status)}</h3>
+        {row.context&&<p><small>{t('About','বিষয়')}: {row.context}</small></p>}
         {row.messages.map((m,i)=><p key={i} className={m.staff?'staff-note':''}><strong>{m.staff?t('Support','সহায়তা'):t('Member','সদস্য')}</strong> <time dateTime={m.time}>{new Date(m.time).toLocaleString()}</time>{'\n'}{m.text}</p>)}
         {Number(row.version)<100?compose(row):<p>{t('Thread full. Open another ticket.','নতুন টিকিট খুলুন।')}</p>}</article>)}
       {page>0&&<button disabled={busy} onClick={()=>void run(s=>list(s,page-1,filter))}>{t('Previous','আগের')}</button>}
