@@ -5592,6 +5592,185 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/automation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    category?: string;
+                    useCase?: string;
+                    os?: string;
+                    format?: string;
+                    min?: number | string;
+                    max?: number | string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/automation/products/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolDetail"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/automation/admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                    page?: number | string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolPage"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ToolCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolDetail"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/automation/admin/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ToolDetail"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/courses": {
         parameters: {
             query?: never;
@@ -7641,6 +7820,29 @@ export interface components {
             items: components["schemas"]["Item"][];
             more: boolean;
             upload: boolean;
+        };
+        Automation: {
+            title: string;
+            summary: string;
+            category: string;
+            useCase: string;
+            systems: string[];
+            formats: string[];
+            /** Format: double */
+            priceBdt: number | string;
+            compatibility: string;
+            prerequisites: string;
+            permissions: string;
+            licence: string;
+            updates: string;
+            /** Format: int32 */
+            supportMonths: number | string;
+            demoInput: string;
+            demoOutput: string;
+            version: string;
+            changes: string;
+            screenshots: string[];
+            tutorials: string[];
         };
         AwardBenefit: {
             kind: string;
@@ -10047,6 +10249,36 @@ export interface components {
             provider: boolean;
             available: string[];
         };
+        ToolCard: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            title: string;
+            summary: string;
+            /** Format: double */
+            priceBdt: number | string;
+            category: string;
+            useCase: string;
+            systems: string[];
+            formats: string[];
+            /** Format: int32 */
+            revision: number | string;
+            state: string;
+        };
+        ToolCommand: {
+            /** Format: uuid */
+            id: null | string;
+            slug: string;
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            product: null | components["schemas"]["Automation"];
+        };
+        ToolDetail: {
+            card: components["schemas"]["ToolCard"];
+            product: components["schemas"]["Automation"];
+            history: components["schemas"]["ToolRelease"][];
+        };
         ToolEvaluation: {
             test: string;
             passed: boolean;
@@ -10060,6 +10292,10 @@ export interface components {
             consent: boolean;
             save: boolean;
         };
+        ToolPage: {
+            items: components["schemas"]["ToolCard"][];
+            more: boolean;
+        };
         ToolRecord: {
             /** Format: uuid */
             id: string;
@@ -10068,6 +10304,12 @@ export interface components {
             feature: string;
             text: string;
             output: string;
+        };
+        ToolRelease: {
+            version: string;
+            changes: string;
+            /** Format: date-time */
+            published: string;
         };
         ToolResult: {
             feature: string;

@@ -11,7 +11,7 @@ import { live, realtime, realtimeMiddleware } from './realtime'
 type Country = components['schemas']['CountryView']
 type RequestIssue = 'session' | 'denied' | 'busy' | 'offline' | 'unavailable'
 
-const directory = createApi({
+export const directory = createApi({
   reducerPath: 'directory',
   baseQuery: fakeBaseQuery<RequestIssue>(),
   endpoints: build => ({
