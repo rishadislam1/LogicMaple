@@ -19,4 +19,4 @@
 .automation pre { overflow-x: auto; white-space: pre-wrap; background: var(--lm-surface); padding: 1rem; border-radius: .6rem; }
 .automation .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; }
 .automation.tool-search { margin-block: 1rem 3rem; }
-.automation label a, .automation [role="note"] a { text-decoration: underline; }
+.automation :is(label, [role="note"], li) a { text-decoration: underline; }

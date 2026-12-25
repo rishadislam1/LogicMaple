@@ -64,7 +64,7 @@ export default function Page() {
   const service = content?.services.find(x => x.kind === kind)
   return <main className="automation">
     <title>{'Studio | LogicMaple admin'}</title>
-    <nav className="row"><a href="/admin">LogicMaple admin</a><a href="/services">{t('Public page', 'পাবলিক পাতা')}</a></nav>
+    <nav className="row"><a href="/admin">LogicMaple admin</a><a href="/admin/studio/projects">{t('Work calendar', 'কাজের ক্যালেন্ডার')}</a><a href="/services">{t('Public page', 'পাবলিক পাতা')}</a></nav>
     <h1>{t('Studio enquiries', 'স্টুডিও অনুরোধ')}</h1>
     <p role="status">{message === 'offline' ? t('Could not load. Retry.', 'লোড হয়নি।') : message}</p>
     <label className="stack">{t('State', 'অবস্থা')}<select value={filter} onChange={e => setFilter(e.target.value)}>

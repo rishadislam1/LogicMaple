@@ -6848,6 +6848,404 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/studio/projects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectSummary"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    late?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["WorkItem"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PostMessage"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/milestones/{milestone}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    milestone: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MilestoneStep"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/milestones/{milestone}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    milestone: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "multipart/form-data": {
+                        file: components["schemas"]["IFormFile"];
+                    } & {
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/files/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProposeChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/changes/{change}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    change: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["DecideChange"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/studio/projects/{id}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProjectMember"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectWorkspace"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/studio/briefs": {
         parameters: {
             query?: never;
@@ -9537,6 +9935,26 @@ export interface components {
             shared: boolean;
             revoked: boolean;
         };
+        ChangeView: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description: string;
+            /** Format: double */
+            amount: number | string;
+            /** Format: double */
+            tax: number | string;
+            /** Format: int32 */
+            extraRevisions: number | string;
+            /** Format: date */
+            due: string;
+            state: string;
+            hash: string;
+            /** Format: date-time */
+            proposed: string;
+            /** Format: date-time */
+            decided: null | string;
+        };
         Chapter: {
             /** Format: uuid */
             id: string;
@@ -9868,6 +10286,11 @@ export interface components {
             offsetMinutes: null | number | string;
             precision: null | components["schemas"]["CutoffPrecision"];
         };
+        DecideChange: {
+            hash: string;
+            accept: boolean;
+            confirm: boolean;
+        };
         Decision: {
             /** Format: uint32 */
             version: number | string;
@@ -9889,6 +10312,22 @@ export interface components {
             at: string;
         };
         DegreeLevel: number;
+        DeliverableView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            milestone: string;
+            name: string;
+            /** Format: int32 */
+            version: number | string;
+            /** Format: int64 */
+            size: number | string;
+            state: string;
+            sha256: string;
+            note: null | string;
+            /** Format: date-time */
+            uploaded: string;
+        };
         DepartmentInput: {
             /** Format: uuid */
             institutionId: string;
@@ -10840,8 +11279,26 @@ export interface components {
             eea: boolean;
             evidence: components["schemas"]["DirectoryEvidence"];
         };
+        MemberView: {
+            /** Format: uuid */
+            id: string;
+            role: string;
+            label: null | string;
+        };
         MergeChoices: {
             targets: components["schemas"]["SavedTarget"][];
+        };
+        MessageView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            milestone: null | string;
+            author: string;
+            mine: boolean;
+            internal: boolean;
+            text: string;
+            /** Format: date-time */
+            at: string;
         };
         Milestone: {
             title: string;
@@ -10849,6 +11306,36 @@ export interface components {
             amount: number | string;
             /** Format: date */
             paymentDue: string;
+        };
+        MilestoneStep: {
+            /** Format: int32 */
+            revision: number | string;
+            action: string;
+            note: null | string;
+            confirm: boolean;
+            /** Format: date */
+            target: null | string;
+            dependsOn: null | (number | string)[];
+        };
+        MilestoneView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            position: number | string;
+            title: string;
+            /** Format: double */
+            amount: number | string;
+            /** Format: date */
+            paymentDue: string;
+            /** Format: date */
+            target: string;
+            state: string;
+            /** Format: int32 */
+            revision: number | string;
+            dependsOn: (number | string)[];
+            blocked: boolean;
+            reviewNote: null | string;
+            reviewFiles: string[];
         };
         Modality: number;
         ModerationChange: {
@@ -11071,6 +11558,14 @@ export interface components {
             rating: number | string;
             consent: boolean;
         };
+        PostMessage: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            milestone: null | string;
+            text: string;
+            internal: boolean;
+        };
         Preferences: {
             displayName: string;
             analytics: boolean;
@@ -11177,6 +11672,59 @@ export interface components {
             expectedRevision: number | string;
             action: string;
             draft: components["schemas"]["ProgrammeDraft"];
+        };
+        ProjectMember: {
+            email: null | string;
+            role: null | string;
+            remove: boolean;
+        };
+        ProjectSummary: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            reference: string;
+            role: string;
+            /** Format: int32 */
+            done: number | string;
+            /** Format: int32 */
+            milestones: number | string;
+            /** Format: date */
+            nextDue: null | string;
+            late: boolean;
+        };
+        ProjectWorkspace: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            reference: string;
+            role: string;
+            currency: string;
+            /** Format: double */
+            taxPercent: number | string;
+            /** Format: int32 */
+            revisionsIncluded: number | string;
+            /** Format: int32 */
+            revisionsUsed: number | string;
+            milestones: components["schemas"]["MilestoneView"][];
+            files: components["schemas"]["DeliverableView"][];
+            messages: components["schemas"]["MessageView"][];
+            changes: components["schemas"]["ChangeView"][];
+            members: components["schemas"]["MemberView"][];
+            timeline: components["schemas"]["TimelineEntry"][];
+            /** Format: int64 */
+            seq: number | string;
+        };
+        ProposeChange: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            description: string;
+            /** Format: double */
+            amount: number | string;
+            /** Format: int32 */
+            extraRevisions: number | string;
+            /** Format: date */
+            due: string;
         };
         PublicComparison: {
             targets: components["schemas"]["SavedTarget"][];
@@ -11990,6 +12538,15 @@ export interface components {
             /** Format: uuid */
             licence?: null | string;
         };
+        TimelineEntry: {
+            /** Format: int64 */
+            seq: number | string;
+            kind: string;
+            text: string;
+            internal: boolean;
+            /** Format: date-time */
+            at: string;
+        };
         ToolAdmin: {
             current: components["schemas"]["ToolSettings"];
             versions: components["schemas"]["ToolSettings"][];
@@ -12201,6 +12758,20 @@ export interface components {
             /** Format: uuid */
             id: string;
             save: boolean;
+        };
+        WorkItem: {
+            /** Format: uuid */
+            project: string;
+            title: string;
+            /** Format: uuid */
+            milestone: string;
+            name: string;
+            /** Format: date */
+            target: string;
+            state: string;
+            late: boolean;
+            blocked: boolean;
+            people: string[];
         };
         Workspace: {
             sections: string[];

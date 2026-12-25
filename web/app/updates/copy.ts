@@ -11,6 +11,7 @@ export const topics: Record<string, Pair> = {
   videos: ['Followed channels', 'অনুসরণ করা চ্যানেল'],
   news: ['LogicMaple news', 'LogicMaple-এর খবর'],
   tools: ['New versions of tools you own', 'আপনার কেনা টুলের নতুন সংস্করণ'],
+  projects: ['Studio project updates', 'স্টুডিও প্রজেক্ট আপডেট'],
 }
 // The server keeps these in the inbox.
 export const required = ['account', 'payments']
@@ -42,6 +43,7 @@ export function describe(notice: Notice, bn: boolean) {
     'video-added': { text: ['A channel you follow has a new video.', 'অনুসরণ করা চ্যানেলে নতুন ভিডিও এসেছে।'], href: '/videos/watch/' + id, action: ['Watch video', 'ভিডিও দেখুন'] },
     'processing-finished': { text: ['Video processing finished.', 'ভিডিও প্রক্রিয়াকরণ শেষ হয়েছে।'], href: '/admin/media/video', action: ['Open videos', 'ভিডিও খুলুন'] },
     'tool-update': { text: ['A tool you own has a new version.', 'আপনার কেনা টুলের নতুন সংস্করণ এসেছে।'], href: '/me/purchases/tools', action: ['Open my tools', 'আমার টুল দেখুন'] },
+    'project-update': { text: ['Your Studio project has an update.', 'আপনার স্টুডিও প্রজেক্টে আপডেট আছে।'], href: /^[0-9a-f-]{36}$/.test(role) ? '/me/projects/workspace?id=' + role : '/me/projects', action: ['Open project', 'প্রজেক্ট খুলুন'] },
     // The server accepts only public LogicMaple paths for news.
     news: { text: ['News from LogicMaple.', 'LogicMaple-এর খবর।'], href: /^\/[a-z]/.test(role) ? role : '/', action: ['Open page', 'পাতা খুলুন'] },
   }

@@ -435,3 +435,12 @@ Links and GET forms between these and all other screens change page without relo
 |---|---|---|
 | /me/projects/quotes | Read and compare sent versions, print or save as PDF, accept, decline, request a change | The client who sent the enquiry |
 | /admin/studio/quotes | Draft versions, discard, approve and send, print | Assigned project manager or lead drafts; only an administrator or owner who did not write the last draft sends |
+
+## Studio project workspace (step 47, verified locally)
+
+| Route | Actions | Permission |
+|---|---|---|
+| /me/projects | Projects the person belongs to, with progress and late work | Members |
+| /me/projects/workspace | Milestones, file versions, reviews, price or scope changes, discussion, people, timeline | Client, client colleague, assigned manager or developer, administrator and owner; actions differ by role |
+| /admin/studio/projects | Work by week, load per developer, late filter | Manager, developer, administrator and owner |
+| /hubs/projects | Live nudge with project id and sequence only | Checked per project when joining |
