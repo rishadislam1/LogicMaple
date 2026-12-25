@@ -1350,6 +1350,79 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sources/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    country?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DocumentRow"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sources/documents/{country}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    country: string;
+                    name: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/sources/{id}": {
         parameters: {
             query?: never;
@@ -8919,6 +8992,13 @@ export interface components {
             checkedOn: string;
             note: string;
         };
+        DocumentRow: {
+            country: string;
+            name: string;
+            sha256: string;
+            /** Format: date-time */
+            importedAt: string;
+        };
         Edition: {
             /** Format: uuid */
             id: string;
@@ -10496,6 +10576,7 @@ export interface components {
             fields: components["schemas"]["FieldView"][];
             canSubmit: boolean;
             canReview: boolean;
+            lead?: null | components["schemas"]["SourceLead"];
         };
         SourceHealth: {
             /** Format: uuid */
@@ -10519,6 +10600,15 @@ export interface components {
             /** Format: uint32 */
             version: number | string;
             scheduled: boolean;
+        };
+        SourceLead: {
+            category: string;
+            language: string;
+            url: string;
+            rightsUrl: string;
+            licence: string;
+            blocker: string;
+            reviewedOn: string;
         };
         SourcePage: {
             items: components["schemas"]["SourceRow"][];

@@ -246,7 +246,7 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
     } }))) { element.reset(); changed() }
   }
   const approved = revisions.find(r => r.number === source.approvedRevision)
-  const canApprove = data.canReview && source.state !== 'revoked' && source.state !== 'rejected' && source.approvedRevision !== source.latestRevision
+  const canApprove = data.canReview && source.state !== 'revoked' && source.state !== 'rejected' && Number(source.latestRevision) > 0 && source.approvedRevision !== source.latestRevision
   return <article className="source" aria-labelledby="source-title">
     <h2 id="source-title">{source.name}</h2>
     <p><span className="state" data-state={source.state}>{label(states, source.state, bn)}</span>
@@ -267,6 +267,15 @@ function SourceDetail({ id, bn, version, changed }: { id: string; bn: boolean; v
       ? <button disabled={busy} onClick={() => schedule(false)}>{t('Stop scheduled collection', 'নির্ধারিত সংগ্রহ বন্ধ')}</button>
       : <button disabled={busy} onClick={() => schedule(true)}>{t('Schedule collection', 'সংগ্রহের সময় নির্ধারণ')}</button>}</p>}
     <div role="status">{message}</div>
+    {data.lead && <section aria-label={t('Inventory note', 'তালিকার নোট')}>
+      <h3>{t('Inventory note', 'তালিকার নোট')}</h3>
+      <dl>
+        <dt>{t('Listed address', 'তালিকাভুক্ত ঠিকানা')}</dt><dd><a href={data.lead.url} rel="noreferrer" target="_blank">{data.lead.url}</a></dd>
+        <dt>{t('Why it is not approved', 'কেন অনুমোদিত নয়')}</dt><dd>{data.lead.blocker || t('Rights not reviewed', 'অধিকার যাচাই হয়নি')}</dd>
+        {data.lead.licence && <><dt>{t('Licence noted', 'উল্লিখিত লাইসেন্স')}</dt><dd>{data.lead.licence}</dd></>}
+        <dt>{t('Category and language', 'বিভাগ ও ভাষা')}</dt><dd>{data.lead.category} · {data.lead.language} · {t('reviewed', 'যাচাই')} {data.lead.reviewedOn}</dd>
+      </dl>
+    </section>}
     <h3>{t('Revisions', 'সংস্করণ')}</h3>
     {revisions.map(revision => <details key={revision.number} open={revision.number === source.latestRevision}>
       <summary>{t('Revision', 'সংস্করণ')} {revision.number} · {when(revision.at)}

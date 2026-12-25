@@ -1150,6 +1150,67 @@
         }
       }
     },
+    "/v1/sources/documents": {
+      "get": {
+        "tags": [
+          "testhost"
+        ],
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DocumentRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sources/documents/{country}/{name}": {
+      "get": {
+        "tags": [
+          "testhost"
+        ],
+        "parameters": [
+          {
+            "name": "country",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/v1/sources/{id}": {
       "get": {
         "tags": [
@@ -11254,6 +11315,30 @@
           }
         }
       },
+      "DocumentRow": {
+        "required": [
+          "country",
+          "name",
+          "sha256",
+          "importedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "importedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "Edition": {
         "required": [
           "id",
@@ -17693,6 +17778,16 @@
           },
           "canReview": {
             "type": "boolean"
+          },
+          "lead": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SourceLead"
+              }
+            ]
           }
         }
       },
@@ -17784,6 +17879,41 @@
           },
           "scheduled": {
             "type": "boolean"
+          }
+        }
+      },
+      "SourceLead": {
+        "required": [
+          "category",
+          "language",
+          "url",
+          "rightsUrl",
+          "licence",
+          "blocker",
+          "reviewedOn"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "rightsUrl": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "blocker": {
+            "type": "string"
+          },
+          "reviewedOn": {
+            "type": "string"
           }
         }
       },
