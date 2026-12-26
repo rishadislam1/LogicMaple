@@ -41,6 +41,14 @@ jobs:
           WORKSPACE_BASE=http://127.0.0.1:3142 node tests/workspace.mjs
           BILLING_BASE=http://127.0.0.1:3142 node tests/billing.mjs
           OPERATIONS_BASE=http://127.0.0.1:3142 node tests/operations.mjs
+      - name: Test locale routing, discovery and performance budgets
+        run: |
+          PROGRAMME_API_ORIGIN=http://127.0.0.1:3199 PUBLIC_SITE_ORIGIN=https://example.test node web/node_modules/next/dist/bin/next start web --port 3143 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3143/about -o /dev/null
+          DISCOVERY_BASE=http://127.0.0.1:3143 node tests/discovery.mjs
+          PERFORMANCE_BASE=http://127.0.0.1:3143 node tests/performance.mjs
       - name: Test production page with Chrome and axe
         run: |
           node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 &

@@ -458,3 +458,9 @@ Links and GET forms between these and all other screens change page without relo
 - /admin/operations/{analytics,search,privacy,health,audit-exports}: built. Reports and CSV export by role; data requests, system state and export log for owners and administrators.
 - /me/settings/privacy: a signed-in member asks for a data copy or deletion and sees the outcome.
 - Gaps: see [route-audit-49.md](route-audit-49.md).
+
+## Step 50
+
+- `/bn/<public path>` shows the same entity in Bangla; `/en/<path>` redirects to the unprefixed path; private paths lose the prefix.
+- `/robots.txt` and `/sitemap.xml`: list published records only and need `PUBLIC_SITE_ORIGIN`; without it robots disallows everything.
+- Canonical and hreflang are sent as `Link` headers. Private screens send `noindex, nofollow`; search and filtered listings send `noindex, follow`.

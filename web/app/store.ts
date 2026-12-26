@@ -1,6 +1,7 @@
 'use client'
 
 import { configureStore, createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { localize, stripLocale } from './discovery/paths'
 import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react'
 import { useDispatch, useSelector } from 'react-redux'
 import { createDirectoryClient } from './api/client'
@@ -73,6 +74,10 @@ export function usePreferences() {
     }
     document.documentElement.lang = next.language
     document.documentElement.dataset.theme = next.theme
+    if (patch.language) {
+      const path = stripLocale(location.pathname)
+      history.replaceState(history.state, '', localize(path, next.language === 'bn') + location.search + location.hash)
+    }
     dispatch(settings.actions.update(next))
   }
 }
