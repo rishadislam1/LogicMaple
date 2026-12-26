@@ -452,3 +452,9 @@ Links and GET forms between these and all other screens change page without relo
 | /me/projects/account | Invoices, test payments, refunds, disputes, handover checklist, issues, acceptance, closure | Client pays and accepts; manager issues invoices and closes; finance, administrator and owner refund; developers see handover and issues only |
 | /me/projects/receipt | Printable receipt for one received payment | As the billing page |
 | /admin/studio/finance | Totals per currency, overdue, pending and disputed invoices | Finance, administrator and owner |
+
+## Step 49
+
+- /admin/operations/{analytics,search,privacy,health,audit-exports}: built. Reports and CSV export by role; data requests, system state and export log for owners and administrators.
+- /me/settings/privacy: a signed-in member asks for a data copy or deletion and sees the outcome.
+- Gaps: see [route-audit-49.md](route-audit-49.md).
