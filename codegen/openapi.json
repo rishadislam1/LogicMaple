@@ -9500,6 +9500,62 @@
           }
         }
       }
+    },
+    "/v1/privacy/consent": {
+      "get": {
+        "tags": [
+          "Privacy"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConsentEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/privacy/export": {
+      "get": {
+        "tags": [
+          "Privacy"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/v1/privacy/delete": {
+      "post": {
+        "tags": [
+          "Privacy"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -12053,6 +12109,22 @@
           }
         }
       },
+      "ConsentEntry": {
+        "required": [
+          "change",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "change": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "ContactChoices": {
         "required": [
           "language",
@@ -13339,6 +13411,28 @@
       },
       "DegreeLevel": {
         "type": "integer"
+      },
+      "DeleteAccount": {
+        "required": [
+          "password",
+          "code",
+          "confirm"
+        ],
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "confirm": {
+            "type": "string"
+          }
+        }
       },
       "DeliverableView": {
         "required": [
@@ -24292,6 +24386,9 @@
     },
     {
       "name": "Operations"
+    },
+    {
+      "name": "Privacy"
     }
   ]
 }

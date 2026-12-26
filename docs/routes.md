@@ -464,3 +464,9 @@ Links and GET forms between these and all other screens change page without relo
 - `/bn/<public path>` shows the same entity in Bangla; `/en/<path>` redirects to the unprefixed path; private paths lose the prefix.
 - `/robots.txt` and `/sitemap.xml`: list published records only and need `PUBLIC_SITE_ORIGIN`; without it robots disallows everything.
 - Canonical and hreflang are sent as `Link` headers. Private screens send `noindex, nofollow`; search and filtered listings send `noindex, follow`.
+
+
+## Step 51
+
+- `/me/settings/privacy`: download your data, analytics consent history, staff requests and account deletion (password, authenticator code when enabled, typed confirmation).
+- API: `GET /v1/privacy/consent`, `GET /v1/privacy/export`, `POST /v1/privacy/delete`. Access review and retention: API `infra/security.md`.
