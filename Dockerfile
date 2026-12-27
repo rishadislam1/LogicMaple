@@ -5,6 +5,7 @@ COPY web/package*.json ./
 RUN npm ci
 COPY src/assets/images/LogicMaple-*.png ../src/assets/images/
 COPY web/ ./
-RUN npm run build && chown -R node:node .next
+RUN npm run build && npm prune --omit=dev && chown -R node:node .next
+ENV NODE_ENV=production
 USER node
 CMD ["node","node_modules/next/dist/bin/next","start","--hostname","0.0.0.0"]
