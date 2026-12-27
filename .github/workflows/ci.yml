@@ -27,33 +27,8 @@ jobs:
       - run: node_modules/.bin/eslint web/app
       - run: npm --prefix web run build
       - run: npm --prefix web run typecheck
-      - name: Test the CSV demo and tool catalogue with Chrome and axe
-        run: |
-          node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 --port 3142 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3142/demo/csv-cleanup -o /dev/null
-          DEMO_BASE=http://127.0.0.1:3142 node tests/csv-demo.mjs
-          STORE_BASE=http://127.0.0.1:3142 node tests/store.mjs
-          NAV_BASE=http://127.0.0.1:3142 node tests/navigation.mjs
-          STUDIO_BASE=http://127.0.0.1:3142 node tests/studio.mjs
-          QUOTE_BASE=http://127.0.0.1:3142 node tests/quotes.mjs
-          WORKSPACE_BASE=http://127.0.0.1:3142 node tests/workspace.mjs
-          BILLING_BASE=http://127.0.0.1:3142 node tests/billing.mjs
-          OPERATIONS_BASE=http://127.0.0.1:3142 node tests/operations.mjs
-      - name: Test locale routing, discovery and performance budgets
-        run: |
-          PROGRAMME_API_ORIGIN=http://127.0.0.1:3199 PUBLIC_SITE_ORIGIN=https://example.test node web/node_modules/next/dist/bin/next start web --port 3143 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3143/about -o /dev/null
-          DISCOVERY_BASE=http://127.0.0.1:3143 node tests/discovery.mjs
-          PERFORMANCE_BASE=http://127.0.0.1:3143 node tests/performance.mjs
-      - name: Test production page with Chrome and axe
-        run: |
-          node web/node_modules/next/dist/bin/next start web --hostname 127.0.0.1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry-connrefused --retry 8 http://127.0.0.1:3000/ -o /dev/null
-          node tests/home.mjs
+      - name: Install the encoder used by the player journeys
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run every browser journey, the route and brand audit and the performance budgets
+        run: node tests/journeys.mjs
       - run: docker build .

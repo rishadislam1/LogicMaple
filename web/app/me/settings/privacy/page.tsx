@@ -50,7 +50,7 @@ export default function Page() {
   }
 
   if (removed) return <section className="automation"><p role="status">{t('Your account has been deleted.', 'আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে।')} <a href="/">{t('Home', 'হোম')}</a></p></section>
-  if (problem === 'denied') return <section className="automation"><p role="alert">{t('Sign in to manage your data.', 'আপনার তথ্য পরিচালনা করতে সাইন ইন করুন।')} <a href="/login">{t('Sign in', 'সাইন ইন')}</a></p></section>
+  if (problem === 'denied') return <section className="automation"><p role="alert">{t('Sign in to manage your data.', 'আপনার তথ্য পরিচালনা করতে সাইন ইন করুন।')} <a href="/auth/sign-in">{t('Sign in', 'সাইন ইন')}</a></p></section>
   return <section className="automation">
     <title>Your data | LogicMaple</title>
     <nav className="row"><a href="/me/settings">{t('Settings', 'সেটিংস')}</a></nav>

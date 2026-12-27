@@ -55,7 +55,7 @@ try{
     await page.getByRole('cell',{name:/export:sales/}).waitFor()
     await check()
     await open('/me/settings/privacy')
-    await page.getByRole('button',{name:'Request a copy'}).click()
+    await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'),page.getByRole('button',{name:'Request a copy'}).click()])
     await page.getByText('No requests yet.').waitFor()
     assert.deepEqual(writes[1],['/operations/requests',{kind:'export'}])
     await check()

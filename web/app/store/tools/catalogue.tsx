@@ -72,7 +72,7 @@ export function ToolSearch({q}:{q?:string}){
 export function Catalogue({filters:f}:{filters:Filters}){
   const t=useCopy()
   return <section className="automation">
-    <title>{t('Automation tools','অটোমেশন টুল')} | LogicMaple</title>
+    <title>{`${t('Automation tools','অটোমেশন টুল')} | LogicMaple`}</title>
     <header className="tool-band"><small>LogicMaple / {t('Store','স্টোর')}</small>
       <h1>{t('Automation tools','অটোমেশন টুল')}</h1>
       <p>{t('One-time licences for everyday workflows. Prices in BDT.','দৈনন্দিন কাজের জন্য এককালীন লাইসেন্স। মূল্য টাকায়।')}</p>
@@ -97,7 +97,7 @@ export function Product({slug}:{slug:string}){
   const {data,error,refetch}=tools.useAutomationProductQuery(slug,{refetchOnMountOrArgChange:true})
   return <section className="automation"><a href="/store/tools">← {t('Automation tools','অটোমেশন টুল')}</a>
     {error?<p role="alert">{error==='denied'?t('Unavailable. Existing buyers can sign in to view archived tools.','অনুপলব্ধ। আগের ক্রেতারা সাইন ইন করুন।'):t('Could not load tool.','টুল লোড হয়নি।')} <button onClick={refetch}>{t('Retry','আবার চেষ্টা')}</button></p>:
-      data?<><title>{data.product.title} | LogicMaple</title><Preview product={data.product} history={data.history} archived={data.card.state==='archived'}/><Variants tool={data.card.id}/></>:<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>}
+      data?<><title>{`${data.product.title} | LogicMaple`}</title><Preview product={data.product} history={data.history} archived={data.card.state==='archived'}/><Variants tool={data.card.id}/></>:<p role="status">{t('Loading…','লোড হচ্ছে…')}</p>}
   </section>
 }
 

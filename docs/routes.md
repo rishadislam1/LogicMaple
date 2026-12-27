@@ -470,3 +470,8 @@ Links and GET forms between these and all other screens change page without relo
 
 - `/me/settings/privacy`: download your data, analytics consent history, staff requests and account deletion (password, authenticator code when enabled, typed confirmation).
 - API: `GET /v1/privacy/consent`, `GET /v1/privacy/export`, `POST /v1/privacy/delete`. Access review and retention: API `infra/security.md`.
+
+
+## Step 52
+
+- All page routes are audited by `tests/audit.mjs`; the journey and capacity matrix is in `docs/acceptance-52.md`.

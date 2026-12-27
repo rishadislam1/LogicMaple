@@ -30,6 +30,7 @@ try{
         if(changed)data.parts[0].chapters[0].pages[0].text='Revised example'
         return json({id,book:data,revision:0})
       }
+      if(url.includes('/courses/exams/'))return r.fulfill({status:404}) // This chapter has no graded practice.
       if(url.includes('/offline/'))return r.fulfill({contentType:'text/plain',body:'Public text'})
       if(url.endsWith('/me/reading')){
         if(!signed)return r.fulfill({status:401})
@@ -89,6 +90,7 @@ try{
     resume.setDefaultTimeout(10000)
     await resume.goto(library)
     await resume.locator('.shelf header a').click()
+    await resume.waitForURL(url=>url.pathname===path)
     await resume.locator('.personal mark').waitFor()
     assert.equal(new URL(resume.url()).pathname,path)
     assert.equal(await resume.locator('.personal input[type=range]').inputValue(),'47')

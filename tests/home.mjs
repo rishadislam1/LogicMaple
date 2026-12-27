@@ -106,7 +106,7 @@ async function view(width) {
     await noOverflow(page)
     await audit(page)
     assert.deepEqual(await page.locator('dialog nav a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
-      ['/search','/countries','/scholarships','/deadlines','/tools/eligibility','/#free-learning'])
+      ['/search','/countries','/scholarships','/deadlines','/tools/eligibility','/auth/sign-in','/help'])
     await page.keyboard.press('Escape')
     await page.locator('dialog').waitFor({ state: 'detached' })
     assert.ok(await menu.evaluate(el => el === document.activeElement))

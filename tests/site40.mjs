@@ -116,7 +116,7 @@ try{
  }
  const ctx=await browser.newContext()
  const failures=[]
- for(const href of links){
+ for(const href of [...links].filter(href=>!href.startsWith('/api/'))){ // API downloads need the service, not a page
    const res=await ctx.request.get(base+href,{timeout:15000})
    if(res.status()>=400)failures.push([href,res.status()])
  }

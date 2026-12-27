@@ -16,6 +16,23 @@ import { usePreferences, useSettings } from './store'
 import { SearchBox } from './search/search-box'
 import { Panel, Toast } from './ui'
 
+// Signed-out, loading and refused states render no title of their own. This one stands in until a page provides one.
+function useFallbackTitle(){
+  useEffect(()=>{
+    const fallback=Object.assign(document.createElement('title'),{textContent:'LogicMaple'})
+    fallback.dataset.fallback=''
+    const sync=()=>{
+      const own=[...document.head.querySelectorAll('title:not([data-fallback])')].some(title=>title.textContent)
+      if(own)fallback.remove()
+      else if(!fallback.isConnected)document.head.append(fallback)
+    }
+    const watcher=new MutationObserver(sync)
+    watcher.observe(document.head,{childList:true,subtree:true,characterData:true})
+    sync()
+    return ()=>{watcher.disconnect();fallback.remove()}
+  },[])
+}
+
 function Links({items,close}:{items:string[];close?:()=>void}){
   const bn=useSettings().language==='bn'
   const {session}=useRealtime()
@@ -27,6 +44,7 @@ function Links({items,close}:{items:string[];close?:()=>void}){
 type Section = 'menu' | 'search' | 'preferences'
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname()
+  useFallbackTitle()
   const dispatch = useDispatch()
   // One live connection per signed-in browser store, shared by every screen.
   useEffect(() => {
